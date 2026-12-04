@@ -1,171 +1,149 @@
 import { Link } from 'react-router-dom'
+import { MobileShell } from '../../components/MobileShell'
+import { useCart } from '../../lib/cart'
+import { formatPrice } from '../../lib/hooks'
+
+const freeShippingTarget = 150
 
 export default function MobileBag() {
+  const { lines, subtotal, setQty, remove } = useCart()
+  const remaining = Math.max(freeShippingTarget - subtotal, 0)
+  const progress = Math.min((subtotal / freeShippingTarget) * 100, 100)
+  const totalItems = lines.reduce((sum, line) => sum + line.qty, 0)
+
   return (
-    <>
-      <div className="min-h-[884px] flex flex-col max-w-md mx-auto">
-        <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-4 h-14 flex items-center justify-between gap-3">
-          <Link to="/mobile" aria-label="Back to Storefront" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              arrow_back
-            </span>
+    <MobileShell title="Your Bag" back="/mobile/search">
+      {lines.length === 0 ? (
+        <div className="mx-4 mt-8 flex animate-scale-in flex-col items-center gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-8 text-center shadow-soft">
+          <span className="material-symbols-outlined text-[32px] text-light-primary" aria-hidden="true">
+            shopping_bag
+          </span>
+          <h2 className="font-headline text-headline-sm text-light-on-surface">Your bag is empty</h2>
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            Add something from the autumn edit to see it here.
+          </p>
+          <Link to="/mobile/search" className="btn-primary btn-md mt-1">
+            Browse catalog
           </Link>
-          <h1 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-            Shopping Bag (3)
-          </h1>
-          <Link to="/mobile/orders" aria-label="Orders" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              person
-            </span>
-          </Link>
-        </header>
-        <main className="flex-1 px-4 py-4 flex flex-col gap-4">
-          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex items-center gap-3.5">
-            <img src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-20 h-20 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0" />
-            <div className="flex-1 min-w-0 flex flex-col gap-1">
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                  Merino Overshirt
-                </h2>
-                <span className="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">
-                  $215.00
-                </span>
-              </div>
-              <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                Warm Ochre · M
+        </div>
+      ) : (
+        <>
+          <div className="px-4 pt-4">
+            <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3">
+              <p className="font-body text-body-sm text-light-on-surface">
+                {remaining === 0
+                  ? 'Free express shipping unlocked.'
+                  : `${formatPrice(remaining)} away from free express shipping`}
               </p>
-              <div className="pt-1 flex items-center justify-between">
-                <div className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-1.5 py-0.5">
-                  <button type="button" aria-label="Decrease" className="w-7 h-7 inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      remove
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-light-surface-container-high">
+                <div
+                  className="h-full rounded-full bg-light-primary transition-[width] duration-500 ease-surface-enter"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 px-4 py-4">
+            {lines.map((line) => (
+              <article
+                key={`${line.id}-${line.size ?? ''}`}
+                className="surface flex gap-3 p-3"
+              >
+                <img
+                  src={line.image}
+                  alt={line.name}
+                  className="h-24 w-20 rounded-DEFAULT border border-light-outline-variant object-cover"
+                />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <Link
+                      to={`/mobile/product?id=${line.id}`}
+                      className="font-label text-label-md text-light-on-surface"
+                    >
+                      {line.name}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => remove(line.id)}
+                      className="text-light-on-surface-variant transition-colors hover:text-light-error"
+                      aria-label={`Remove ${line.name}`}
+                    >
+                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                        close
+                      </span>
+                    </button>
+                  </div>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    {line.size ?? line.meta ?? 'One size'}
+                  </p>
+                  <div className="mt-auto flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-low px-1 py-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setQty(line.id, line.qty - 1)}
+                        disabled={line.qty <= 1}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container-high disabled:opacity-40"
+                        aria-label="Decrease quantity"
+                      >
+                        <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                          remove
+                        </span>
+                      </button>
+                      <span className="min-w-4 text-center font-mono text-mono-sm tabular-nums">
+                        {line.qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQty(line.id, line.qty + 1)}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container-high"
+                        aria-label="Increase quantity"
+                      >
+                        <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                          add
+                        </span>
+                      </button>
+                    </div>
+                    <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+                      {formatPrice(line.price * line.qty)}
                     </span>
-                  </button>
-                  <span className="w-6 text-center font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
-                    1
-                  </span>
-                  <button type="button" aria-label="Increase" className="w-7 h-7 inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      add
-                    </span>
-                  </button>
+                  </div>
                 </div>
-                <button type="button" className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                  Remove
-                </button>
-              </div>
-            </div>
-          </article>
-          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex items-center gap-3.5">
-            <img src="/assets/stitch-image-3.jpg" alt="Studio ANC Headphones" className="w-20 h-20 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0" />
-            <div className="flex-1 min-w-0 flex flex-col gap-1">
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                  Studio ANC
-                </h2>
-                <span className="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">
-                  $289.00
-                </span>
-              </div>
-              <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                Brushed Bronze
-              </p>
-              <div className="pt-1 flex items-center justify-between">
-                <div className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-1.5 py-0.5">
-                  <button type="button" aria-label="Decrease" className="w-7 h-7 inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      remove
-                    </span>
-                  </button>
-                  <span className="w-6 text-center font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
-                    1
-                  </span>
-                  <button type="button" aria-label="Increase" className="w-7 h-7 inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      add
-                    </span>
-                  </button>
-                </div>
-                <button type="button" className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                  Remove
-                </button>
-              </div>
-            </div>
-          </article>
-          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex items-center gap-3.5">
-            <img src="/assets/generated/product-runner.jpg" alt="Tempo Carbon Runner" className="w-20 h-20 rounded-DEFAULT object-cover border border-light-outline-variant shrink-0" />
-            <div className="flex-1 min-w-0 flex flex-col gap-1">
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                  Tempo Runner
-                </h2>
-                <span className="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">
-                  $178.00
-                </span>
-              </div>
-              <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                Terracotta · US 10
-              </p>
-              <div className="pt-1 flex items-center justify-between">
-                <div className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-1.5 py-0.5">
-                  <button type="button" aria-label="Decrease" className="w-7 h-7 inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      remove
-                    </span>
-                  </button>
-                  <span className="w-6 text-center font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
-                    1
-                  </span>
-                  <button type="button" aria-label="Increase" className="w-7 h-7 inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      add
-                    </span>
-                  </button>
-                </div>
-                <button type="button" className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                  Remove
-                </button>
-              </div>
-            </div>
-          </article>
-          <section className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-4 flex flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <input type="text" placeholder="Promo code (AUTUMN15)" className="flex-1 px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md" />
-              <button type="button" className="px-4 py-2.5 rounded-full bg-ink text-on-ink font-label text-label-sm shrink-0">
-                <span data-design-text-token="label-sm">
-                  Apply
-                </span>
-              </button>
-            </div>
-            <div className="pt-2 border-t border-light-outline-variant flex items-center justify-between">
-              <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Subtotal
+              </article>
+            ))}
+          </div>
+
+          <div className="mx-4 mb-4 flex flex-col gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-4 shadow-soft">
+            <div className="flex items-center justify-between">
+              <span className="font-body text-body-md text-light-on-surface-variant">
+                Subtotal ({totalItems} {totalItems === 1 ? 'item' : 'items'})
               </span>
-              <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                $682.00
+              <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+                {formatPrice(subtotal)}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Express Shipping
-              </span>
-              <span className="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">
-                Free
+              <span className="font-body text-body-md text-light-on-surface-variant">Shipping</span>
+              <span className="font-mono text-mono-md text-success">Free</span>
+            </div>
+            <div className="mt-1 flex items-center justify-between border-t border-light-outline-variant pt-3">
+              <span className="font-headline text-headline-sm text-light-on-surface">Total</span>
+              <span className="font-headline text-headline-sm tabular-nums text-light-on-surface">
+                {formatPrice(subtotal)}
               </span>
             </div>
-          </section>
-        </main>
-        <div className="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant p-4">
-          <Link to="/mobile/checkout" className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">
-            <span data-design-text-token="label-lg">
-              Checkout · $682.00
-            </span>
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              arrow_forward
-            </span>
-          </Link>
-        </div>
-      </div>
-    </>
+          </div>
+
+          <div className="border-t border-light-outline-variant bg-light-surface px-4 py-3">
+            <Link to="/mobile/checkout" className="btn-primary btn-lg w-full">
+              Checkout · {formatPrice(subtotal)}
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                arrow_forward
+              </span>
+            </Link>
+          </div>
+        </>
+      )}
+    </MobileShell>
   )
 }

@@ -1,297 +1,254 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { StorefrontShell } from '../../components/StorefrontShell'
+import { useCart } from '../../lib/cart'
+import { formatPrice } from '../../lib/hooks'
+
+const FREE_SHIPPING_THRESHOLD = 150
 
 export default function ShoppingBag() {
+  const { lines, count, subtotal, setQty, remove } = useCart()
+  const [code, setCode] = useState('')
+  const [applied, setApplied] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(''), 2000)
+    return () => window.clearTimeout(timer)
+  }, [notice])
+
+  const discount = applied ? subtotal * 0.15 : 0
+  const total = subtotal - discount
+  const progress = Math.min(subtotal / FREE_SHIPPING_THRESHOLD, 1)
+
+  function applyCode() {
+    if (code.trim().toUpperCase() === 'AUTUMN15') {
+      setApplied(true)
+      setError('')
+      setNotice('AUTUMN15 applied (15% off)')
+      return
+    }
+    setApplied(false)
+    setError('That promo code is not recognised.')
+  }
+
   return (
-    <>
-      <div className="min-h-screen flex flex-col">
-        <div className="bg-ink text-on-ink px-page-margin py-2 text-center">
-          <p className="font-body text-body-sm" data-design-text-token="body-sm">
-             Free express shipping on orders over $150 · Same-day dispatch before 2:00 PM 
-          </p>
-        </div>
-        <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
-            <Link to="/" className="flex items-center gap-2.5 shrink-0">
-              <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  storefront
-                </span>
-              </span>
-              <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Commerce Studio
-              </span>
-            </Link>
-            <nav aria-label="Product categories" className="hidden lg:flex items-center gap-6">
-              <Link to="/" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Home
-              </Link>
-              <Link to="/search" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Catalog
-              </Link>
-              <Link to="/product" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Featured
-              </Link>
-              <Link to="/orders" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Orders
-              </Link>
-            </nav>
-            <div className="flex items-center gap-3 shrink-0">
-              <Link to="/orders" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Customer account and orders" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  person
-                </span>
-              </Link>
-              <Link to="/bag" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open shopping bag, 3 items" className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  shopping_bag
-                </span>
-                <span id="bag-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-primary text-light-on-primary font-mono tabular-nums">
-                  <span className="text-label-sm" data-design-text-token="label-sm">
-                    3
-                  </span>
-                </span>
-              </Link>
-            </div>
-          </div>
-        </header>
-        <main className="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h1 className="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+    <StorefrontShell variant="sections">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-page-margin py-gutter-xl">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
+              {count} {count === 1 ? 'item' : 'items'}
+            </p>
+            <h1 className="mt-1 font-headline text-headline-lg text-light-on-surface">
               Shopping Bag
             </h1>
-            <Link to="/search" className="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
-              Continue shopping
+          </div>
+          <Link to="/search" className="link-underline font-label text-label-md">
+            Continue shopping
+          </Link>
+        </div>
+
+        {lines.length === 0 ? (
+          <div className="surface flex animate-scale-in flex-col items-center gap-4 px-6 py-20 text-center">
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-light-surface-container-low text-light-primary">
+              <span className="material-symbols-outlined text-[28px]" aria-hidden="true">
+                shopping_bag
+              </span>
+            </span>
+            <div>
+              <h2 className="font-headline text-headline-sm text-light-on-surface">
+                Your bag is empty
+              </h2>
+              <p className="mt-1 font-body text-body-md text-light-on-surface-variant">
+                Add a piece from the autumn edit to get started.
+              </p>
+            </div>
+            <Link to="/search" className="btn-primary btn-md">
+              Browse catalog
             </Link>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <section className="lg:col-span-8 flex flex-col gap-4">
-              <article data-price="215" className="bag-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                <div className="flex items-center gap-4">
-                  <Link to="/product" className="w-24 h-24 rounded-DEFAULT overflow-hidden bg-light-surface-container-low shrink-0 border border-light-outline-variant">
-                    <img src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-full h-full object-cover" />
-                  </Link>
-                  <div className="flex flex-col gap-1">
-                    <span className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                      Fashion &amp; Clothing
-                    </span>
-                    <Link to="/product" className="font-headline text-headline-sm text-light-on-surface hover:text-light-primary" data-design-text-token="headline-sm">
-                      Merino Wool Overshirt
-                    </Link>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Warm Ochre · Size M
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-5 self-end sm:self-center">
-                  <div className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-1.5 py-1">
-                    <button type="button" className="item-minus w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container" aria-label="Decrease quantity">
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        remove
-                      </span>
-                    </button>
-                    <span className="item-qty w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                      1
-                    </span>
-                    <button type="button" className="item-plus w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container" aria-label="Increase quantity">
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        add
-                      </span>
-                    </button>
-                  </div>
-                  <span className="item-total font-mono text-mono-md text-light-on-surface tabular-nums w-20 text-right" data-design-text-token="mono-md">
-                    $215.00
+        ) : (
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <section className="flex flex-col gap-4 lg:col-span-8">
+              <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-4 shadow-soft">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-label text-label-md text-light-on-surface">
+                    {progress >= 1
+                      ? 'Free express shipping unlocked'
+                      : `Add ${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} for free express shipping`}
+                  </p>
+                  <span className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
+                    {Math.round(progress * 100)}%
                   </span>
-                  <button type="button" className="item-remove text-light-on-surface-variant hover:text-light-error transition-colors duration-state-change ease-state-change" aria-label="Remove Merino Wool Overshirt">
-                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                      delete
-                    </span>
-                  </button>
                 </div>
-              </article>
-              <article data-price="289" className="bag-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                <div className="flex items-center gap-4">
-                  <Link to="/product" className="w-24 h-24 rounded-DEFAULT overflow-hidden bg-light-surface-container-low shrink-0 border border-light-outline-variant">
-                    <img src="/assets/stitch-image-3.jpg" alt="Studio ANC Headphones" className="w-full h-full object-cover" />
-                  </Link>
-                  <div className="flex flex-col gap-1">
-                    <span className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                      Electronics &amp; Gadgets
-                    </span>
-                    <Link to="/product" className="font-headline text-headline-sm text-light-on-surface hover:text-light-primary" data-design-text-token="headline-sm">
-                      Studio ANC Headphones
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-light-surface-container-high">
+                  <div
+                    className="h-full rounded-full bg-light-primary transition-[width] duration-700 ease-surface-enter"
+                    style={{ width: `${progress * 100}%` }}
+                  />
+                </div>
+              </div>
+
+              {lines.map((line) => (
+                <article
+                  key={`${line.id}-${line.size ?? ''}`}
+                  className="surface surface-hover flex flex-col items-start justify-between gap-5 p-5 sm:flex-row sm:items-center"
+                >
+                  <div className="flex items-center gap-4">
+                    <Link
+                      to="/product"
+                      className="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low"
+                    >
+                      <img
+                        src={line.image}
+                        alt={line.name}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-surface-enter hover:scale-105"
+                      />
                     </Link>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Brushed Bronze · Wireless
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-5 self-end sm:self-center">
-                  <div className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-1.5 py-1">
-                    <button type="button" className="item-minus w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container" aria-label="Decrease quantity">
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        remove
+                    <div className="flex flex-col gap-1">
+                      <span className="font-label text-label-sm text-light-primary">
+                        {line.category}
                       </span>
-                    </button>
-                    <span className="item-qty w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                      1
-                    </span>
-                    <button type="button" className="item-plus w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container" aria-label="Increase quantity">
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        add
-                      </span>
-                    </button>
+                      <Link
+                        to="/product"
+                        className="font-headline text-headline-sm text-light-on-surface transition-colors hover:text-light-primary"
+                      >
+                        {line.name}
+                      </Link>
+                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                        {line.meta ?? line.size}
+                      </p>
+                    </div>
                   </div>
-                  <span className="item-total font-mono text-mono-md text-light-on-surface tabular-nums w-20 text-right" data-design-text-token="mono-md">
-                    $289.00
-                  </span>
-                  <button type="button" className="item-remove text-light-on-surface-variant hover:text-light-error transition-colors duration-state-change ease-state-change" aria-label="Remove Studio ANC Headphones">
-                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                      delete
-                    </span>
-                  </button>
-                </div>
-              </article>
-              <article data-price="178" className="bag-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                <div className="flex items-center gap-4">
-                  <Link to="/product" className="w-24 h-24 rounded-DEFAULT overflow-hidden bg-light-surface-container-low shrink-0 border border-light-outline-variant">
-                    <img src="/assets/generated/product-runner.jpg" alt="Tempo Carbon Runner" className="w-full h-full object-cover" />
-                  </Link>
-                  <div className="flex flex-col gap-1">
-                    <span className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                      Sports &amp; Fitness
-                    </span>
-                    <Link to="/product" className="font-headline text-headline-sm text-light-on-surface hover:text-light-primary" data-design-text-token="headline-sm">
-                      Tempo Carbon Runner
-                    </Link>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Terracotta Cream · US 10
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-5 self-end sm:self-center">
-                  <div className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-1.5 py-1">
-                    <button type="button" className="item-minus w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container" aria-label="Decrease quantity">
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        remove
+
+                  <div className="flex items-center gap-5 self-end sm:self-center">
+                    <div className="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low px-1.5 py-1">
+                      <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${line.name}`}
+                        onClick={() => setQty(line.id, line.qty - 1)}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container disabled:opacity-35"
+                      >
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          remove
+                        </span>
+                      </button>
+                      <span className="w-8 text-center font-mono text-mono-md tabular-nums text-light-on-surface">
+                        {line.qty}
                       </span>
-                    </button>
-                    <span className="item-qty w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                      1
+                      <button
+                        type="button"
+                        aria-label={`Increase quantity of ${line.name}`}
+                        onClick={() => setQty(line.id, line.qty + 1)}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container"
+                      >
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          add
+                        </span>
+                      </button>
+                    </div>
+                    <span className="w-20 text-right font-mono text-mono-md tabular-nums text-light-on-surface">
+                      {formatPrice(line.price * line.qty)}
                     </span>
-                    <button type="button" className="item-plus w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container" aria-label="Increase quantity">
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                        add
+                    <button
+                      type="button"
+                      aria-label={`Remove ${line.name}`}
+                      onClick={() => remove(line.id)}
+                      className="text-light-on-surface-variant transition-colors hover:text-light-error"
+                    >
+                      <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                        delete
                       </span>
                     </button>
                   </div>
-                  <span className="item-total font-mono text-mono-md text-light-on-surface tabular-nums w-20 text-right" data-design-text-token="mono-md">
-                    $178.00
-                  </span>
-                  <button type="button" className="item-remove text-light-on-surface-variant hover:text-light-error transition-colors duration-state-change ease-state-change" aria-label="Remove Tempo Carbon Runner">
-                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                      delete
-                    </span>
-                  </button>
-                </div>
-              </article>
+                </article>
+              ))}
             </section>
-            <aside className="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5">
-              <h2 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                Order Summary
-              </h2>
+
+            <aside className="panel flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-4">
+              <h2 className="font-headline text-headline-md text-light-on-surface">Order Summary</h2>
+
               <div className="flex flex-col gap-2">
-                <label htmlFor="coupon-input" className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                <label
+                  htmlFor="coupon-input"
+                  className="font-label text-label-sm text-light-on-surface-variant"
+                >
                   Promo code (try AUTUMN15)
                 </label>
                 <div className="flex items-center gap-2">
-                  <input id="coupon-input" type="text" placeholder="AUTUMN15" className="flex-1 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
-                  <button id="apply-coupon-btn" type="button" className="px-4 py-2 rounded-full bg-ink text-on-ink font-label text-label-md hover:opacity-90 shrink-0">
-                    <span data-design-text-token="label-md">
-                      Apply
-                    </span>
+                  <input
+                    id="coupon-input"
+                    type="text"
+                    value={code}
+                    onChange={(event) => setCode(event.target.value)}
+                    placeholder="AUTUMN15"
+                    aria-invalid={!!error}
+                    className="field-square flex-1"
+                  />
+                  <button type="button" onClick={applyCode} className="btn btn-md bg-ink text-on-ink hover:opacity-90">
+                    Apply
                   </button>
                 </div>
-                <p id="coupon-status" className="hidden font-body text-body-sm text-success" data-design-text-token="body-sm">
-                  AUTUMN15 applied (15% off)
+                <p role="status" aria-live="polite" className="min-h-[18px] font-body text-body-sm">
+                  {error ? (
+                    <span className="text-light-error">{error}</span>
+                  ) : notice ? (
+                    <span className="text-success">{notice}</span>
+                  ) : null}
                 </p>
               </div>
-              <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+
+              <div className="flex flex-col gap-3 border-t border-light-outline-variant pt-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                    Subtotal
-                  </span>
-                  <span id="bag-subtotal" className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                    $682.00
+                  <span className="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
+                  <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+                    {formatPrice(subtotal)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  <span className="font-body text-body-md text-light-on-surface-variant">
                     Express Shipping
                   </span>
-                  <span className="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">
-                    Free
-                  </span>
+                  <span className="font-mono text-mono-md tabular-nums text-success">Free</span>
                 </div>
-                <div id="discount-row" className="hidden flex items-center justify-between">
-                  <span className="font-body text-body-md text-success" data-design-text-token="body-md">
-                    Discount (15%)
-                  </span>
-                  <span id="bag-discount" className="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">
-                    -$0.00
-                  </span>
-                </div>
-                <div className="pt-3 border-t border-light-outline-variant flex items-center justify-between">
-                  <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                {applied ? (
+                  <div className="flex animate-fade-in items-center justify-between">
+                    <span className="font-body text-body-md text-success">Discount (15%)</span>
+                    <span className="font-mono text-mono-md tabular-nums text-success">
+                      -{formatPrice(discount)}
+                    </span>
+                  </div>
+                ) : null}
+                <div className="flex items-center justify-between border-t border-light-outline-variant pt-3">
+                  <span className="font-headline text-headline-sm text-light-on-surface">
                     Estimated Total
                   </span>
-                  <span id="bag-total" className="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">
-                    $682.00
+                  <span className="font-headline text-headline-md tabular-nums text-light-on-surface">
+                    {formatPrice(total)}
                   </span>
                 </div>
               </div>
-              <Link to="/checkout" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
-                <span className="text-label-lg" data-design-text-token="label-lg">
-                  Proceed to Checkout
-                </span>
+
+              <Link to="/checkout" className="btn-primary btn-lg w-full">
+                <span>Proceed to Checkout</span>
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
                 </span>
               </Link>
+
+              <p className="flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant">
+                <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
+                  lock
+                </span>
+                Encrypted checkout · 30-day returns
+              </p>
             </aside>
           </div>
-        </main>
-        <footer className="bg-light-surface-container-low border-t border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-page-margin py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  storefront
-                </span>
-              </span>
-              <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Commerce Studio
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link to="/" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Home
-              </Link>
-              <Link to="/search" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Catalog
-              </Link>
-              <Link to="/bag" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Shopping Bag
-              </Link>
-              <Link to="/orders" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Order History
-              </Link>
-            </div>
-            <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-              Powered by Commerce Studio
-            </p>
-          </div>
-        </footer>
+        )}
       </div>
-    </>
+    </StorefrontShell>
   )
 }

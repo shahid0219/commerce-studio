@@ -3,22 +3,237 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-light-surface text-light-on-surface font-body antialiased;
   }
+
+  ::selection {
+    background: #fadcce;
+    color: #231914;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #903f00;
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  img {
+    @apply bg-light-surface-container-low;
+  }
 }
 
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
+@layer components {
+  /* Surfaces ------------------------------------------------------------ */
+  .surface {
+    @apply rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-soft;
+  }
+
+  .surface-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-surface-enter will-change-transform hover:-translate-y-[3px] hover:border-light-outline/50 hover:shadow-raised;
+  }
+
+  .panel {
+    @apply rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5;
+  }
+
+  /* Buttons ------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full font-label transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-light-primary text-light-on-primary shadow-primary hover:bg-light-primary-container hover:shadow-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface shadow-soft hover:border-light-outline hover:bg-light-surface-container-low hover:shadow-card;
+  }
+
+  .btn-ghost {
+    @apply btn text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface;
+  }
+
+  .btn-icon {
+    @apply btn h-10 w-10 border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface shadow-soft hover:-translate-y-0.5 hover:bg-light-surface-container-low hover:shadow-card;
+  }
+
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-label-sm;
+  }
+
+  .btn-md {
+    @apply px-5 py-2.5 text-label-md;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-label-lg;
+  }
+
+  /* Navigation ---------------------------------------------------------- */
+  .nav-link {
+    @apply relative inline-flex items-center gap-2 rounded-full px-1 py-1 font-label text-label-lg text-light-on-surface-variant transition-colors duration-200 ease-out hover:text-light-on-surface;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute inset-x-1 -bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-light-primary transition-transform duration-300 ease-surface-enter;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active='true']::after {
+    @apply scale-x-100;
+  }
+
+  .nav-link[data-active='true'] {
+    @apply text-light-on-surface;
+  }
+
+  .nav-rail-link {
+    @apply flex items-center gap-3 rounded-full px-3.5 py-2.5 font-label text-label-md text-light-on-surface-variant transition-[background-color,color,transform] duration-200 ease-out hover:translate-x-0.5 hover:bg-light-surface-container hover:text-light-on-surface;
+  }
+
+  .nav-rail-link[data-active='true'] {
+    @apply bg-light-primary text-light-on-primary shadow-primary hover:bg-light-primary hover:text-light-on-primary;
+  }
+
+  .bottom-tab {
+    @apply relative flex flex-1 flex-col items-center gap-1 py-2 font-label text-label-sm text-light-on-surface-variant transition-colors duration-200;
+  }
+
+  .bottom-tab[data-active='true'] {
+    @apply text-light-primary;
+  }
+
+  .bottom-tab::after {
+    content: '';
+    @apply absolute -top-1 h-1 w-6 scale-x-0 rounded-full bg-light-primary transition-transform duration-300 ease-surface-enter;
+  }
+
+  .bottom-tab[data-active='true']::after {
+    @apply scale-x-100;
+  }
+
+  /* Controls ------------------------------------------------------------ */
+  .field {
+    @apply w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant transition-[border-color,box-shadow] duration-200 focus:border-light-primary focus:outline-none focus:ring-4 focus:ring-light-primary/15;
+  }
+
+  .field-square {
+    @apply field rounded-DEFAULT;
+  }
+
+  .select-field {
+    @apply cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-2 pl-3.5 pr-9 font-label text-label-md text-light-on-surface transition-[border-color,box-shadow] duration-200 focus:border-light-primary focus:outline-none focus:ring-4 focus:ring-light-primary/15;
+  }
+
+  .chip {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2 font-label text-label-md transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98];
+  }
+
+  .chip-idle {
+    @apply border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:-translate-y-0.5 hover:bg-light-surface-container-low hover:shadow-soft;
+  }
+
+  .chip-active {
+    @apply border-transparent bg-light-primary text-light-on-primary shadow-primary;
+  }
+
+  /* Tables -------------------------------------------------------------- */
+  .table-shell {
+    @apply overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-soft;
+  }
+
+  .table-head-cell {
+    @apply whitespace-nowrap px-5 py-3 text-left font-label text-label-sm uppercase tracking-[0.08em] text-light-on-surface-variant;
+  }
+
+  .table-row {
+    @apply border-t border-light-outline-variant/70 transition-colors duration-200 hover:bg-light-surface-container-low/60;
+  }
+
+  .table-cell {
+    @apply px-5 py-4 align-middle text-body-md text-light-on-surface;
+  }
+
+  /* Feedback ------------------------------------------------------------ */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-label text-label-sm;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-light-surface-container-high;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-[shimmer_1.6s_infinite] bg-gradient-to-r from-transparent via-white/55 to-transparent;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0, 0, 1),
+      transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .footer-link {
+    @apply w-fit font-body text-body-sm text-light-on-surface-variant transition-colors duration-200 hover:text-light-primary;
+  }
+
+  .link-underline {
+    @apply relative text-light-primary;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-surface-enter;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

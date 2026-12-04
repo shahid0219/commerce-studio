@@ -1,303 +1,273 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Reveal } from '../../components/Reveal'
+import { StorefrontShell } from '../../components/StorefrontShell'
+import { formatPrice } from '../../lib/hooks'
+
+type OrderStatus = 'In Transit' | 'Delivered'
+
+type OrderEvent = { label: string; detail: string; done: boolean }
+
+type Order = {
+  id: string
+  status: OrderStatus
+  placed: string
+  total: number
+  tracking: string
+  eta: string
+  items: { name: string; note: string; price: number; image: string }[]
+  events: OrderEvent[]
+}
+
+const orders: Order[] = [
+  {
+    id: '#CS-4921',
+    status: 'In Transit',
+    placed: 'Placed Dec 04, 2026',
+    total: 289,
+    tracking: '1Z999AA10123456784',
+    eta: 'Estimated arrival: Tomorrow by 6:00 PM',
+    items: [
+      {
+        name: 'Studio ANC Headphones',
+        note: 'Brushed Bronze · Qty 1',
+        price: 289,
+        image: '/assets/stitch-image-1.jpg',
+      },
+    ],
+    events: [
+      { label: 'Order Placed', detail: 'Dec 04, 12:14 PM', done: true },
+      { label: 'Dispatched from San Francisco Hub', detail: 'Dec 04, 2:40 PM', done: true },
+      { label: 'In Transit to Destination', detail: 'Oakland Regional Facility', done: true },
+      { label: 'Out for Delivery', detail: '742 Valencia Street, San Francisco, CA', done: false },
+    ],
+  },
+  {
+    id: '#CS-4889',
+    status: 'Delivered',
+    placed: 'Placed Nov 22, 2026',
+    total: 393,
+    tracking: '1Z999AA10098412201',
+    eta: 'Delivered Nov 25, 2026',
+    items: [
+      {
+        name: 'Merino Wool Overshirt',
+        note: 'Warm Ochre · Size M',
+        price: 215,
+        image: '/assets/generated/product-overshirt.jpg',
+      },
+      {
+        name: 'Tempo Carbon Runner',
+        note: 'Terracotta · US 10',
+        price: 178,
+        image: '/assets/generated/product-runner.jpg',
+      },
+    ],
+    events: [
+      { label: 'Order Placed', detail: 'Nov 22, 9:02 AM', done: true },
+      { label: 'Dispatched from San Francisco Hub', detail: 'Nov 22, 4:18 PM', done: true },
+      { label: 'Delivered', detail: 'Nov 25, 11:42 AM · Front desk', done: true },
+    ],
+  },
+  {
+    id: '#CS-4812',
+    status: 'Delivered',
+    placed: 'Placed Nov 08, 2026',
+    total: 195,
+    tracking: '1Z999AA10077231044',
+    eta: 'Delivered Nov 11, 2026',
+    items: [
+      {
+        name: 'Tactile 65% Keyboard',
+        note: 'Terracotta · Qty 1',
+        price: 195,
+        image: '/assets/stitch-image-4.jpg',
+      },
+    ],
+    events: [
+      { label: 'Order Placed', detail: 'Nov 08, 7:36 PM', done: true },
+      { label: 'Dispatched from San Francisco Hub', detail: 'Nov 09, 8:15 AM', done: true },
+      { label: 'Delivered', detail: 'Nov 11, 2:07 PM', done: true },
+    ],
+  },
+]
+
+const statusStyles: Record<OrderStatus, string> = {
+  'In Transit': 'bg-warning-container text-on-warning-container',
+  Delivered: 'bg-success-container text-on-success-container',
+}
 
 export default function OrderHistory() {
+  const [selectedId, setSelectedId] = useState(orders[0].id)
+  const selected = orders.find((order) => order.id === selectedId) ?? orders[0]
+
   return (
-    <>
-      <div className="min-h-screen flex flex-col">
-        <div className="bg-ink text-on-ink px-page-margin py-2 text-center">
-          <p className="font-body text-body-sm" data-design-text-token="body-sm">
-             Free express shipping on orders over $150 · Same-day dispatch before 2:00 PM 
-          </p>
-        </div>
-        <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-6">
-            <Link to="/" className="flex items-center gap-2.5 shrink-0">
-              <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  storefront
-                </span>
-              </span>
-              <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Commerce Studio
-              </span>
-            </Link>
-            <nav aria-label="Product categories" className="hidden lg:flex items-center gap-6">
-              <Link to="/" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Home
-              </Link>
-              <Link to="/search" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Catalog
-              </Link>
-              <Link to="/product" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
-                Featured
-              </Link>
-              <Link to="/orders" className="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">
-                Orders
-              </Link>
-            </nav>
-            <div className="flex items-center gap-3 shrink-0">
-              <Link to="/orders" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Customer account and orders" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  person
-                </span>
-              </Link>
-              <Link to="/bag" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open shopping bag, 3 items" className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  shopping_bag
-                </span>
-                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-primary text-light-on-primary font-mono tabular-nums">
-                  <span className="text-label-sm" data-design-text-token="label-sm">
-                    3
-                  </span>
-                </span>
-              </Link>
-            </div>
-          </div>
-        </header>
-        <main className="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
-          <section className="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <StorefrontShell variant="sections">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-page-margin py-gutter-xl">
+        <section className="relative overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-low p-6 shadow-soft">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-light-primary/10 blur-3xl"
+          />
+          <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-ink text-on-ink flex items-center justify-center font-headline text-headline-sm" data-design-text-token="headline-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ink font-headline text-headline-sm text-on-ink shadow-card">
                 ER
               </div>
               <div>
-                <h1 className="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                <h1 className="font-headline text-headline-lg text-light-on-surface">
                   Elena Rostova
                 </h1>
-                <p className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                <p className="font-body text-body-md text-light-on-surface-variant">
                   elena.rostova@studio.co · Member since 2024
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <Link to="/search" className="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
-                <span data-design-text-token="label-md">
-                  Browse Catalog
-                </span>
-              </Link>
-            </div>
+            <Link to="/search" className="btn-primary btn-md shrink-0">
+              Browse Catalog
+            </Link>
+          </div>
+        </section>
+
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <section className="flex flex-col gap-4 lg:col-span-7">
+            <h2 className="font-headline text-headline-md text-light-on-surface">
+              Previous Purchases
+            </h2>
+
+            {orders.map((order, index) => {
+              const active = order.id === selectedId
+              return (
+                <Reveal key={order.id} delay={index * 70}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(order.id)}
+                    aria-pressed={active}
+                    className={`surface surface-hover flex w-full flex-col gap-4 p-5 text-left ${
+                      active ? 'border-light-primary ring-1 ring-light-primary/30' : ''
+                    }`}
+                  >
+                    <span className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="flex items-center gap-3">
+                        <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+                          {order.id}
+                        </span>
+                        <span className="font-body text-body-sm text-light-on-surface-variant">
+                          {order.placed}
+                        </span>
+                      </span>
+                      <span className={`badge ${statusStyles[order.status]}`}>{order.status}</span>
+                    </span>
+                    <span className="flex items-center justify-between gap-4">
+                      <span className="flex items-center gap-3">
+                        <span className="flex -space-x-2">
+                          {order.items.map((item) => (
+                            <img
+                              key={item.name}
+                              src={item.image}
+                              alt={item.name}
+                              className="h-14 w-14 rounded-DEFAULT border border-light-outline-variant object-cover"
+                            />
+                          ))}
+                        </span>
+                        <span>
+                          <span className="block font-label text-label-md text-light-on-surface">
+                            {order.items[0].name}
+                            {order.items.length > 1 ? ` + ${order.items.length - 1} item` : ''}
+                          </span>
+                          <span className="block font-body text-body-sm text-light-on-surface-variant">
+                            {order.status === 'Delivered' ? order.eta : 'Tap for tracking details'}
+                          </span>
+                        </span>
+                      </span>
+                      <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+                        {formatPrice(order.total)}
+                      </span>
+                    </span>
+                  </button>
+                </Reveal>
+              )
+            })}
           </section>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <section className="lg:col-span-7 flex flex-col gap-4">
-              <h2 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                Previous Purchases
-              </h2>
-              <article data-order="#CS-4921" data-status="In Transit" data-tracking="1Z999AA10123456784" data-total="$289.00" className="order-card bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-5 flex flex-col gap-4 cursor-pointer">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                      #CS-4921
-                    </span>
-                    <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Placed Dec 04, 2026
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
-                    In Transit
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <img src="/assets/stitch-image-1.jpg" alt="Studio ANC Headphones" className="w-14 h-14 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                    <div>
-                      <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                        Studio ANC Headphones
-                      </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                        Brushed Bronze · Qty 1
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                    $289.00
-                  </span>
-                </div>
-              </article>
-              <article data-order="#CS-4889" data-status="Delivered" data-tracking="1Z999AA10098412201" data-total="$393.00" className="order-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 cursor-pointer hover:bg-light-surface-container-low">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                      #CS-4889
-                    </span>
-                    <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Placed Nov 22, 2026
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    Delivered
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <img src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-14 h-14 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                    <img src="/assets/generated/product-runner.jpg" alt="Tempo Carbon Runner" className="w-14 h-14 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                    <div>
-                      <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                        Merino Wool Overshirt + 1 item
-                      </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                        Delivered Nov 25, 2026
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                    $393.00
-                  </span>
-                </div>
-              </article>
-              <article data-order="#CS-4812" data-status="Delivered" data-tracking="1Z999AA10077231044" data-total="$195.00" className="order-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 cursor-pointer hover:bg-light-surface-container-low">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                      #CS-4812
-                    </span>
-                    <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Placed Nov 08, 2026
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    Delivered
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <img src="/assets/stitch-image-4.jpg" alt="Tactile 65% Keyboard" className="w-14 h-14 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                    <div>
-                      <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                        Tactile 65% Keyboard
-                      </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                        Delivered Nov 11, 2026
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                    $195.00
-                  </span>
-                </div>
-              </article>
-            </section>
-            <aside className="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <span className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                    Order Details
-                  </span>
-                  <h2 id="detail-order-id" className="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">
-                    #CS-4921
-                  </h2>
-                </div>
-                <span id="detail-status-badge" className="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
-                  In Transit
+
+          <aside className="panel flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-5">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
+                  Order Details
+                </span>
+                <h2 key={selected.id} className="animate-fade-in font-headline text-headline-md tabular-nums text-light-on-surface">
+                  {selected.id}
+                </h2>
+              </div>
+              <span className={`badge ${statusStyles[selected.status]}`}>{selected.status}</span>
+            </div>
+
+            <div className="flex flex-col gap-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  UPS Express Tracking
+                </span>
+                <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">
+                  {selected.tracking}
                 </span>
               </div>
-              <div className="p-4 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    UPS Express Tracking
+              <p className="font-body text-body-sm text-light-on-surface">{selected.eta}</p>
+            </div>
+
+            <ol className="flex flex-col gap-4 pl-1">
+              {selected.events.map((event) => (
+                <li key={event.label} className="flex items-start gap-3">
+                  <span
+                    className={`mt-1 h-3 w-3 shrink-0 rounded-full ${
+                      event.done
+                        ? 'bg-success shadow-[0_0_0_3px_rgba(21,128,61,0.14)]'
+                        : 'border border-light-outline-variant bg-light-surface-container-low'
+                    }`}
+                  />
+                  <div>
+                    <p
+                      className={`font-label text-label-md ${
+                        event.done ? 'text-light-on-surface' : 'text-light-on-surface-variant'
+                      }`}
+                    >
+                      {event.label}
+                    </p>
+                    <p className="font-body text-body-sm text-light-on-surface-variant">
+                      {event.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="flex flex-col gap-2 border-t border-light-outline-variant pt-4">
+              {selected.items.map((item) => (
+                <div key={item.name} className="flex items-center justify-between gap-3">
+                  <span className="font-body text-body-sm text-light-on-surface-variant">
+                    {item.name}
                   </span>
-                  <span id="detail-tracking" className="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">
-                    1Z999AA10123456784
+                  <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">
+                    {formatPrice(item.price)}
                   </span>
                 </div>
-                <p className="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
-                  Estimated arrival: Tomorrow by 6:00 PM
-                </p>
-              </div>
-              <div className="flex flex-col gap-4 pl-2">
-                <div className="flex items-start gap-3">
-                  <span className="w-3 h-3 mt-1 rounded-full bg-success shrink-0"></span>
-                  <div>
-                    <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                      Order Placed
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Dec 04, 12:14 PM
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <span className="w-3 h-3 mt-1 rounded-full bg-success shrink-0"></span>
-                  <div>
-                    <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                      Dispatched from San Francisco Hub
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Dec 04, 2:40 PM
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <span className="w-3 h-3 mt-1 rounded-full bg-light-primary shrink-0"></span>
-                  <div>
-                    <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                      In Transit to Destination
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      Oakland Regional Facility
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <span className="w-3 h-3 mt-1 rounded-full bg-light-outline-variant shrink-0"></span>
-                  <div>
-                    <p className="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
-                      Out for Delivery
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      742 Valencia Street, San Francisco, CA
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between">
-                <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              ))}
+              <div className="flex items-center justify-between">
+                <span className="font-body text-body-md text-light-on-surface-variant">
                   Order Total
                 </span>
-                <span id="detail-total" className="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">
-                  $289.00
+                <span className="font-headline text-headline-sm tabular-nums text-light-on-surface">
+                  {formatPrice(selected.total)}
                 </span>
               </div>
-              <Link to="/product" className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ink text-on-ink font-label text-label-md hover:opacity-90 shrink-0">
-                <span data-design-text-token="label-md">
-                  Buy Items Again
-                </span>
-              </Link>
-            </aside>
-          </div>
-        </main>
-        <footer className="bg-light-surface-container-low border-t border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-page-margin py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  storefront
-                </span>
-              </span>
-              <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Commerce Studio
-              </span>
             </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link to="/" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Home
-              </Link>
-              <Link to="/search" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Catalog
-              </Link>
-              <Link to="/bag" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Shopping Bag
-              </Link>
-              <Link to="/orders" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">
-                Order History
-              </Link>
-            </div>
-            <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-              Powered by Commerce Studio
-            </p>
-          </div>
-        </footer>
+
+            <Link to="/product" className="btn btn-md w-full bg-ink text-on-ink hover:opacity-90">
+              Buy Items Again
+            </Link>
+          </aside>
+        </div>
       </div>
-    </>
+    </StorefrontShell>
   )
 }

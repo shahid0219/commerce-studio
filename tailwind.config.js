@@ -146,6 +146,67 @@ export default {
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
         'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
       },
+      boxShadow: {
+        'soft': '0 1px 2px rgba(35, 25, 20, 0.04), 0 4px 12px -6px rgba(35, 25, 20, 0.08)',
+        'card': '0 1px 2px rgba(35, 25, 20, 0.05), 0 10px 28px -16px rgba(35, 25, 20, 0.16)',
+        'raised': '0 2px 4px rgba(35, 25, 20, 0.05), 0 22px 48px -22px rgba(35, 25, 20, 0.28)',
+        'float': '0 32px 80px -32px rgba(35, 25, 20, 0.38)',
+        'primary': '0 8px 20px -10px rgba(144, 63, 0, 0.65)',
+        'primary-hover': '0 14px 28px -12px rgba(144, 63, 0, 0.7)',
+        'inset-top': 'inset 0 1px 0 rgba(255, 255, 255, 0.55)',
+      },
+      backgroundImage: {
+        'sheen': 'linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 241, 235, 0.55))',
+        'canvas-glow': 'radial-gradient(120% 100% at 0% 0%, rgba(180, 83, 9, 0.09), transparent 58%), radial-gradient(90% 80% at 100% 0%, rgba(84, 95, 115, 0.07), transparent 60%)',
+        'hero-veil': 'linear-gradient(180deg, rgba(30, 41, 59, 0.05) 0%, rgba(30, 41, 59, 0.35) 45%, rgba(30, 41, 59, 0.92) 100%)',
+      },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'scale-in': {
+          '0%': { opacity: '0', transform: 'scale(0.96)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        'slide-in-right': {
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        'slide-in-up': {
+          '0%': { opacity: '0.7', transform: 'translateY(24px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'shimmer': {
+          '100%': { transform: 'translateX(100%)' },
+        },
+        'bar-grow': {
+          '0%': { transform: 'scaleY(0.02)' },
+          '100%': { transform: 'scaleY(1)' },
+        },
+        'draw-line': {
+          '0%': { strokeDashoffset: '1400' },
+          '100%': { strokeDashoffset: '0' },
+        },
+        'float-slow': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-5px)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.5s cubic-bezier(0.2, 0, 0, 1) both',
+        'fade-in': 'fade-in 0.35s ease-out both',
+        'scale-in': 'scale-in 0.28s cubic-bezier(0.2, 0, 0, 1) both',
+        'slide-in-right': 'slide-in-right 0.32s cubic-bezier(0.2, 0, 0, 1) both',
+        'slide-in-up': 'slide-in-up 0.3s cubic-bezier(0.2, 0, 0, 1) both',
+        'bar-grow': 'bar-grow 0.7s cubic-bezier(0.2, 0, 0, 1) both',
+        'draw-line': 'draw-line 1.1s ease-out both',
+        'float-slow': 'float-slow 6s ease-in-out infinite',
+      },
     },
   },
   plugins: [forms],

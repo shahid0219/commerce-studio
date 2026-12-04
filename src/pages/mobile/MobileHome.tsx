@@ -1,223 +1,154 @@
 import { Link } from 'react-router-dom'
+import { MobileShell } from '../../components/MobileShell'
+import { categories, products } from '../../lib/catalog'
+import { formatPrice } from '../../lib/hooks'
 
 export default function MobileHome() {
   return (
-    <>
-      <div className="min-h-[884px] flex flex-col max-w-md mx-auto">
-        <div className="bg-ink text-on-ink px-4 py-1.5 text-center">
-          <p className="font-body text-body-sm" data-design-text-token="body-sm">
-            Free express shipping over $150
-          </p>
-        </div>
-        <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-          <div className="px-4 h-14 flex items-center justify-between gap-3">
-            <button id="mobile-menu-btn" type="button" aria-label="Open menu" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+    <MobileShell>
+      <section className="relative">
+        <div className="relative h-[420px] overflow-hidden">
+          <img
+            src="/assets/generated/hero-lookbook.jpg"
+            alt="Model wearing the autumn edit"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-5">
+            <span className="w-fit rounded-full border border-on-ink/30 bg-on-ink/10 px-3 py-1 font-label text-label-sm uppercase tracking-[0.12em] text-on-ink backdrop-blur">
+              Autumn 2026
+            </span>
+            <h1 className="font-display text-display-md-mobile leading-tight text-on-ink">
+              Gear for the
+              <br />
+              long way round.
+            </h1>
+            <p className="max-w-[28ch] font-body text-body-md text-on-ink/80">
+              Limited-run outerwear, footwear and studio objects finished in warm terracotta.
+            </p>
+            <Link to="/mobile/search" className="btn-primary btn-lg w-full">
+              Shop the edit
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                menu
-              </span>
-            </button>
-            <Link to="/mobile" className="flex items-center gap-2 shrink-0">
-              <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  storefront
-                </span>
-              </span>
-              <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Commerce Studio
-              </span>
-            </Link>
-            <Link to="/mobile/bag" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open shopping bag, 3 items" className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                shopping_bag
-              </span>
-              <span id="bag-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-primary text-light-on-primary font-mono tabular-nums">
-                <span className="text-label-sm" data-design-text-token="label-sm">
-                  3
-                </span>
+                arrow_forward
               </span>
             </Link>
           </div>
-          <nav id="mobile-nav-drawer" aria-label="Mobile navigation" className="hidden border-t border-light-outline-variant bg-light-surface-container-low px-4 py-3 flex-col gap-2">
-            <Link to="/mobile" className="py-2 font-label text-label-md text-light-primary" data-design-text-token="label-md">
-              Home
-            </Link>
-            <Link to="/mobile/search" className="py-2 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-              Search &amp; Catalog
-            </Link>
-            <Link to="/mobile/product" className="py-2 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-              Featured Product
-            </Link>
-            <Link to="/mobile/orders" className="py-2 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-              Order History
-            </Link>
-          </nav>
-        </header>
-        <main className="flex-1 px-4 py-4 pb-6 flex flex-col gap-5">
-          <Link to="/mobile/search" className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              search
-            </span>
-            <span className="font-body text-body-md" data-design-text-token="body-md">
-              Search apparel, gear, audio...
-            </span>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3 px-4 pt-6">
+        <div className="flex items-center justify-between">
+          <h2 className="font-headline text-headline-sm text-light-on-surface">Shop by category</h2>
+          <Link to="/mobile/search" className="font-label text-label-sm text-light-primary">
+            View all
           </Link>
-          <section className="relative rounded-xl overflow-hidden bg-ink border border-light-outline-variant">
-            <img src="/assets/generated/hero-lookbook.jpg" alt="Curated autumn essentials" className="w-full h-44 object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent flex items-end p-5">
-              <div className="flex flex-col gap-2.5">
-                <span className="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
-                  Autumn Flagship
-                </span>
-                <h1 className="font-display text-display-lg-mobile text-on-ink text-balance" data-design-text-token="display-lg-mobile">
-                  Autumn Gear, Built for Motion
-                </h1>
-                <Link to="/mobile/search" className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">
-                  <span data-design-text-token="label-md">
-                    Shop Edit
-                  </span>
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                    arrow_forward
-                  </span>
-                </Link>
+        </div>
+        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {categories.map((category) => (
+            <Link
+              key={category.key}
+              to={`/mobile/search?category=${category.key}`}
+              className="surface relative w-40 shrink-0 overflow-hidden p-0 active:scale-[0.98]"
+            >
+              <img src={category.image} alt="" className="h-24 w-full object-cover" />
+              <div className="p-3">
+                <p className="font-label text-label-md text-light-on-surface">{category.label}</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{category.note}</p>
               </div>
-            </div>
-          </section>
-          <section className="flex flex-col gap-3">
-            <h2 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-              Categories
-            </h2>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              <Link to="/mobile/search" className="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                Fashion &amp; Clothing
-              </Link>
-              <Link to="/mobile/search" className="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                Sports &amp; Fitness
-              </Link>
-              <Link to="/mobile/search" className="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                Electronics
-              </Link>
-            </div>
-          </section>
-          <section className="flex flex-col gap-3">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                Featured
-              </h2>
-              <Link to="/mobile/search" className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                View all
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3 items-stretch">
-              <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
-                <Link to="/mobile/product" className="aspect-square bg-light-surface-container-low overflow-hidden block">
-                  <img src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-full h-full object-cover" />
-                </Link>
-                <div className="p-3 flex flex-col gap-2">
-                  <Link to="/mobile/product" className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                    Merino Overshirt
-                  </Link>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                    $215.00
-                  </span>
-                  <button type="button" className="add-btn w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                    <span data-design-text-token="label-sm">
-                      Add to Bag
-                    </span>
-                  </button>
-                </div>
-              </article>
-              <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
-                <Link to="/mobile/product" className="aspect-square bg-light-surface-container-low overflow-hidden block">
-                  <img src="/assets/generated/product-runner.jpg" alt="Tempo Carbon Runner" className="w-full h-full object-cover" />
-                </Link>
-                <div className="p-3 flex flex-col gap-2">
-                  <Link to="/mobile/product" className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                    Tempo Runner
-                  </Link>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                    $178.00
-                  </span>
-                  <button type="button" className="add-btn w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                    <span data-design-text-token="label-sm">
-                      Add to Bag
-                    </span>
-                  </button>
-                </div>
-              </article>
-              <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
-                <Link to="/mobile/product" className="aspect-square bg-light-surface-container-low overflow-hidden block">
-                  <img src="/assets/stitch-image-3.jpg" alt="Studio ANC Headphones" className="w-full h-full object-cover" />
-                </Link>
-                <div className="p-3 flex flex-col gap-2">
-                  <Link to="/mobile/product" className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                    Studio ANC
-                  </Link>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                    $289.00
-                  </span>
-                  <button type="button" className="add-btn w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                    <span data-design-text-token="label-sm">
-                      Add to Bag
-                    </span>
-                  </button>
-                </div>
-              </article>
-              <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
-                <Link to="/mobile/product" className="aspect-square bg-light-surface-container-low overflow-hidden block">
-                  <img src="/assets/generated/product-watch.jpg" alt="Apex Titanium GPS Watch" className="w-full h-full object-cover" />
-                </Link>
-                <div className="p-3 flex flex-col gap-2">
-                  <Link to="/mobile/product" className="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">
-                    Apex GPS Watch
-                  </Link>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                    $345.00
-                  </span>
-                  <button type="button" className="add-btn w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                    <span data-design-text-token="label-sm">
-                      Add to Bag
-                    </span>
-                  </button>
-                </div>
-              </article>
-            </div>
-          </section>
-        </main>
-        <nav aria-label="Bottom navigation" className="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant px-4 h-16 flex items-center justify-around">
-          <Link to="/mobile" className="flex flex-col items-center gap-0.5 text-light-primary">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              home
-            </span>
-            <span className="font-label text-label-sm" data-design-text-token="label-sm">
-              Home
-            </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3 px-4 pt-8">
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
+              Bestsellers
+            </p>
+            <h2 className="font-headline text-headline-md text-light-on-surface">Most wanted</h2>
+          </div>
+          <Link to="/mobile/search" className="font-label text-label-sm text-light-primary">
+            All
           </Link>
-          <Link to="/mobile/search" className="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              search
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {products.slice(0, 4).map((product) => (
+            <Link
+              key={product.id}
+              to={`/mobile/product?id=${product.id}`}
+              className="surface group overflow-hidden p-0 active:scale-[0.98]"
+            >
+              <div className="relative overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {product.badge ? (
+                  <span className="absolute left-2 top-2 rounded-full bg-light-surface-container-lowest/90 px-2 py-0.5 font-label text-[10px] uppercase tracking-[0.08em] text-light-primary backdrop-blur">
+                    {product.badge}
+                  </span>
+                ) : null}
+              </div>
+              <div className="flex flex-col gap-0.5 p-3">
+                <p className="truncate font-label text-label-md text-light-on-surface">{product.name}</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{product.category}</p>
+                <span className="mt-1 font-mono text-mono-md tabular-nums text-light-on-surface">
+                  {formatPrice(product.price)}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-4 pt-8">
+        <Link
+          to="/mobile/product?id=apex-watch"
+          className="relative block overflow-hidden rounded-lg border border-light-outline-variant shadow-soft active:scale-[0.99]"
+        >
+          <img
+            src="/assets/generated/product-watch.jpg"
+            alt="Apex Titanium GPS Watch"
+            className="h-44 w-full object-cover"
+          />
+          <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/85 to-transparent p-4">
+            <span className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary-container">
+              Field tested
             </span>
-            <span className="font-label text-label-sm" data-design-text-token="label-sm">
-              Search
+            <p className="font-headline text-headline-sm text-on-ink">Apex Titanium GPS Watch</p>
+            <span className="mt-1 inline-flex items-center gap-1 font-label text-label-sm text-on-ink/80">
+              Shop now
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                arrow_forward
+              </span>
             </span>
-          </Link>
-          <Link to="/mobile/bag" className="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              shopping_bag
-            </span>
-            <span className="font-label text-label-sm" data-design-text-token="label-sm">
-              Bag
-            </span>
-          </Link>
-          <Link to="/mobile/orders" className="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              person
-            </span>
-            <span className="font-label text-label-sm" data-design-text-token="label-sm">
-              Orders
-            </span>
-          </Link>
-        </nav>
-      </div>
-    </>
+          </div>
+        </Link>
+      </section>
+
+      <section className="mx-4 mt-8 grid grid-cols-2 gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-4">
+        <div className="flex items-start gap-2">
+          <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">
+            local_shipping
+          </span>
+          <div>
+            <p className="font-label text-label-sm text-light-on-surface">Free express</p>
+            <p className="font-body text-body-sm text-light-on-surface-variant">Orders over $150</p>
+          </div>
+        </div>
+        <div className="flex items-start gap-2">
+          <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">
+            undo
+          </span>
+          <div>
+            <p className="font-label text-label-sm text-light-on-surface">30-day returns</p>
+            <p className="font-body text-body-sm text-light-on-surface-variant">No questions asked</p>
+          </div>
+        </div>
+      </section>
+    </MobileShell>
   )
 }

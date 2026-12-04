@@ -1,353 +1,447 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { products } from '../../lib/catalog'
+import { formatPrice } from '../../lib/hooks'
+
+type Theme = 'terracotta' | 'ink'
+type Layout = '3' | '2'
+type Device = 'desktop' | 'mobile'
+
+const themes: { key: Theme; label: string; swatch: string; accent: string; bar: string }[] = [
+  {
+    key: 'terracotta',
+    label: 'Warm Terracotta',
+    swatch: 'bg-light-primary',
+    accent: 'bg-light-primary text-light-on-primary',
+    bar: 'border-light-primary',
+  },
+  {
+    key: 'ink',
+    label: 'Slate Ink',
+    swatch: 'bg-ink',
+    accent: 'bg-ink text-on-ink',
+    bar: 'border-ink',
+  },
+]
+
+const headingFonts = ['Outfit', 'Plus Jakarta Sans', 'Space Grotesk']
+const bodyFonts = ['Instrument Sans', 'Inter', 'DM Sans']
 
 export default function CustomizationStudio() {
+  const [theme, setTheme] = useState<Theme>('terracotta')
+  const [headingFont, setHeadingFont] = useState(headingFonts[0])
+  const [bodyFont, setBodyFont] = useState(bodyFonts[0])
+  const [layout, setLayout] = useState<Layout>('3')
+  const [device, setDevice] = useState<Device>('desktop')
+  const [sections, setSections] = useState({ hero: true, categories: true, products: true })
+  const [heroImage, setHeroImage] = useState('/assets/generated/hero-lookbook.jpg')
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle')
+  const [publishState, setPublishState] = useState<'idle' | 'publishing' | 'published'>('idle')
+  const fileRef = useRef<HTMLInputElement>(null)
+  const heroUrl = useRef<string | null>(null)
+
+  useEffect(() => () => {
+    if (heroUrl.current) URL.revokeObjectURL(heroUrl.current)
+  }, [])
+
+  const activeTheme = themes.find((entry) => entry.key === theme) ?? themes[0]
+
+  function handleHeroUpload(file: File | undefined) {
+    if (!file) return
+    if (heroUrl.current) URL.revokeObjectURL(heroUrl.current)
+    const url = URL.createObjectURL(file)
+    heroUrl.current = url
+    setHeroImage(url)
+  }
+
+  function saveDraft() {
+    setSaveState('saving')
+    window.setTimeout(() => {
+      setSaveState('saved')
+      window.setTimeout(() => setSaveState('idle'), 2200)
+    }, 700)
+  }
+
+  function publish() {
+    setPublishState('publishing')
+    window.setTimeout(() => setPublishState('published'), 900)
+  }
+
   return (
-    <>
-      <div className="min-h-screen flex flex-col">
-        <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin h-16 flex items-center justify-between gap-4">
+    <div className="min-h-screen bg-light-surface">
+      <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
           <div className="flex items-center gap-3">
-            <Link to="/admin" aria-label="Back to Admin Dashboard" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <Link to="/admin" className="btn-icon h-9 w-9" aria-label="Back to dashboard">
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 arrow_back
               </span>
             </Link>
-            <div className="flex items-center gap-2.5 min-w-0">
-              <h1 className="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">
-                Store Customization Studio
+            <div>
+              <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-on-surface-variant">
+                Storefront
+              </p>
+              <h1 className="font-headline text-headline-md text-light-on-surface">
+                Customization Studio
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                 Unsaved Draft 
-              </span>
             </div>
           </div>
-          <div className="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant" role="group" aria-label="Preview viewport">
-            <button id="preview-desktop-btn" type="button" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm">
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                desktop_windows
-              </span>
-              <span data-design-text-token="label-sm">
-                Desktop
-              </span>
+          <div className="flex items-center gap-2">
+            <span
+              className={`hidden items-center gap-1.5 rounded-full px-3 py-1 font-label text-label-sm sm:inline-flex ${
+                saveState === 'saved'
+                  ? 'bg-success-container text-on-success-container'
+                  : 'bg-light-surface-container-high text-light-on-surface-variant'
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-current" />
+              {saveState === 'saving' ? 'Saving draft…' : saveState === 'saved' ? 'Draft saved' : 'All changes saved'}
+            </span>
+            <button type="button" onClick={saveDraft} className="btn-secondary btn-md" disabled={saveState === 'saving'}>
+              Save draft
             </button>
-            <button id="preview-mobile-btn" type="button" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                smartphone
-              </span>
-              <span data-design-text-token="label-sm">
-                Mobile
-              </span>
-            </button>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change shrink-0">
-              <span className="text-label-md" data-design-text-token="label-md">
-                Save Draft
-              </span>
-            </button>
-            <button id="publish-theme-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
-              <span className="text-label-md" data-design-text-token="label-md">
-                Publish Theme
-              </span>
+            <button
+              type="button"
+              onClick={publish}
+              disabled={publishState !== 'idle'}
+              className="btn-primary btn-md disabled:opacity-70"
+            >
+              {publishState === 'publishing' ? 'Publishing…' : publishState === 'published' ? 'Published' : 'Publish'}
             </button>
           </div>
-        </header>
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
-          <aside className="lg:col-span-4 bg-light-surface-container-low border-r border-light-outline-variant p-6 flex flex-col gap-6">
-            <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4">
-              <header className="flex items-center justify-between">
-                <h2 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                  Theme &amp; Colours
-                </h2>
-                <span className="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
-                  Terracotta
-                </span>
-              </header>
-              <div className="grid grid-cols-2 gap-2.5">
-                <button type="button" data-theme="terracotta" className="theme-preset flex items-center gap-2.5 p-2.5 rounded-DEFAULT border-2 border-light-primary bg-light-surface-container-low text-left">
-                  <span className="w-5 h-5 rounded-full bg-light-primary shrink-0"></span>
-                  <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                    Warm Terracotta
-                  </span>
-                </button>
-                <button type="button" data-theme="ink" className="theme-preset flex items-center gap-2.5 p-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-left hover:bg-light-surface-container-low">
-                  <span className="w-5 h-5 rounded-full bg-ink shrink-0"></span>
-                  <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                    Slate Ink
-                  </span>
-                </button>
-              </div>
-            </section>
-            <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4">
-              <h2 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Typography
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    Headings
-                  </span>
-                  <select className="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                    <option>
-                      Outfit
-                    </option>
-                    <option>
-                      Plus Jakarta Sans
-                    </option>
-                    <option>
-                      Space Grotesk
-                    </option>
-                  </select>
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    Body UI
-                  </span>
-                  <select className="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                    <option>
-                      Instrument Sans
-                    </option>
-                    <option>
-                      Inter
-                    </option>
-                    <option>
-                      DM Sans
-                    </option>
-                  </select>
-                </label>
-              </div>
-            </section>
-            <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4">
-              <h2 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Logo &amp; Hero Banner
-              </h2>
-              <div className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                      storefront
-                    </span>
-                  </span>
-                  <div>
-                    <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                      Brand Mark
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      SVG or PNG · 120×120px
-                    </p>
-                  </div>
-                </div>
-                <button type="button" className="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
-                  <span data-design-text-token="label-sm">
-                    Replace
-                  </span>
-                </button>
-              </div>
-              <div className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
-                <div className="flex items-center gap-3">
-                  <img src="/assets/generated/hero-lookbook.jpg" alt="Current hero banner thumbnail" className="w-14 h-10 rounded-sm object-cover border border-light-outline-variant" />
-                  <div>
-                    <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                      Hero Lookbook
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                      16:9 · 1920×1080px
-                    </p>
-                  </div>
-                </div>
-                <button type="button" className="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
-                  <span data-design-text-token="label-sm">
-                    Upload
-                  </span>
-                </button>
-              </div>
-            </section>
-            <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3">
-              <div className="flex items-center justify-between">
-                <h2 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                  Homepage Sections
-                </h2>
-                <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                  Toggle visibility
-                </span>
-              </div>
-              <label className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
-                <span className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">
-                    drag_indicator
-                  </span>
-                  <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                    Lookbook Hero Banner
-                  </span>
-                </span>
-                <input type="checkbox" defaultChecked data-section-toggle="preview-hero" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
-              </label>
-              <label className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
-                <span className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">
-                    drag_indicator
-                  </span>
-                  <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                    Category Showcase Strip
-                  </span>
-                </span>
-                <input type="checkbox" defaultChecked data-section-toggle="preview-categories" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
-              </label>
-              <label className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
-                <span className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">
-                    drag_indicator
-                  </span>
-                  <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                    Featured Products Grid
-                  </span>
-                </span>
-                <input type="checkbox" defaultChecked data-section-toggle="preview-products" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
-              </label>
-            </section>
-            <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3">
-              <h2 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                Grid Layout
-              </h2>
-              <div className="grid grid-cols-2 gap-2.5">
-                <button id="layout-3col-btn" type="button" className="px-3.5 py-2 rounded-DEFAULT border-2 border-light-primary bg-light-surface-container-low font-label text-label-sm text-light-on-surface">
-                  <span data-design-text-token="label-sm">
-                    3-Column Grid
-                  </span>
-                </button>
-                <button id="layout-2col-btn" type="button" className="px-3.5 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
-                  <span data-design-text-token="label-sm">
-                    2-Column Editorial
-                  </span>
-                </button>
-              </div>
-            </section>
-          </aside>
-          <main className="lg:col-span-8 bg-light-surface-container-high p-6 md:p-8 flex flex-col items-center">
-            <div id="preview-frame" className="w-full max-w-4xl bg-light-surface border border-light-outline-variant rounded-xl overflow-hidden flex flex-col transition-transform duration-surface-enter ease-surface-enter">
-              <div className="bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-2.5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
-                </div>
-                <div className="px-4 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
-                   shop.commercestudio.io 
-                </div>
-                <span className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                  Live Preview
-                </span>
-              </div>
-              <div className="bg-light-surface border-b border-light-outline-variant px-6 h-14 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <span id="preview-brand-badge" className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
-                      storefront
-                    </span>
-                  </span>
-                  <span className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                    Commerce Studio
-                  </span>
-                </div>
-                <div className="hidden sm:flex items-center gap-5">
-                  <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                    Fashion
-                  </span>
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    Sports
-                  </span>
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    Electronics
-                  </span>
-                </div>
-                <span className="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">
-                  shopping_bag
-                </span>
-              </div>
-              <div className="p-6 flex flex-col gap-6">
-                <div id="preview-hero" className="relative rounded-lg overflow-hidden bg-ink">
-                  <img src="/assets/generated/hero-lookbook.jpg" alt="Storefront hero preview" className="w-full h-56 object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent flex items-end p-6">
-                    <div className="flex flex-col gap-2 max-w-md">
-                      <h3 className="font-display text-display-md-mobile text-on-ink" data-design-text-token="display-md-mobile">
-                        Autumn Gear, Built for Motion
-                      </h3>
-                      <span id="preview-hero-cta" className="inline-flex w-fit items-center px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">
-                         Shop Autumn Edit 
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div id="preview-categories" className="grid grid-cols-3 gap-3">
-                  <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-3 flex items-center justify-between">
-                    <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                      Fashion &amp; Clothing
-                    </span>
-                    <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
-                      arrow_forward
-                    </span>
-                  </div>
-                  <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-3 flex items-center justify-between">
-                    <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                      Sports &amp; Fitness
-                    </span>
-                    <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
-                      arrow_forward
-                    </span>
-                  </div>
-                  <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-3 flex items-center justify-between">
-                    <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                      Electronics
-                    </span>
-                    <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
-                      arrow_forward
-                    </span>
-                  </div>
-                </div>
-                <div id="preview-products" className="flex flex-col gap-3">
-                  <h4 className="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
-                    Featured Products
-                  </h4>
-                  <div id="preview-product-grid" className="grid grid-cols-3 gap-4">
-                    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT overflow-hidden">
-                      <img src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-full h-32 object-cover" />
-                      <div className="p-3 flex items-center justify-between gap-2">
-                        <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                          Merino Overshirt
-                        </span>
-                        <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                          $215
-                        </span>
-                      </div>
-                    </div>
-                    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT overflow-hidden">
-                      <img src="/assets/generated/product-runner.jpg" alt="Tempo Carbon Runner" className="w-full h-32 object-cover" />
-                      <div className="p-3 flex items-center justify-between gap-2">
-                        <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                          Tempo Runner
-                        </span>
-                        <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                          $178
-                        </span>
-                      </div>
-                    </div>
-                    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT overflow-hidden">
-                      <img src="/assets/stitch-image-1.jpg" alt="Studio ANC Headphones" className="w-full h-32 object-cover" />
-                      <div className="p-3 flex items-center justify-between gap-2">
-                        <span className="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                          Studio ANC
-                        </span>
-                        <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                          $289
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </main>
         </div>
+      </header>
+
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 px-4 py-6 md:px-8 lg:grid-cols-12">
+        <aside className="flex flex-col gap-4 lg:col-span-4 xl:col-span-3">
+          <section className="surface flex flex-col gap-3 p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="font-headline text-headline-sm text-light-on-surface">Palette</h2>
+              <span className="font-mono text-mono-sm text-light-on-surface-variant">{activeTheme.label}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {themes.map((entry) => {
+                const active = entry.key === theme
+                return (
+                  <button
+                    key={entry.key}
+                    type="button"
+                    onClick={() => setTheme(entry.key)}
+                    aria-pressed={active}
+                    className={`flex items-center gap-2.5 rounded-DEFAULT border-2 p-2.5 text-left transition-[border-color,background-color,box-shadow] ${
+                      active
+                        ? 'border-light-primary bg-light-surface-container-low shadow-soft'
+                        : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low'
+                    }`}
+                  >
+                    <span className={`h-5 w-5 shrink-0 rounded-full ${entry.swatch}`} />
+                    <span className="font-label text-label-sm text-light-on-surface">{entry.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+
+          <section className="surface flex flex-col gap-4 p-5">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">Typography</h2>
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-sm text-light-on-surface-variant">Headings</span>
+              <select
+                value={headingFont}
+                onChange={(event) => setHeadingFont(event.target.value)}
+                className="select-field w-full"
+              >
+                {headingFonts.map((font) => (
+                  <option key={font} value={font}>
+                    {font}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-sm text-light-on-surface-variant">Body UI</span>
+              <select
+                value={bodyFont}
+                onChange={(event) => setBodyFont(event.target.value)}
+                className="select-field w-full"
+              >
+                {bodyFonts.map((font) => (
+                  <option key={font} value={font}>
+                    {font}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </section>
+
+          <section className="surface flex flex-col gap-3 p-5">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">Hero &amp; brand</h2>
+            <div className="flex items-center justify-between gap-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3">
+              <div className="flex items-center gap-3">
+                <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full ${activeTheme.accent}`}>
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    storefront
+                  </span>
+                </span>
+                <div>
+                  <p className="font-label text-label-md text-light-on-surface">Brand mark</p>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">SVG or PNG · 120×120</p>
+                </div>
+              </div>
+              <button type="button" className="btn-secondary btn-sm">
+                Replace
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3">
+              <div className="flex items-center gap-3">
+                <img
+                  src={heroImage}
+                  alt="Current hero banner"
+                  className="h-10 w-14 rounded-sm border border-light-outline-variant object-cover"
+                />
+                <div>
+                  <p className="font-label text-label-md text-light-on-surface">Hero lookbook</p>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">16:9 · 1920×1080</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => fileRef.current?.click()} className="btn-secondary btn-sm">
+                Upload
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => handleHeroUpload(event.target.files?.[0])}
+              />
+            </div>
+          </section>
+
+          <section className="surface flex flex-col gap-3 p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="font-headline text-headline-sm text-light-on-surface">Homepage sections</h2>
+              <span className="font-body text-body-sm text-light-on-surface-variant">Visibility</span>
+            </div>
+            {[
+              { key: 'hero' as const, label: 'Lookbook hero banner' },
+              { key: 'categories' as const, label: 'Category showcase' },
+              { key: 'products' as const, label: 'Featured products grid' },
+            ].map((section) => (
+              <label
+                key={section.key}
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">
+                    drag_indicator
+                  </span>
+                  <span className="font-label text-label-md text-light-on-surface">{section.label}</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={sections[section.key]}
+                  onChange={(event) =>
+                    setSections((current) => ({ ...current, [section.key]: event.target.checked }))
+                  }
+                  className="rounded border-light-outline text-light-primary focus:ring-light-primary"
+                />
+              </label>
+            ))}
+          </section>
+
+          <section className="surface flex flex-col gap-3 p-5">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">Grid layout</h2>
+            <div className="grid grid-cols-2 gap-2.5">
+              {[
+                { key: '3' as const, label: '3-column grid' },
+                { key: '2' as const, label: '2-column editorial' },
+              ].map((option) => (
+                <button
+                  key={option.key}
+                  type="button"
+                  onClick={() => setLayout(option.key)}
+                  aria-pressed={layout === option.key}
+                  className={`rounded-DEFAULT border-2 px-3 py-2 font-label text-label-sm transition-colors ${
+                    layout === option.key
+                      ? 'border-light-primary bg-light-surface-container-low text-light-on-surface'
+                      : 'border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </section>
+        </aside>
+
+        <main className="lg:col-span-8 xl:col-span-9">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+            <div className="flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low p-1">
+              {[
+                { key: 'desktop' as const, icon: 'desktop_windows', label: 'Desktop' },
+                { key: 'mobile' as const, icon: 'smartphone', label: 'Mobile' },
+              ].map((option) => (
+                <button
+                  key={option.key}
+                  type="button"
+                  onClick={() => setDevice(option.key)}
+                  aria-pressed={device === option.key}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-sm transition-colors ${
+                    device === option.key
+                      ? 'bg-light-surface-container-lowest text-light-on-surface shadow-soft'
+                      : 'text-light-on-surface-variant hover:text-light-on-surface'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    {option.icon}
+                  </span>
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-success" />
+              Live preview
+            </span>
+          </div>
+
+          <div className="flex justify-center rounded-xl bg-light-surface-container-high p-4 md:p-6">
+            <div
+              className={`w-full overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface shadow-float transition-[max-width] duration-500 ease-surface-enter ${
+                device === 'mobile' ? 'max-w-[390px]' : 'max-w-4xl'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-light-outline-variant" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-light-outline-variant" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-light-outline-variant" />
+                </div>
+                <div className="truncate rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-1 font-mono text-mono-sm text-light-on-surface-variant">
+                  shop.commercestudio.io
+                </div>
+                <span className="hidden font-label text-label-sm text-light-primary sm:inline">Preview</span>
+              </div>
+
+              <div
+                style={{ fontFamily: `"${bodyFont}", ui-sans-serif, system-ui` }}
+                className="border-b border-light-outline-variant bg-light-surface px-4 md:px-6"
+              >
+                <div className="flex h-14 items-center justify-between gap-4">
+                  <div className="flex items-center gap-2">
+                    <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full ${activeTheme.accent}`}>
+                      <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                        storefront
+                      </span>
+                    </span>
+                    <span
+                      style={{ fontFamily: `"${headingFont}", ui-sans-serif, system-ui` }}
+                      className="font-headline text-headline-sm text-light-on-surface"
+                    >
+                      Commerce Studio
+                    </span>
+                  </div>
+                  <div className="hidden items-center gap-5 sm:flex">
+                    {['Fashion', 'Sports', 'Electronics'].map((item, index) => (
+                      <span
+                        key={item}
+                        className={`font-label text-label-sm ${
+                          index === 0 ? 'text-light-on-surface' : 'text-light-on-surface-variant'
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">
+                    shopping_bag
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-6 p-4 md:p-6">
+                {sections.hero ? (
+                  <div className="relative animate-fade-in overflow-hidden rounded-lg bg-ink">
+                    <img
+                      src={heroImage}
+                      alt="Storefront hero preview"
+                      className="h-52 w-full object-cover md:h-56"
+                    />
+                    <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-5 md:p-6">
+                      <div className="flex max-w-md flex-col gap-2">
+                        <h3
+                          style={{ fontFamily: `"${headingFont}", ui-sans-serif, system-ui` }}
+                          className="font-display text-display-md-mobile text-on-ink"
+                        >
+                          Autumn Gear, Built for Motion
+                        </h3>
+                        <span className={`inline-flex w-fit items-center rounded-full px-4 py-1.5 font-label text-label-sm ${activeTheme.accent}`}>
+                          Shop Autumn Edit
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {sections.categories ? (
+                  <div className="grid animate-fade-in grid-cols-1 gap-3 sm:grid-cols-3">
+                    {['Fashion & Clothing', 'Sports & Fitness', 'Electronics'].map((label) => (
+                      <div
+                        key={label}
+                        className="flex items-center justify-between gap-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-3 transition-shadow hover:shadow-soft"
+                      >
+                        <span className="font-label text-label-sm text-light-on-surface">{label}</span>
+                        <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
+                          arrow_forward
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+
+                {sections.products ? (
+                  <div className="flex animate-fade-in flex-col gap-3">
+                    <h4
+                      style={{ fontFamily: `"${headingFont}", ui-sans-serif, system-ui` }}
+                      className="font-headline text-headline-sm text-light-on-surface"
+                    >
+                      Featured Products
+                    </h4>
+                    <div className={`grid gap-4 ${layout === '3' ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
+                      {products.slice(0, layout === '3' ? 3 : 2).map((product) => (
+                        <div
+                          key={product.id}
+                          className={`overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest transition-shadow hover:shadow-card ${
+                            layout === '2' ? 'sm:flex' : ''
+                          }`}
+                        >
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className={`w-full object-cover ${layout === '2' ? 'h-32 sm:w-32' : 'h-32'}`}
+                          />
+                          <div className="flex flex-1 items-center justify-between gap-2 p-3">
+                            <span className="font-label text-label-sm text-light-on-surface">{product.name}</span>
+                            <span className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
+                              {formatPrice(product.price)}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {!sections.hero && !sections.categories && !sections.products ? (
+                  <p className="py-10 text-center font-body text-body-md text-light-on-surface-variant">
+                    Every section is hidden. Toggle one on to see the preview.
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
-    </>
+    </div>
   )
 }

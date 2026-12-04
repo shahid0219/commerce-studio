@@ -1,134 +1,221 @@
-import { Link } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { MobileShell } from '../../components/MobileShell'
+import { useCart } from '../../lib/cart'
+import { findProduct, products } from '../../lib/catalog'
+import { formatPrice } from '../../lib/hooks'
+
+const galleryExtras = [
+  '/assets/generated/product-overshirt-detail.jpg',
+  '/assets/generated/hero-lookbook.jpg',
+]
 
 export default function MobileProduct() {
+  const [params] = useSearchParams()
+  const product = findProduct(params.get('id') ?? '') ?? products[0]
+  const gallery = useMemo(() => [product.image, ...galleryExtras].slice(0, 3), [product])
+  const [activeImage, setActiveImage] = useState(0)
+  const [size, setSize] = useState(product.sizes?.[2] ?? product.meta ?? 'One size')
+  const [qty, setQty] = useState(1)
+  const [added, setAdded] = useState(false)
+  const { add, count } = useCart()
+  const navigate = useNavigate()
+
+  function addToBag() {
+    add({
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      image: product.image,
+      size,
+      meta: product.meta,
+    }, qty)
+    setAdded(true)
+    window.setTimeout(() => setAdded(false), 2200)
+  }
+
   return (
-    <>
-      <div className="min-h-[884px] flex flex-col max-w-md mx-auto">
-        <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-4 h-14 flex items-center justify-between gap-3">
-          <Link to="/mobile/search" aria-label="Back to Catalog" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              arrow_back
-            </span>
-          </Link>
-          <span className="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">
-            Merino Overshirt
+    <MobileShell title={product.name} back="/mobile/search">
+      <div className="relative">
+        <img
+          key={activeImage}
+          src={gallery[activeImage]}
+          alt={product.name}
+          className="h-[360px] w-full animate-fade-in object-cover"
+        />
+        {product.badge ? (
+          <span className="absolute left-4 top-4 rounded-full bg-light-surface-container-lowest/90 px-2.5 py-1 font-label text-label-sm text-light-primary backdrop-blur">
+            {product.badge}
           </span>
-          <Link to="/mobile/bag" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open shopping bag, 3 items" className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              shopping_bag
-            </span>
-            <span id="mob-bag-badge" className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-primary text-light-on-primary font-mono tabular-nums">
-              <span className="text-label-sm" data-design-text-token="label-sm">
-                3
-              </span>
-            </span>
-          </Link>
-        </header>
-        <main className="flex-1 px-4 py-4 pb-8 flex flex-col gap-4">
-          <div className="flex flex-col gap-2.5">
-            <div className="aspect-[4/3] rounded-xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
-              <img id="mob-main-img" src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-full h-full object-cover" />
-            </div>
-            <div className="grid grid-cols-4 gap-2">
-              <button type="button" data-img="../../images/prod_coat.jpg" className="mob-thumb aspect-square rounded-DEFAULT overflow-hidden border-2 border-light-primary">
-                <img src="/assets/generated/product-overshirt.jpg" alt="Front" className="w-full h-full object-cover" />
-              </button>
-              <button type="button" data-img="../../images/prod_coat_detail1.jpg" className="mob-thumb aspect-square rounded-DEFAULT overflow-hidden border border-light-outline-variant">
-                <img src="/assets/generated/product-overshirt-detail.jpg" alt="Detail" className="w-full h-full object-cover" />
-              </button>
-              <button type="button" data-img="../../images/prod_coat_detail2.jpg" className="mob-thumb aspect-square rounded-DEFAULT overflow-hidden border border-light-outline-variant">
-                <img src="/assets/generated/product-overshirt.jpg" alt="Back" className="w-full h-full object-cover" />
-              </button>
-              <button type="button" data-img="../../images/cat_fashion.jpg" className="mob-thumb aspect-square rounded-DEFAULT overflow-hidden border border-light-outline-variant">
-                <img src="/assets/generated/product-overshirt.jpg" alt="Styled" className="w-full h-full object-cover" />
-              </button>
-            </div>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
-                Fashion &amp; Clothing
-              </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                In Stock · 14 left
-              </span>
-            </div>
-            <h1 className="font-display text-display-md-mobile text-light-on-surface" data-design-text-token="display-md-mobile">
-              Merino Wool Overshirt
-            </h1>
-            <span className="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
-              $215.00
-            </span>
-          </div>
-          <p className="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-             Double-faced 420gsm Italian merino wool in warm ochre with natural horn buttons and a relaxed boxy drape. 
-          </p>
-          <div className="flex flex-col gap-2">
-            <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-              Select Size
-            </span>
-            <div className="grid grid-cols-5 gap-2">
-              <button type="button" className="mob-size py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
-                <span data-design-text-token="label-md">
-                  XS
-                </span>
-              </button>
-              <button type="button" className="mob-size py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
-                <span data-design-text-token="label-md">
-                  S
-                </span>
-              </button>
-              <button type="button" className="mob-size py-2.5 rounded-DEFAULT bg-light-surface-container-low border-2 border-light-primary text-light-on-surface font-label text-label-md">
-                <span data-design-text-token="label-md">
-                  M
-                </span>
-              </button>
-              <button type="button" className="mob-size py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
-                <span data-design-text-token="label-md">
-                  L
-                </span>
-              </button>
-              <button type="button" className="mob-size py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
-                <span data-design-text-token="label-md">
-                  XL
-                </span>
-              </button>
-            </div>
-          </div>
-          <div className="flex items-center justify-between py-2">
-            <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-              Quantity
-            </span>
-            <div className="inline-flex items-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1">
-              <button id="mob-qty-dec" type="button" aria-label="Decrease quantity" className="w-9 h-9 rounded-full inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  remove
-                </span>
-              </button>
-              <span id="mob-qty-val" className="w-8 text-center font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">
-                1
-              </span>
-              <button id="mob-qty-inc" type="button" aria-label="Increase quantity" className="w-9 h-9 rounded-full inline-flex items-center justify-center">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  add
-                </span>
-              </button>
-            </div>
-          </div>
-        </main>
-        <div className="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant p-4 flex items-center gap-3">
-          <button id="mob-add-cart" type="button" className="flex-1 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">
-            <span data-design-text-token="label-md">
-              Add to Cart
-            </span>
+        ) : null}
+        <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-ink/60 px-2.5 py-1 font-mono text-mono-sm text-on-ink backdrop-blur">
+          {activeImage + 1} / {gallery.length}
+        </span>
+      </div>
+
+      <div className="flex gap-2 px-4 pt-3">
+        {gallery.map((image, index) => (
+          <button
+            key={image}
+            type="button"
+            onClick={() => setActiveImage(index)}
+            aria-label={`View image ${index + 1}`}
+            aria-pressed={activeImage === index}
+            className={`h-16 w-16 overflow-hidden rounded-DEFAULT border-2 transition-[border-color,opacity] ${
+              activeImage === index
+                ? 'border-light-primary'
+                : 'border-transparent opacity-70 hover:opacity-100'
+            }`}
+          >
+            <img src={image} alt="" className="h-full w-full object-cover" />
           </button>
-          <Link to="/mobile/checkout" className="flex-1 py-3 rounded-full bg-ink text-on-ink font-label text-label-md text-center shrink-0">
-            <span data-design-text-token="label-md">
-              Buy Now
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-5 px-4 pb-40 pt-5">
+        <div>
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="font-headline text-headline-md text-light-on-surface">{product.name}</h1>
+            <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+              {formatPrice(product.price)}
             </span>
+          </div>
+          <div className="mt-1 flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
+              star
+            </span>
+            <span className="font-label text-label-sm text-light-on-surface">4.8</span>
+            <span className="font-body text-body-sm text-light-on-surface-variant">· 126 reviews</span>
+          </div>
+          <p className="mt-3 font-body text-body-md text-light-on-surface-variant">{product.description}</p>
+        </div>
+
+        {product.sizes ? (
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <h2 className="font-label text-label-md text-light-on-surface">Select size</h2>
+              <span className="font-label text-label-sm text-light-primary">Size guide</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {product.sizes.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setSize(option)}
+                  aria-pressed={size === option}
+                  className={`min-w-11 rounded-DEFAULT border-2 px-3 py-2 font-label text-label-md transition-all ${
+                    size === option
+                      ? 'border-light-primary bg-light-surface-container-low text-light-on-surface'
+                      : 'border-light-outline-variant text-light-on-surface-variant hover:border-light-outline'
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        <div className="flex items-center justify-between rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-2">
+          <span className="pl-2 font-label text-label-md text-light-on-surface">Quantity</span>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setQty((value) => Math.max(1, value - 1))}
+              disabled={qty <= 1}
+              className="btn-icon h-8 w-8 disabled:opacity-40"
+              aria-label="Decrease quantity"
+            >
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                remove
+              </span>
+            </button>
+            <span className="min-w-4 text-center font-mono text-mono-md tabular-nums">{qty}</span>
+            <button
+              type="button"
+              onClick={() => setQty((value) => Math.min(9, value + 1))}
+              className="btn-icon h-8 w-8"
+              aria-label="Increase quantity"
+            >
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                add
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            { icon: 'local_shipping', title: 'Free express', note: 'Over $150' },
+            { icon: 'undo', title: '30-day returns', note: 'Prepaid label' },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex items-start gap-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-3"
+            >
+              <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
+                {item.icon}
+              </span>
+              <div>
+                <p className="font-label text-label-sm text-light-on-surface">{item.title}</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{item.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Link
+            to={`/mobile/search?category=${product.categoryKey}`}
+            className="link-underline font-label text-label-md"
+          >
+            More from {product.category}
           </Link>
         </div>
       </div>
-    </>
+
+      <div className="fixed inset-x-0 bottom-[68px] z-20 border-t border-light-outline-variant bg-light-surface/95 px-4 py-3 backdrop-blur-xl">
+        <div className="flex items-center gap-3">
+          <div className="flex flex-col">
+            <span className="font-body text-body-sm text-light-on-surface-variant">Total</span>
+            <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+              {formatPrice(product.price * qty)}
+            </span>
+          </div>
+          <button type="button" onClick={addToBag} className="btn-primary btn-md flex-1">
+            {added ? (
+              <>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  check
+                </span>
+                Added to bag
+              </>
+            ) : (
+              'Add to Bag'
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              addToBag()
+              navigate('/mobile/bag')
+            }}
+            className="btn btn-md bg-ink text-on-ink hover:opacity-90"
+            aria-label="Buy now"
+          >
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+              bolt
+            </span>
+            <span className="sr-only">Buy now</span>
+          </button>
+        </div>
+        {count > 0 ? (
+          <p className="mt-1.5 text-center font-body text-body-sm text-light-on-surface-variant">
+            {count} {count === 1 ? 'item' : 'items'} in your bag
+          </p>
+        ) : null}
+      </div>
+    </MobileShell>
   )
 }
