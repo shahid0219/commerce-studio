@@ -71,7 +71,7 @@ export default function StorefrontHome() {
         <main className="flex-1">
           <section className="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl">
             <div className="relative rounded-xl overflow-hidden bg-ink border border-light-outline-variant">
-              <img src="/assets/stitch-image-1.jpg" alt="Curated autumn essentials featuring a tailored terracotta wool coat, brushed bronze headphones, and performance sneakers" className="w-full h-[460px] md:h-[520px] object-cover" />
+              <img src="/assets/generated/hero-lookbook.jpg" alt="Curated autumn essentials featuring a tailored terracotta wool coat, brushed bronze headphones, and performance sneakers" className="w-full h-[460px] md:h-[520px] object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent flex items-end">
                 <div className="p-8 md:p-12 max-w-2xl flex flex-col gap-4">
                   <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">

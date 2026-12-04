@@ -39,19 +39,19 @@ export default function MobileCheckout() {
               <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
                 Email
               </span>
-              <input type="email" value="elena.rostova@studio.co" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md" />
+              <input type="email" defaultValue="elena.rostova@studio.co" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md" />
             </label>
             <label className="flex flex-col gap-1">
               <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
                 Full name
               </span>
-              <input type="text" value="Elena Rostova" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md" />
+              <input type="text" defaultValue="Elena Rostova" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md" />
             </label>
             <label className="flex flex-col gap-1">
               <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
                 Street address
               </span>
-              <input type="text" value="742 Valencia St, San Francisco, CA" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md" />
+              <input type="text" defaultValue="742 Valencia St, San Francisco, CA" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant text-body-md" />
             </label>
           </section>
           <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2.5">
@@ -60,7 +60,7 @@ export default function MobileCheckout() {
             </h2>
             <label className="p-3 rounded-DEFAULT border-2 border-light-primary bg-light-surface-container-low flex items-center justify-between">
               <span className="flex items-center gap-2.5">
-                <input type="radio" name="mob-del" checked className="text-light-primary focus:ring-light-primary" />
+                <input type="radio" name="mob-del" defaultChecked className="text-light-primary focus:ring-light-primary" />
                 <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                   Express Courier
                 </span>
@@ -102,7 +102,7 @@ export default function MobileCheckout() {
                 </span>
               </button>
             </div>
-            <input type="text" aria-label="Card number" value="4242 •••• •••• 4242" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md" />
+            <input type="text" aria-label="Card number" defaultValue="4242 •••• •••• 4242" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md" />
           </section>
         </main>
         <div className="sticky bottom-0 z-30 bg-light-surface border-t border-light-outline-variant p-4">

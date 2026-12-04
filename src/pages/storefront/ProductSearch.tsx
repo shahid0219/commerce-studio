@@ -122,25 +122,25 @@ export default function ProductSearch() {
                   Category
                 </h3>
                 <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input type="radio" name="cat-filter" value="all" checked className="text-light-primary border-light-outline focus:ring-light-primary" />
+                  <input type="radio" name="cat-filter" defaultValue="all" defaultChecked className="text-light-primary border-light-outline focus:ring-light-primary" />
                   <span className="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
                     All Categories (6)
                   </span>
                 </label>
                 <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input type="radio" name="cat-filter" value="fashion" className="text-light-primary border-light-outline focus:ring-light-primary" />
+                  <input type="radio" name="cat-filter" defaultValue="fashion" className="text-light-primary border-light-outline focus:ring-light-primary" />
                   <span className="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
                     Fashion &amp; Clothing (2)
                   </span>
                 </label>
                 <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input type="radio" name="cat-filter" value="sports" className="text-light-primary border-light-outline focus:ring-light-primary" />
+                  <input type="radio" name="cat-filter" defaultValue="sports" className="text-light-primary border-light-outline focus:ring-light-primary" />
                   <span className="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
                     Sports &amp; Fitness (2)
                   </span>
                 </label>
                 <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input type="radio" name="cat-filter" value="electronics" className="text-light-primary border-light-outline focus:ring-light-primary" />
+                  <input type="radio" name="cat-filter" defaultValue="electronics" className="text-light-primary border-light-outline focus:ring-light-primary" />
                   <span className="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
                     Electronics &amp; Gadgets (2)
                   </span>
@@ -155,7 +155,7 @@ export default function ProductSearch() {
                     $400
                   </span>
                 </div>
-                <input id="price-range-slider" type="range" min="100" max="400" step="25" value="400" className="w-full accent-light-primary" />
+                <input id="price-range-slider" type="range" min="100" max="400" step="25" defaultValue="400" className="w-full accent-light-primary" />
                 <div className="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
                   <span>
                     $100
@@ -173,7 +173,7 @@ export default function ProductSearch() {
                   <span className="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
                     In stock only
                   </span>
-                  <input type="checkbox" checked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                  <input type="checkbox" defaultChecked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
                 </label>
               </div>
             </aside>

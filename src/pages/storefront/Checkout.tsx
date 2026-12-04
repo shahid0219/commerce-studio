@@ -49,19 +49,19 @@ export default function Checkout() {
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Email address
                     </span>
-                    <input type="email" value="elena.rostova@studio.co" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="email" defaultValue="elena.rostova@studio.co" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Full name
                     </span>
-                    <input type="text" value="Elena Rostova" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="text" defaultValue="Elena Rostova" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Phone number
                     </span>
-                    <input type="tel" value="+1 (415) 555-0194" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="tel" defaultValue="+1 (415) 555-0194" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                 </div>
               </section>
@@ -74,26 +74,26 @@ export default function Checkout() {
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Street address
                     </span>
-                    <input type="text" value="742 Valencia Street, Apt 4B" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="text" defaultValue="742 Valencia Street, Apt 4B" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       City
                     </span>
-                    <input type="text" value="San Francisco" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="text" defaultValue="San Francisco" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                   <div className="grid grid-cols-2 gap-3">
                     <label className="flex flex-col gap-1.5">
                       <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                         State
                       </span>
-                      <input type="text" value="CA" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                      <input type="text" defaultValue="CA" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                     </label>
                     <label className="flex flex-col gap-1.5">
                       <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                         ZIP
                       </span>
-                      <input type="text" value="94110" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                      <input type="text" defaultValue="94110" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                     </label>
                   </div>
                 </div>
@@ -105,7 +105,7 @@ export default function Checkout() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="p-4 rounded-DEFAULT border-2 border-light-primary bg-light-surface-container-low flex items-start justify-between gap-3 cursor-pointer">
                     <div className="flex items-start gap-2.5">
-                      <input type="radio" name="delivery" value="0" checked className="mt-0.5 text-light-primary focus:ring-light-primary" />
+                      <input type="radio" name="delivery" defaultValue="0" defaultChecked className="mt-0.5 text-light-primary focus:ring-light-primary" />
                       <div>
                         <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                           Express Courier
@@ -121,7 +121,7 @@ export default function Checkout() {
                   </label>
                   <label className="p-4 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest flex items-start justify-between gap-3 cursor-pointer hover:bg-light-surface-container-low">
                     <div className="flex items-start gap-2.5">
-                      <input type="radio" name="delivery" value="18" className="mt-0.5 text-light-primary focus:ring-light-primary" />
+                      <input type="radio" name="delivery" defaultValue="18" className="mt-0.5 text-light-primary focus:ring-light-primary" />
                       <div>
                         <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                           Same-Day Local
@@ -163,19 +163,19 @@ export default function Checkout() {
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Card number
                     </span>
-                    <input type="text" value="4242 •••• •••• 4242" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="text" defaultValue="4242 •••• •••• 4242" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Expiration
                     </span>
-                    <input type="text" value="09 / 28" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="text" defaultValue="09 / 28" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Security code
                     </span>
-                    <input type="text" value="842" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                    <input type="text" defaultValue="842" className="w-full px-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
                   </label>
                 </div>
               </section>

@@ -344,7 +344,7 @@ export default function AdminDiscounts() {
                     <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
                       Expiry date
                     </span>
-                    <input id="new-exp" type="date" value="2027-01-31" className="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" />
+                    <input id="new-exp" type="date" defaultValue="2027-01-31" className="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" />
                   </label>
                 </div>
                 <button id="publish-coupon-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">

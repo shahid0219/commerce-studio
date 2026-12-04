@@ -151,7 +151,7 @@ export default function AdminCategories() {
                         </span>
                       </div>
                       <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" checked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                        <input type="checkbox" defaultChecked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
                         <span className="font-label text-label-sm text-success" data-design-text-token="label-sm">
                           Visible
                         </span>
@@ -202,7 +202,7 @@ export default function AdminCategories() {
                         </span>
                       </div>
                       <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" checked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                        <input type="checkbox" defaultChecked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
                         <span className="font-label text-label-sm text-success" data-design-text-token="label-sm">
                           Visible
                         </span>
@@ -253,7 +253,7 @@ export default function AdminCategories() {
                         </span>
                       </div>
                       <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" checked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                        <input type="checkbox" defaultChecked className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
                         <span className="font-label text-label-sm text-success" data-design-text-token="label-sm">
                           Visible
                         </span>

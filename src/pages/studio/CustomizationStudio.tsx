@@ -87,7 +87,7 @@ export default function CustomizationStudio() {
                     Headings
                   </span>
                   <select className="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                    <option selected>
+                    <option>
                       Outfit
                     </option>
                     <option>
@@ -103,7 +103,7 @@ export default function CustomizationStudio() {
                     Body UI
                   </span>
                   <select className="w-full px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                    <option selected>
+                    <option>
                       Instrument Sans
                     </option>
                     <option>
@@ -179,7 +179,7 @@ export default function CustomizationStudio() {
                     Lookbook Hero Banner
                   </span>
                 </span>
-                <input type="checkbox" checked data-section-toggle="preview-hero" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                <input type="checkbox" defaultChecked data-section-toggle="preview-hero" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
               </label>
               <label className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
                 <span className="flex items-center gap-2.5">
@@ -190,7 +190,7 @@ export default function CustomizationStudio() {
                     Category Showcase Strip
                   </span>
                 </span>
-                <input type="checkbox" checked data-section-toggle="preview-categories" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                <input type="checkbox" defaultChecked data-section-toggle="preview-categories" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
               </label>
               <label className="flex items-center justify-between gap-3 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
                 <span className="flex items-center gap-2.5">
@@ -201,7 +201,7 @@ export default function CustomizationStudio() {
                     Featured Products Grid
                   </span>
                 </span>
-                <input type="checkbox" checked data-section-toggle="preview-products" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
+                <input type="checkbox" defaultChecked data-section-toggle="preview-products" className="rounded border-light-outline text-light-primary focus:ring-light-primary" />
               </label>
             </section>
             <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3">
