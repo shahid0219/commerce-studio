@@ -113,7 +113,8 @@ export default function AdminDiscounts() {
                       </td>
                       <td className="table-cell font-body text-body-md text-light-on-surface">
                         <span data-design-text-token="body-md">
-                          $20.00 fixed
+                          ₹20.00 fixed
+
                         </span>
                       </td>
                       <td className="table-cell font-mono text-mono-sm text-light-on-surface-variant tabular-nums">

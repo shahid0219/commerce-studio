@@ -64,10 +64,12 @@ export default function AdminInventory() {
                   Inventory Value
                 </span>
                 <p className="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
-                  $418,900
+                  ₹418,900
+
                 </p>
                 <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                  San Francisco &amp; Austin hubs
+                  Mumbai &amp; Bangalore hubs
+
                 </span>
               </article>
             </section>

@@ -11,6 +11,7 @@ export type Product = {
   badge?: string
   sizes?: string[]
   meta?: string
+  gallery?: { src: string; alt: string; label: string }[]
 }
 
 export const products: Product[] = [
@@ -19,19 +20,41 @@ export const products: Product[] = [
     name: 'Merino Wool Overshirt',
     category: 'Fashion & Clothing',
     categoryKey: 'fashion',
-    price: 215,
+    price: 2150,
     image: '/assets/generated/product-overshirt.jpg',
     description: 'Double-faced Italian merino in warm ochre with horn buttons.',
     badge: 'Bestseller',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     meta: 'Ochre / M',
+    gallery: [
+      {
+        src: '/assets/generated/product-overshirt.jpg',
+        alt: 'Merino Wool Overshirt, front view on a dress form',
+        label: 'Front',
+      },
+      {
+        src: '/assets/generated/product-overshirt-model.jpg',
+        alt: 'Model wearing the overshirt over a cream ribbed knit',
+        label: 'On body',
+      },
+      {
+        src: '/assets/generated/product-overshirt-detail.jpg',
+        alt: 'Close-up of the felted merino collar and horn button',
+        label: 'Fabric',
+      },
+      {
+        src: '/assets/generated/hero-lookbook.jpg',
+        alt: 'Overshirt styled with knitwear, outerwear and accessories',
+        label: 'Styled',
+      },
+    ],
   },
   {
     id: 'tempo-runner',
     name: 'Tempo Carbon Runner',
     category: 'Sports & Fitness',
     categoryKey: 'sports',
-    price: 178,
+    price: 1780,
     image: '/assets/generated/product-runner.jpg',
     description: 'Nitrogen-infused midsole with breathable terracotta knit upper.',
     badge: 'New season',
@@ -43,7 +66,7 @@ export const products: Product[] = [
     name: 'Studio ANC Headphones',
     category: 'Electronics & Gadgets',
     categoryKey: 'electronics',
-    price: 289,
+    price: 6999,
     image: '/assets/stitch-image-1.jpg',
     description: 'Brushed bronze aluminum yoke with 42-hour spatial playback.',
     badge: "Editor's pick",
@@ -54,7 +77,7 @@ export const products: Product[] = [
     name: 'Apex Titanium GPS Watch',
     category: 'Sports & Fitness',
     categoryKey: 'sports',
-    price: 345,
+    price: 12999,
     image: '/assets/generated/product-watch.jpg',
     description: 'Dual-band GPS, sapphire crystal, and woven nylon trail strap.',
     meta: 'Titanium / Sand',
@@ -64,7 +87,7 @@ export const products: Product[] = [
     name: 'Tactile 65% Keyboard',
     category: 'Electronics & Gadgets',
     categoryKey: 'electronics',
-    price: 195,
+    price: 4999,
     image: '/assets/stitch-image-4.jpg',
     description: 'Gasket-mounted aluminium board with warm terracotta keycaps.',
     meta: 'Terracotta',
@@ -74,7 +97,7 @@ export const products: Product[] = [
     name: 'Weekend Leather Tote',
     category: 'Fashion & Clothing',
     categoryKey: 'fashion',
-    price: 260,
+    price: 5999,
     image: '/assets/generated/product-tote.jpg',
     description: 'Vegetable-tanned leather carryall with solid brass hardware.',
     meta: 'Tan',
@@ -84,7 +107,7 @@ export const products: Product[] = [
     name: 'Cast-Iron Kettlebell 16kg',
     category: 'Sports & Fitness',
     categoryKey: 'sports',
-    price: 110,
+    price: 2499,
     image: '/assets/stitch-image-2.jpg',
     description: 'Powder-coated competition kettlebell with a machined handle.',
     meta: '16 kg',
@@ -96,19 +119,19 @@ export const categories: { key: ProductCategory; label: string; note: string; im
     key: 'fashion',
     label: 'Fashion & Clothing',
     note: '148 tailored essentials',
-    image: '/assets/generated/product-overshirt.jpg',
+    image: '/assets/generated/category-fashion.jpg',
   },
   {
     key: 'sports',
     label: 'Sports & Fitness',
     note: '94 training & recovery items',
-    image: '/assets/stitch-image-2.jpg',
+    image: '/assets/generated/category-sports.jpg',
   },
   {
     key: 'electronics',
     label: 'Electronics & Gadgets',
     note: '62 studio & everyday devices',
-    image: '/assets/stitch-image-1.jpg',
+    image: '/assets/generated/category-electronics.jpg',
   },
 ]
 

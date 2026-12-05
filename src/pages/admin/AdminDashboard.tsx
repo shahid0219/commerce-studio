@@ -21,9 +21,9 @@ const revenueSeries = [
 ]
 
 const categoryShare = [
-  { label: 'Fashion & Clothing', value: 54120, percent: 42, orders: 624, bar: 'bg-light-primary' },
-  { label: 'Electronics & Gadgets', value: 44950, percent: 35, orders: 418, bar: 'bg-ink' },
-  { label: 'Sports & Fitness', value: 29380, percent: 23, orders: 440, bar: 'bg-light-secondary' },
+  { label: 'Fashion & Clothing', value: 54120, percent: 42, orders: 624, color: '#903F00' },
+  { label: 'Electronics & Gadgets', value: 44950, percent: 35, orders: 418, color: '#1E293B' },
+  { label: 'Sports & Fitness', value: 29380, percent: 23, orders: 440, color: '#897267' },
 ]
 
 const orders = [
@@ -90,7 +90,7 @@ export default function AdminDashboard() {
             money
             delta="+14.2%"
             deltaTone="up"
-            note="vs. $112,480 prior period"
+            note="vs. ₹112,480 prior period"
             icon="payments"
           />
           <StatCard
@@ -147,7 +147,6 @@ export default function AdminDashboard() {
               <div ref={chartRef}>
                 <div className="flex h-56 items-end gap-1.5 sm:gap-2" role="img" aria-label="Daily net revenue over twelve periods">
                   {revenueSeries.map((point, index) => {
-                    const isCurrent = index >= 9
                     const height = Math.max((point.value / max) * 100, 4)
                     return (
                       <button
@@ -161,21 +160,15 @@ export default function AdminDashboard() {
                         className="group relative flex h-full flex-1 flex-col justify-end rounded-t-md focus-visible:outline-none"
                       >
                         {hovered === index ? (
-                          <span className="absolute -top-1 left-1/2 z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-sm tabular-nums text-light-on-surface shadow-card">
+                          <span className="absolute -top-1 left-1/2 z-10 -translate-x-1/2 -translate-y-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-mono text-mono-sm tabular-nums text-light-on-surface shadow-xl">
                             {formatPrice(point.value)}
                           </span>
                         ) : null}
                         <span
-                          style={{
-                            height: chartVisible ? `${height}%` : '0%',
-                            transitionDelay: `${index * 45}ms`,
-                          }}
-                          className={`w-full rounded-t-md transition-[height,background-color,filter] duration-700 ease-surface-enter ${
-                            isCurrent
-                              ? 'bg-gradient-to-t from-light-primary to-light-primary-container group-hover:brightness-110'
-                              : 'bg-light-surface-variant group-hover:bg-light-outline-variant'
-                          }`}
-                        />
+          style={{
+            height: chartVisible ? `${height}%` : '0%',            transitionDelay: `${index * 45}ms`,            transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',          }}
+          className="w-full rounded-t-md transition-[height,background-color] duration-700 ease-surface-enter ${index >= 9 ? 'from-light-primary to-light-primary-container hover:brightness-110' : 'bg-light-surface-variant hover:bg-light-outline-variant'}"
+        />
                       </button>
                     )
                   })}
@@ -202,7 +195,7 @@ export default function AdminDashboard() {
               </div>
 
               <div className="flex flex-col gap-5">
-                {categoryShare.map((category, index) => (
+                {categoryShare.map((category) => (
                   <div key={category.label} className="flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-label text-label-md text-light-on-surface">
@@ -214,8 +207,8 @@ export default function AdminDashboard() {
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-light-surface-container">
                       <div
-                        className={`h-full rounded-full ${category.bar} transition-[width] duration-[1100ms] ease-surface-enter`}
-                        style={{ width: `${category.percent}%`, transitionDelay: `${index * 120}ms` }}
+                        className={`h-full rounded-full bg-${category.color} transition-[width] duration-900ms ease-surface-enter`}
+                        style={{ width: `${category.percent}%` }}
                       />
                     </div>
                     <span className="font-body text-body-sm text-light-on-surface-variant">

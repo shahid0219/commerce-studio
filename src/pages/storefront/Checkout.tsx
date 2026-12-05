@@ -43,10 +43,8 @@ export default function Checkout() {
       <div className="mx-auto w-full max-w-7xl px-page-margin py-gutter-xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
-              Secure checkout
-            </p>
-            <h1 className="mt-1 font-headline text-headline-lg text-light-on-surface">Checkout</h1>
+            <p className="eyebrow">Secure checkout</p>
+            <h1 className="mt-2 font-display text-display-xl text-light-on-surface">Checkout</h1>
           </div>
           <Link to="/bag" className="link-underline font-label text-label-md">
             Back to Bag
@@ -71,11 +69,11 @@ export default function Checkout() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface">Full name</span>
-                    <input type="text" defaultValue="Elena Rostova" className="field-square" required />
+                    <input type="text" defaultValue="Arjun Mehta" className="field-square" required />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface">Phone number</span>
-                    <input type="tel" defaultValue="+1 (415) 555-0194" className="field-square" />
+                    <input type="tel" defaultValue="+91 98765 12345" className="field-square" required />
                   </label>
                 </div>
               </section>
@@ -84,26 +82,58 @@ export default function Checkout() {
                 <StepHeading step={2} title="Shipping Address" />
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="flex flex-col gap-1.5 sm:col-span-2">
-                    <span className="font-label text-label-md text-light-on-surface">Street address</span>
+                    <span className="font-label text-label-md text-light-on-surface">Street address / House/building</span>
                     <input
                       type="text"
-                      defaultValue="742 Valencia Street, Apt 4B"
+                      defaultValue="123 MG Road, Apt 4B"
                       className="field-square"
                       required
                     />
                   </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="font-label text-label-md text-light-on-surface">City</span>
-                    <input type="text" defaultValue="San Francisco" className="field-square" required />
+                    <input type="text" defaultValue="Bangalore" className="field-square" required />
                   </label>
                   <div className="grid grid-cols-2 gap-3">
                     <label className="flex flex-col gap-1.5">
                       <span className="font-label text-label-md text-light-on-surface">State</span>
-                      <input type="text" defaultValue="CA" className="field-square" />
+                      <select
+                        className="select-field"
+                      >
+                        <option value="AN">Andaman and Nicobar Islands</option>
+                        <option value="AP">Andhra Pradesh</option>
+                        <option value="AR">Arunachal Pradesh</option>
+                        <option value="AS">Assam</option>
+                        <option value="BR">Bihar</option>
+                        <option value="CT">Chandigarh</option>
+                        <option value="GA">Goa</option>
+                        <option value="GJ">Gujarat</option>
+                        <option value="HR">Haryana</option>
+                        <option value="JH">Jharkhand</option>
+                        <option value="KA">Karnataka</option>
+                        <option value="KL">Kerala</option>
+                        <option value="MP">Madhya Pradesh</option>
+                        <option value="MH">Maharashtra</option>
+                        <option value="MN">Manipur</option>
+                        <option value="ME">Meghalaya</option>
+                        <option value="MZ">Mizoram</option>
+                        <option value="NL">Nagaland</option>
+                        <option value="OD">Odisha</option>
+                        <option value="PB">Punjab</option>
+                        <option value="RJ">Rajasthan</option>
+                        <option value="SK">Sikkim</option>
+                        <option value="TN">Tamil Nadu</option>
+                        <option value="TG">Telangana</option>
+                        <option value="TR">Tripura</option>
+                        <option value="UP">Uttar Pradesh</option>
+                        <option value="UT">Uttarakhand</option>
+                        <option value="WB">West Bengal</option>
+                        <option value="AP">Andhra Pradesh</option>
+                      </select>
                     </label>
                     <label className="flex flex-col gap-1.5">
-                      <span className="font-label text-label-md text-light-on-surface">ZIP</span>
-                      <input type="text" defaultValue="94110" className="field-square" />
+                      <span className="font-label text-label-md text-light-on-surface">PIN Code</span>
+                      <input type="text" pattern="[0-9]{6}" className="field-square" />
                     </label>
                   </div>
                 </div>

@@ -451,7 +451,7 @@ export default function AdminProducts() {
                 </select>
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md">Price (USD)</span>
+                <span className="font-label text-label-md">Price (₹)</span>
                 <input
                   required
                   type="number"
@@ -460,7 +460,7 @@ export default function AdminProducts() {
                   value={draft.price}
                   onChange={(event) => setDraft({ ...draft, price: event.target.value })}
                   className="field-square font-mono"
-                  placeholder="215"
+                  placeholder="4999"
                 />
               </label>
               <label className="flex flex-col gap-1.5">

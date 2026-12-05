@@ -24,14 +24,16 @@ const orders: Order[] = [
     id: '#CS-4921',
     status: 'In Transit',
     placed: 'Placed Dec 04, 2026',
-    total: 289,
+    total: 6999
+,
     tracking: '1Z999AA10123456784',
     eta: 'Estimated arrival: Tomorrow by 6:00 PM',
     items: [
       {
         name: 'Studio ANC Headphones',
         note: 'Brushed Bronze · Qty 1',
-        price: 289,
+        price: 6999
+,
         image: '/assets/stitch-image-1.jpg',
       },
     ],
@@ -39,54 +41,59 @@ const orders: Order[] = [
       { label: 'Order Placed', detail: 'Dec 04, 12:14 PM', done: true },
       { label: 'Dispatched from San Francisco Hub', detail: 'Dec 04, 2:40 PM', done: true },
       { label: 'In Transit to Destination', detail: 'Oakland Regional Facility', done: true },
-      { label: 'Out for Delivery', detail: '742 Valencia Street, San Francisco, CA', done: false },
+      { label: 'Out for Delivery', detail: '123 MG Road, Mumbai', done: false },
     ],
   },
   {
     id: '#CS-4889',
     status: 'Delivered',
     placed: 'Placed Nov 22, 2026',
-    total: 393,
+    total: 10998
+,
     tracking: '1Z999AA10098412201',
     eta: 'Delivered Nov 25, 2026',
     items: [
       {
         name: 'Merino Wool Overshirt',
         note: 'Warm Ochre · Size M',
-        price: 215,
+        price: 4999
+,
         image: '/assets/generated/product-overshirt.jpg',
       },
       {
         name: 'Tempo Carbon Runner',
         note: 'Terracotta · US 10',
-        price: 178,
+        price: 3999
+,
         image: '/assets/generated/product-runner.jpg',
       },
     ],
     events: [
       { label: 'Order Placed', detail: 'Nov 22, 9:02 AM', done: true },
-      { label: 'Dispatched from San Francisco Hub', detail: 'Nov 22, 4:18 PM', done: true },
-      { label: 'Delivered', detail: 'Nov 25, 11:42 AM · Front desk', done: true },
+      { label: 'Dispatched from Bangalore Hub', detail: 'Nov 22, 4:18 PM', done: true },
+      { label: 'Delivered', detail: 'Nov 25, 2026', done: true },
     ],
   },
   {
     id: '#CS-4812',
     status: 'Delivered',
     placed: 'Placed Nov 08, 2026',
-    total: 195,
+    total: 4999
+,
     tracking: '1Z999AA10077231044',
     eta: 'Delivered Nov 11, 2026',
     items: [
       {
         name: 'Tactile 65% Keyboard',
         note: 'Terracotta · Qty 1',
-        price: 195,
+        price: 4999
+,
         image: '/assets/stitch-image-4.jpg',
       },
     ],
     events: [
       { label: 'Order Placed', detail: 'Nov 08, 7:36 PM', done: true },
-      { label: 'Dispatched from San Francisco Hub', detail: 'Nov 09, 8:15 AM', done: true },
+      { label: 'Dispatched from Delhi Hub', detail: 'Nov 09, 8:15 AM', done: true },
       { label: 'Delivered', detail: 'Nov 11, 2:07 PM', done: true },
     ],
   },

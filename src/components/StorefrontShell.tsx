@@ -83,7 +83,7 @@ export function StorefrontShell({
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-page-margin py-2 text-center">
           <span className="hidden h-1.5 w-1.5 rounded-full bg-light-inverse-primary sm:block" aria-hidden="true" />
           <p className="font-body text-body-sm">
-            Free express shipping on orders over $150 · Same-day dispatch before 2:00 PM
+            Free express shipping on orders over ₹15,000 · Same-day dispatch before 2:00 PM
           </p>
           <span className="hidden items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-label text-label-sm text-white/85 lg:inline-flex">
             <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
@@ -112,19 +112,24 @@ export function StorefrontShell({
                 menu
               </span>
             </button>
-            <Link to="/" className="group flex shrink-0 items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-light-primary text-light-on-primary shadow-primary transition-transform duration-300 ease-surface-enter group-hover:scale-105">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+            <Link to="/" className="group flex shrink-0 items-center gap-3">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-primary text-light-on-primary shadow-primary transition-transform duration-300 ease-surface-enter group-hover:scale-105">
+                <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
                   storefront
                 </span>
               </span>
-              <span className="font-headline text-headline-sm text-light-on-surface">
-                Commerce Studio
+              <span className="flex flex-col leading-none">
+                <span className="font-headline text-headline-md tracking-[-0.015em] text-light-on-surface">
+                  Commerce Studio
+                </span>
+                <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-light-on-surface-variant xl:block">
+                  Editorial retail
+                </span>
               </span>
             </Link>
           </div>
 
-          <nav aria-label="Store navigation" className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Store navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {links.map((link) => (
               <Link
                 key={link.label}
@@ -159,8 +164,8 @@ export function StorefrontShell({
                 <input
                   type="search"
                   name="q"
-                  placeholder="Search apparel, gear, audio..."
-                  className="field w-56 pl-10 pr-4 lg:w-64"
+                  placeholder="Search the store"
+                  className="field w-48 pl-10 pr-4 xl:w-60"
                 />
               </label>
             </form>
@@ -345,7 +350,7 @@ export function StorefrontShell({
 
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-light-outline-variant pt-6 md:flex-row md:items-center">
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              © {new Date().getFullYear()} Commerce Studio. Prices in USD.
+              © {new Date().getFullYear()} Commerce Studio. Prices in ₹.
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant">
               Powered by Commerce Studio

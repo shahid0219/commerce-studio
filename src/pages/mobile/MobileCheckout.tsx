@@ -43,17 +43,52 @@ export default function MobileCheckout() {
             <span className="font-mono text-mono-sm text-light-on-surface-variant">02</span>
           </div>
           <label className="flex flex-col gap-1.5">
-            <span className="font-label text-label-sm text-light-on-surface-variant">Street address</span>
-            <input type="text" defaultValue="742 Valencia Street, Apt 4B" className="field-square" required />
+            <span className="font-label text-label-sm text-light-on-surface-variant">Street address / House/building</span>
+            <input type="text" defaultValue="123 MG Road, Apt 4B" className="field-square" required />
           </label>
           <div className="grid grid-cols-2 gap-3">
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-label-sm text-light-on-surface-variant">City</span>
-              <input type="text" defaultValue="San Francisco" className="field-square" required />
+              <input type="text" defaultValue="Bangalore" className="field-square" required />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-light-on-surface-variant">ZIP</span>
-              <input type="text" defaultValue="94110" className="field-square font-mono" />
+              <span className="font-label text-label-sm text-light-on-surface-variant">State</span>
+              <select
+                className="select-field"
+              >
+                <option value="AN">Andaman and Nicobar Islands</option>
+                <option value="AP">Andhra Pradesh</option>
+                <option value="AR">Arunachal Pradesh</option>
+                <option value="AS">Assam</option>
+                <option value="BR">Bihar</option>
+                <option value="CT">Chandigarh</option>
+                <option value="GA">Goa</option>
+                <option value="GJ">Gujarat</option>
+                <option value="HR">Haryana</option>
+                <option value="JH">Jharkhand</option>
+                <option value="KA">Karnataka</option>
+                <option value="KL">Kerala</option>
+                <option value="MP">Madhya Pradesh</option>
+                <option value="MH">Maharashtra</option>
+                <option value="MN">Manipur</option>
+                <option value="ME">Meghalaya</option>
+                <option value="MZ">Mizoram</option>
+                <option value="NL">Nagaland</option>
+                <option value="OD">Odisha</option>
+                <option value="PB">Punjab</option>
+                <option value="RJ">Rajasthan</option>
+                <option value="SK">Sikkim</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="TG">Telangana</option>
+                <option value="TR">Tripura</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="UT">Uttarakhand</option>
+                <option value="WB">West Bengal</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-sm text-light-on-surface-variant">PIN Code</span>
+              <input type="text" pattern="[0-9]{6}" className="field-square font-mono" />
             </label>
           </div>
 

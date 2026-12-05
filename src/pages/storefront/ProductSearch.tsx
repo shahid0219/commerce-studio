@@ -22,7 +22,7 @@ export default function ProductSearch() {
 
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [category, setCategory] = useState<CategoryFilter>(initialCategory)
-  const [maxPrice, setMaxPrice] = useState(400)
+  const [maxPrice, setMaxPrice] = useState(4000)
   const [sort, setSort] = useState<SortKey>('featured')
   const [inStockOnly, setInStockOnly] = useState(true)
 
@@ -62,7 +62,7 @@ export default function ProductSearch() {
 
   const activeFilters = [
     category !== 'all' ? categoryOptions.find((option) => option.key === category)?.label : null,
-    maxPrice < 400 ? `Under $${maxPrice}` : null,
+    maxPrice < 400 ? `Under ₹${maxPrice}` : null,
     query.trim() ? `“${query.trim()}”` : null,
   ].filter(Boolean) as string[]
 
@@ -71,14 +71,12 @@ export default function ProductSearch() {
       <section className="mx-auto max-w-7xl px-page-margin pt-gutter-xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="animate-fade-up">
-            <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
-              Catalog
-            </p>
-            <h1 className="mt-1 font-headline text-display-md-mobile text-light-on-surface md:text-display-md">
-              Catalog Search
+            <p className="eyebrow">Catalog</p>
+            <h1 className="mt-2 font-display text-display-xl text-light-on-surface">
+              Catalog search
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Browse apparel, training gear, and studio electronics.
+              Discover fashion, training gear and studio electronics.
             </p>
           </div>
 
@@ -174,22 +172,22 @@ export default function ProductSearch() {
             <div className="flex items-center justify-between">
               <h3 className="font-label text-label-md text-light-on-surface">Max Price</h3>
               <span className="font-mono text-mono-sm tabular-nums text-light-primary">
-                ${maxPrice}
+                ₹{maxPrice}
               </span>
             </div>
             <input
               type="range"
-              min="100"
-              max="400"
-              step="25"
+              min="1000"
+              max="10000"
+              step="250"
               value={maxPrice}
               onChange={(event) => setMaxPrice(Number(event.target.value))}
               aria-label="Maximum price"
               className="w-full accent-light-primary"
             />
             <div className="flex items-center justify-between font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
-              <span>$100</span>
-              <span>$400</span>
+              <span>₹100</span>
+              <span>₹400</span>
             </div>
           </div>
 

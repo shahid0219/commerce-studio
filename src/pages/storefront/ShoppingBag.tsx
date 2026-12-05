@@ -4,7 +4,7 @@ import { StorefrontShell } from '../../components/StorefrontShell'
 import { useCart } from '../../lib/cart'
 import { formatPrice } from '../../lib/hooks'
 
-const FREE_SHIPPING_THRESHOLD = 150
+const FREE_SHIPPING_THRESHOLD = 15000
 
 export default function ShoppingBag() {
   const { lines, count, subtotal, setQty, remove } = useCart()
@@ -39,10 +39,10 @@ export default function ShoppingBag() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter-lg px-page-margin py-gutter-xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
+            <p className="eyebrow">
               {count} {count === 1 ? 'item' : 'items'}
             </p>
-            <h1 className="mt-1 font-headline text-headline-lg text-light-on-surface">
+            <h1 className="mt-2 font-display text-display-xl text-light-on-surface">
               Shopping Bag
             </h1>
           </div>

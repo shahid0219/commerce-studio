@@ -61,7 +61,11 @@ export default function AdminCustomers() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-light-outline-variant">
-                    <tr className="cust-row bg-light-surface-container-low cursor-pointer" data-initials="ER" data-name="Elena Rostova" data-email="elena.rostova@studio.co" data-phone="+1 (415) 555-0194" data-loc="San Francisco, CA" data-orders="6" data-spent="$1,482.00" data-last="#CS-4921 · Dec 04">
+                    <tr className="cust-row bg-light-surface-container-low cursor-pointer" data-initials="ER" data-name="Elena Rostova" data-email="elena.rostova@studio.co" data-phone="+91 98765 12345"
+ data-loc="Mumbai, Maharashtra
+" data-orders="6" data-spent="₹1,482.00"
+ data-last="#CS-4921 · Dec 04
+">
                       <td className="table-cell">
                         <div className="flex items-center gap-3">
                           <span className="w-9 h-9 rounded-full bg-ink text-on-ink inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
@@ -79,7 +83,8 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-body text-body-md text-light-on-surface-variant">
                         <span data-design-text-token="body-md">
-                          San Francisco, CA
+                          Mumbai, Maharashtra
+
                         </span>
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
@@ -89,11 +94,13 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
                         <span data-design-text-token="mono-md">
-                          $1,482.00
+                          ₹1,482.00
+
                         </span>
                       </td>
                     </tr>
-                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="MV" data-name="Marcus Vance" data-email="m.vance@northstar.io" data-phone="+1 (206) 555-0142" data-loc="Seattle, WA" data-orders="4" data-spent="$964.00" data-last="#CS-4920 · Dec 04">
+                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="MV" data-name="Marcus Vance" data-email="m.vance@northstar.io" data-phone="+91 91234 56789" data-loc="Delhi, Delhi" data-orders="4" data-spent="₹964.00"
+ data-last="#CS-4920 · Dec 04">
                       <td className="table-cell">
                         <div className="flex items-center gap-3">
                           <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
@@ -111,7 +118,8 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-body text-body-md text-light-on-surface-variant">
                         <span data-design-text-token="body-md">
-                          Seattle, WA
+                          Delhi, Delhi
+
                         </span>
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
@@ -121,11 +129,13 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
                         <span data-design-text-token="mono-md">
-                          $964.00
+                          ₹964.00
+
                         </span>
                       </td>
                     </tr>
-                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="ST" data-name="Sora Takahashi" data-email="sora@kanso.design" data-phone="+1 (310) 555-0188" data-loc="Los Angeles, CA" data-orders="9" data-spent="$2,310.00" data-last="#CS-4919 · Dec 04">
+                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="ST" data-name="Sora Takahashi" data-email="sora@kanso.design" data-phone="+91 99887 76655" data-loc="Mumbai, Maharashtra" data-orders="9" data-spent="₹2,310.00"
+ data-last="#CS-4919 · Dec 04">
                       <td className="table-cell">
                         <div className="flex items-center gap-3">
                           <span className="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
@@ -143,7 +153,8 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-body text-body-md text-light-on-surface-variant">
                         <span data-design-text-token="body-md">
-                          Los Angeles, CA
+                          Mumbai, Maharashtra
+
                         </span>
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
@@ -153,11 +164,13 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
                         <span data-design-text-token="mono-md">
-                          $2,310.00
+                          ₹2,310.00
+
                         </span>
                       </td>
                     </tr>
-                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="DB" data-name="Devon Brooks" data-email="devon.brooks@pace.run" data-phone="+1 (512) 555-0167" data-loc="Austin, TX" data-orders="3" data-spent="$612.00" data-last="#CS-4918 · Dec 03">
+                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="DB" data-name="Devon Brooks" data-email="devon.brooks@pace.run" data-phone="+91 87654 32109" data-loc="Bangalore, Karnataka" data-orders="3" data-spent="₹612.00"
+ data-last="#CS-4918 · Dec 03">
                       <td className="table-cell">
                         <div className="flex items-center gap-3">
                           <span className="w-9 h-9 rounded-full bg-light-tertiary text-light-on-tertiary inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
@@ -175,7 +188,8 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-body text-body-md text-light-on-surface-variant">
                         <span data-design-text-token="body-md">
-                          Austin, TX
+                          Bangalore, Karnataka
+
                         </span>
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
@@ -185,7 +199,8 @@ export default function AdminCustomers() {
                       </td>
                       <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
                         <span data-design-text-token="mono-md">
-                          $612.00
+                          ₹612.00
+
                         </span>
                       </td>
                     </tr>
@@ -203,7 +218,8 @@ export default function AdminCustomers() {
                     Elena Rostova
                   </h2>
                   <p id="prof-loc" className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                    San Francisco, CA · VIP Tier
+                    Mumbai, Maharashtra
+ · VIP Tier
                   </p>
                 </div>
               </div>
@@ -213,7 +229,8 @@ export default function AdminCustomers() {
                     Lifetime Spend
                   </span>
                   <p id="prof-spent" className="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">
-                    $1,482.00
+                    ₹1,482.00
+
                   </p>
                 </div>
                 <div className="p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
@@ -233,7 +250,8 @@ export default function AdminCustomers() {
                   elena.rostova@studio.co
                 </p>
                 <p id="prof-phone" className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                  +1 (415) 555-0194
+                  +91 98765 12345
+
                 </p>
               </div>
               <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
@@ -243,6 +261,7 @@ export default function AdminCustomers() {
                 <div className="p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
                   <span id="prof-last" className="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">
                     #CS-4921 · Dec 04
+
                   </span>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
                     Fulfilled

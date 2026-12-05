@@ -3,7 +3,7 @@ import { MobileShell } from '../../components/MobileShell'
 import { useCart } from '../../lib/cart'
 import { formatPrice } from '../../lib/hooks'
 
-const freeShippingTarget = 150
+const freeShippingTarget = 15000
 
 export default function MobileBag() {
   const { lines, subtotal, setQty, remove } = useCart()

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const currency = new Intl.NumberFormat('en-US', {
+export const currency = new Intl.NumberFormat('en-IN', {
   style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 2,
+  currency: 'INR',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
 })
 
 export function formatPrice(value: number): string {
@@ -70,8 +71,8 @@ export function useReveal<T extends HTMLElement>() {
 }
 
 /** Counts a value up once it enters the viewport. */
-export function useCountUp(target: number, duration = 1100) {
-  const { ref, visible } = useReveal<HTMLElement>()
+export function useCountUp<T extends HTMLElement = HTMLElement>(target: number, duration = 1100) {
+  const { ref, visible } = useReveal<T>()
   const reduced = usePrefersReducedMotion()
   const [value, setValue] = useState(reduced ? target : 0)
 

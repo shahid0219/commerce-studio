@@ -15,13 +15,14 @@ export default function MobileHome() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-5">
-            <span className="w-fit rounded-full border border-on-ink/30 bg-on-ink/10 px-3 py-1 font-label text-label-sm uppercase tracking-[0.12em] text-on-ink backdrop-blur">
-              Autumn 2026
-            </span>
-            <h1 className="font-display text-display-md-mobile leading-tight text-on-ink">
-              Gear for the
+            <span className="w-fit rounded-full border border-light-outline-variant/30 bg-light-surface-container-low px-3 py-1 font-mono text-mono-sm uppercase tracking-[0.12em] text-light-primary backdrop-blur">
+              Vol. 03</span>
+            <h1 className="font-display text-[clamp(2rem,5vw,2.8rem)] leading-[1.1] text-light-on-surface">
+              Autumn gear,
               <br />
-              long way round.
+              built for
+              <br />
+              <span className="text-light-primary">motion.</span>
             </h1>
             <p className="max-w-[28ch] font-body text-body-md text-on-ink/80">
               Limited-run outerwear, footwear and studio objects finished in warm terracotta.
@@ -136,7 +137,7 @@ export default function MobileHome() {
           </span>
           <div>
             <p className="font-label text-label-sm text-light-on-surface">Free express</p>
-            <p className="font-body text-body-sm text-light-on-surface-variant">Orders over $150</p>
+            <p className="font-body text-body-sm text-light-on-surface-variant">Orders over ₹15,000</p>
           </div>
         </div>
         <div className="flex items-start gap-2">

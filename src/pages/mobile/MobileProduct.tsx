@@ -147,8 +147,8 @@ export default function MobileProduct() {
 
         <div className="grid grid-cols-2 gap-3">
           {[
-            { icon: 'local_shipping', title: 'Free express', note: 'Over $150' },
-            { icon: 'undo', title: '30-day returns', note: 'Prepaid label' },
+            { icon: 'local_shipping', title: 'Free express', note: 'Over ₹15,000' },
+            { icon: 'undo', title: '30-day returns', note: 'No questions asked' },
           ].map((item) => (
             <div
               key={item.title}
