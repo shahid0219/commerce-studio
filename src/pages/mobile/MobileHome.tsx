@@ -130,14 +130,14 @@ export default function MobileHome() {
         </Link>
       </section>
 
-      <section className="mx-4 mt-8 grid grid-cols-2 gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-4">
+      <section className="mx-4 mt-8 grid grid-cols-2 gap-3 rounded-2xl border border-terracotta/20 bg-light-surface-container-low p-4">
         <div className="flex items-start gap-2">
           <span className="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">
             local_shipping
           </span>
           <div>
-            <p className="font-label text-label-sm text-light-on-surface">Free express</p>
-            <p className="font-body text-body-sm text-light-on-surface-variant">Orders over ₹15,000</p>
+            <p className="font-label text-label-sm text-terracotta">Free express</p>
+            <p className="font-body text-body-sm text-terracotta">Orders over ₹15,000</p>
           </div>
         </div>
         <div className="flex items-start gap-2">

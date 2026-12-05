@@ -45,7 +45,7 @@ export default function MobileProduct() {
           className="h-[360px] w-full animate-fade-in object-cover"
         />
         {product.badge ? (
-          <span className="absolute left-4 top-4 rounded-full bg-light-surface-container-lowest/90 px-2.5 py-1 font-label text-label-sm text-light-primary backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full bg-terracotta/10 px-2.5 py-1 font-label text-label-sm text-terracotta backdrop-blur">
             {product.badge}
           </span>
         ) : null}
@@ -77,7 +77,7 @@ export default function MobileProduct() {
         <div>
           <div className="flex items-start justify-between gap-3">
             <h1 className="font-headline text-headline-md text-light-on-surface">{product.name}</h1>
-            <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+            <span className="font-mono text-mono-md tabular-nums text-terracotta">
               {formatPrice(product.price)}
             </span>
           </div>

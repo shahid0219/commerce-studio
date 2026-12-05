@@ -44,30 +44,27 @@ export default function StorefrontHome() {
               <div className="flex items-center gap-4">
                 <span className="eyebrow">Autumn / Winter 2026</span>
                 <span className="h-px flex-1 bg-light-outline-variant" aria-hidden="true" />
-                <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-light-on-surface-variant">
+                <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-terracotta">
                   Vol. 03
                 </span>
               </div>
 
               <div className="flex flex-col gap-5">
-                <h1 className="font-display text-[clamp(2.8rem,5vw,3.8rem)] leading-[1.05] tracking-[-0.02em] text-light-on-surface">
+                <h1 className="font-display text-[clamp(2.8rem,5vw,3.8rem)] leading-[1.1] tracking-[-0.02em] text-light-on-surface">
                   Autumn gear,
                   <br />
                   built for
                   <br />
-                  <span className="text-light-primary">motion.</span>
+                  <span className="text-terracotta">motion.</span>
                 </h1>
-                <p className="max-w-lg font-body text-body-xl text-light-on-surface-variant leading-relaxed">
-                  Tailored merino outerwear, precision training equipment and studio-grade wireless
-                  audio — three departments, one considered edit.
-                </p>
+                <p className="font-body text-body-lg text-light-on-surface-variant max-w-xl leading-relaxed">
+                Tailored merino outerwear, precision training equipment and studio-grade wireless
+                audio — three departments, one considered edit.
+              </p>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link to="/search" className="btn-primary btn-lg group/cta">
+                  <Link to="/search" className="btn-primary group/cta rounded-full px-8 py-3 text-lg font-medium transition-colors duration-200 hover:bg-terracotta/90">
                     <span>Shop the edit</span>
-                    <span
-                      className="material-symbols-outlined text-[18px] transition-transform duration-300 ease-surface-enter group-hover/cta:translate-x-1"
-                      aria-hidden="true"
-                    >
+                    <span className="material-symbols-outlined text-[18px] transition-transform duration-300 ease-surface-enter group-hover/cta:translate-x-1" aria-hidden="true">
                       arrow_forward
                     </span>
                   </Link>

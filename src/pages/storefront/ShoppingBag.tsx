@@ -73,14 +73,14 @@ export default function ShoppingBag() {
         ) : (
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <section className="flex flex-col gap-4 lg:col-span-8">
-              <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-4 shadow-soft">
+              <div className="rounded-2xl border border-terracotta/20 bg-light-surface-container-low p-6 shadow-soft">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-label text-label-md text-light-on-surface">
                     {progress >= 1
                       ? 'Free express shipping unlocked'
                       : `Add ${formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} for free express shipping`}
                   </p>
-                  <span className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
+                  <span className="font-mono text-mono-sm tabular-nums text-terracotta">
                     {Math.round(progress * 100)}%
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export default function ShoppingBag() {
               {lines.map((line) => (
                 <article
                   key={`${line.id}-${line.size ?? ''}`}
-                  className="surface surface-hover flex flex-col items-start justify-between gap-5 p-5 sm:flex-row sm:items-center"
+                  className="surface surface-hover flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center rounded-xl"
                 >
                   <div className="flex items-center gap-4">
                     <Link

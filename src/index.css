@@ -39,7 +39,7 @@
   }
 
   .surface-hover {
-    @apply transition-[transform,box-shadow,border-color] duration-300 ease-surface-enter will-change-transform hover:-translate-y-[3px] hover:border-light-outline/50 hover:shadow-raised;
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-surface-enter will-change-transform hover:-translate-y-[2px] hover:border-light-outline/30 hover:shadow-soft;
   }
 
   .panel {
@@ -79,9 +79,47 @@
     @apply px-6 py-3 text-label-lg;
   }
 
+  /* Editorial --------------------------------------------------------- */
+  .eyebrow {
+    @apply font-label text-label-sm uppercase tracking-[0.2em] text-light-primary;
+  }
+
+  .eyebrow-muted {
+    @apply font-label text-label-sm uppercase tracking-[0.2em] text-light-on-surface-variant;
+  }
+
+  .meta-label {
+    @apply font-mono text-mono-sm uppercase tracking-[0.16em] text-light-on-surface-variant;
+  }
+
+  .hairline {
+    @apply border-light-outline-variant/70;
+  }
+
+  .frame {
+    @apply relative overflow-hidden bg-light-surface-container-low;
+  }
+
+  .frame img {
+    @apply transition-transform duration-700 ease-surface-enter;
+  }
+
+  .group:hover .frame img,
+  .frame:hover img {
+    @apply scale-[1.03];
+  }
+
+  .quiet-action {
+    @apply inline-flex items-center gap-1.5 border-b border-light-outline-variant pb-1 font-label text-label-md text-light-on-surface transition-[color,border-color] duration-200 hover:border-light-primary hover:text-light-primary;
+  }
+
+  .numeral {
+    @apply font-mono text-mono-sm tabular-nums text-light-on-surface-variant;
+  }
+
   /* Navigation ---------------------------------------------------------- */
   .nav-link {
-    @apply relative inline-flex items-center gap-2 rounded-full px-1 py-1 font-label text-label-lg text-light-on-surface-variant transition-colors duration-200 ease-out hover:text-light-on-surface;
+    @apply relative inline-flex items-center gap-2 whitespace-nowrap rounded-full px-1 py-1 font-label text-label-lg text-light-on-surface-variant transition-colors duration-200 ease-out hover:text-light-on-surface;
   }
 
   .nav-link::after {
@@ -171,7 +209,7 @@
   }
 
   .skeleton {
-    @apply relative overflow-hidden bg-light-surface-container-high;
+    @apply relative overflow-hidden bg-light-surface-container-high/50;
   }
 
   .skeleton::after {
