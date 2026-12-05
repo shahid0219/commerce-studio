@@ -1,20 +1,11 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ProductCard } from '../../components/ProductCard'
 import { Reveal } from '../../components/Reveal'
 import { StorefrontShell } from '../../components/StorefrontShell'
 import { useCart } from '../../lib/cart'
-import { products } from '../../lib/catalog'
+import { products, findProduct } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
-
-const product = products[0]
-
-const fallbackGallery = [
-  { src: product.image, alt: product.name, label: 'Front' },
-  { src: '/assets/generated/product-overshirt-model.jpg', alt: 'Worn on body', label: 'On body' },
-  { src: '/assets/generated/product-overshirt-detail.jpg', alt: 'Fabric detail', label: 'Fabric' },
-]
-const gallery = product.gallery ?? fallbackGallery
 
 const colors = [
   { name: 'Warm Ochre', swatch: 'bg-light-primary' },
@@ -48,6 +39,14 @@ const detailRows = [
 ]
 
 export default function ProductDetail() {
+  const { id } = useParams<{ id: string }>()
+  const product = findProduct(id || 'merino-overshirt') || products[0]
+  const fallbackGallery = [
+    { src: product.image, alt: product.name, label: 'Front' },
+    { src: '/assets/generated/product-overshirt-model.jpg', alt: 'Worn on body', label: 'On body' },
+    { src: '/assets/generated/product-overshirt-detail.jpg', alt: 'Fabric detail', label: 'Fabric' },
+  ]
+  const gallery = product.gallery ?? fallbackGallery
   const [activeImage, setActiveImage] = useState(0)
   const [color, setColor] = useState(colors[0].name)
   const [size, setSize] = useState('M')

@@ -58,8 +58,7 @@ export default function StorefrontHome() {
                   <span className="text-terracotta">motion.</span>
                 </h1>
                 <p className="font-body text-body-lg text-light-on-surface-variant max-w-xl leading-relaxed">
-                Tailored merino outerwear, precision training equipment and studio-grade wireless
-                audio — three departments, one considered edit.
+                Tailored merino outerwear, precision training equipment and studio-grade wireless audio — three departments, one considered edit.
               </p>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <Link to="/search" className="btn-primary group/cta rounded-full px-8 py-3 text-lg font-medium transition-colors duration-200 hover:bg-terracotta/90">
@@ -68,7 +67,7 @@ export default function StorefrontHome() {
                       arrow_forward
                     </span>
                   </Link>
-                  <Link to="/product" className="quiet-action">
+                  <Link to="/product/merino-overshirt" className="quiet-action">
                     The overshirt
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       arrow_outward
@@ -105,7 +104,7 @@ export default function StorefrontHome() {
               />
 
               <Link
-                to="/product"
+                to={`/product/${heroProduct.id}`}
                 className="group/chip absolute bottom-6 left-6 right-6 flex items-center gap-4 rounded-xl border border-light-outline-variant/60 bg-light-surface/90 p-3.5 backdrop-blur-md transition-[transform,background-color] duration-300 ease-surface-enter hover:-translate-y-1 hover:bg-light-surface sm:right-auto sm:w-[340px]"
               >
                 <img
@@ -282,7 +281,7 @@ export default function StorefrontHome() {
           <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((product, index) => (
               <Reveal key={product.id} delay={index * 80} className="h-full">
-                <ProductCard product={product} />
+                <ProductCard product={product} layout="default" />
               </Reveal>
             ))}
           </div>

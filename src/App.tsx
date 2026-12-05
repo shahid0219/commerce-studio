@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 
 import { CartProvider } from './lib/cart'
 import { useMediaQuery } from './lib/hooks'
+import { PageTransition } from './components/PageTransition'
 
 import StorefrontHome from './pages/storefront/StorefrontHome'
 import ProductSearch from './pages/storefront/ProductSearch'
@@ -52,7 +53,8 @@ export default function App() {
   return (
     <CartProvider>
       <ScrollToTop />
-      <Routes>
+      <PageTransition direction="forward">
+        <Routes>
         <Route
           path="/"
           element={
@@ -70,7 +72,7 @@ export default function App() {
           }
         />
         <Route
-          path="/product"
+          path="/product/:id"
           element={
             <PageFrame>
               <Responsive desktop={<ProductDetail />} mobile={<MobileProduct />} />
@@ -118,6 +120,7 @@ export default function App() {
         <Route path="/mobile/checkout" element={<PageFrame><MobileCheckout /></PageFrame>} />
         <Route path="/mobile/orders" element={<PageFrame><MobileOrders /></PageFrame>} />
       </Routes>
+      </PageTransition>
     </CartProvider>
   )
 }

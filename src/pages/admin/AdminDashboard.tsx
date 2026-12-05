@@ -35,9 +35,9 @@ const orders = [
 ]
 
 const statusStyles: Record<string, string> = {
-  Fulfilled: 'bg-success-container text-on-success-container',
-  Pending: 'bg-warning-container text-on-warning-container',
-  'Low Stock': 'bg-light-error-container text-light-on-error-container',
+  Fulfilled: 'bg-terracotta/20 text-terracotta border-terracotta/30',
+  Pending: 'bg-ink/20 text-ink border-ink/30',
+  'Low Stock': 'bg-light-error/20 text-light-on-error border-light-error/30',
 }
 
 export default function AdminDashboard() {

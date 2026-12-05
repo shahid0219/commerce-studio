@@ -58,7 +58,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
     return (
       <article className={`group grid grid-cols-1 overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest md:grid-cols-12 ${className}`}>
         <Link
-          to="/product"
+          to={`/product/${product.id}`}
           aria-label={`View ${product.name}`}
           className="frame relative md:col-span-7 lg:max-h-[560px]"
         >
@@ -80,7 +80,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
           <div className="flex flex-col gap-4">
             <p className="meta-label text-light-primary">{product.category}</p>
             <h3 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] text-light-on-surface">
-              <Link to="/product" className="transition-colors duration-200 hover:text-light-primary">
+              <Link to={`/product/${product.id}`} className="transition-colors duration-200 hover:text-light-primary">
                 {product.name}
               </Link>
             </h3>
@@ -120,7 +120,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
             <div className="flex flex-wrap items-center justify-between gap-4">
               <AddAction added={added} onClick={addToBag} />
               <Link
-                to="/product"
+                to={`/product/${product.id}`}
                 className="group/link inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant transition-colors hover:text-light-on-surface"
               >
                 View details
@@ -141,7 +141,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
   return (
     <article className={`group flex h-full flex-col ${className}`}>
       <Link
-        to="/product"
+        to={`/product/${product.id}`}
         aria-label={`View ${product.name}`}
         className="frame relative rounded-2xl border border-light-outline-variant bg-light-surface-container-low shadow-soft"
       >
@@ -171,7 +171,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
           </span>
         </div>
         <h3 className="font-headline text-headline-sm text-light-on-surface">
-          <Link to="/product" className="transition-colors duration-200 hover:text-light-primary">
+          <Link to={`/product/${product.id}`} className="transition-colors duration-200 hover:text-light-primary">
             {product.name}
           </Link>
         </h3>

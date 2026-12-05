@@ -12,8 +12,8 @@ type StatCardProps = {
 }
 
 const toneClasses: Record<NonNullable<StatCardProps['deltaTone']>, string> = {
-  up: 'bg-success-container text-on-success-container',
-  down: 'bg-warning-container text-on-warning-container',
+  up: 'bg-terracotta/20 text-terracotta border-terracotta/30',
+  down: 'bg-ink/20 text-ink border-ink/30',
   neutral: 'bg-light-surface-container-high text-light-on-surface-variant',
 }
 
