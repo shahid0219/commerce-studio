@@ -3,109 +3,191 @@ import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../lib/cart'
 import { useLockBodyScroll } from '../lib/hooks'
 
-const primaryNav = [
-  { label: 'Sales Overview', to: '/admin', icon: 'analytics' },
-  { label: 'Orders', to: '/admin#recent-orders', icon: 'receipt_long' },
-  { label: 'Products', to: '/admin/products', icon: 'inventory_2' },
-  { label: 'Inventory', to: '/admin/inventory', icon: 'warehouse' },
-  { label: 'Customers', to: '/admin/customers', icon: 'group' },
-  { label: 'Categories', to: '/admin/categories', icon: 'category' },
-  { label: 'Discounts & Coupons', to: '/admin/discounts', icon: 'sell' },
+type NavItem = { label: string; to: string; icon: string; badge?: string }
+
+const navGroups: { label: string; items: NavItem[] }[] = [
+  {
+    label: 'Operate',
+    items: [
+      { label: 'Sales Overview', to: '/admin', icon: 'analytics' },
+      { label: 'Orders', to: '/admin#recent-orders', icon: 'receipt_long', badge: '18' },
+    ],
+  },
+  {
+    label: 'Catalog',
+    items: [
+      { label: 'Products', to: '/admin/products', icon: 'inventory_2' },
+      { label: 'Inventory', to: '/admin/inventory', icon: 'warehouse', badge: '4' },
+      { label: 'Categories', to: '/admin/categories', icon: 'category' },
+    ],
+  },
+  {
+    label: 'Growth',
+    items: [
+      { label: 'Customers', to: '/admin/customers', icon: 'group' },
+      { label: 'Discounts & Coupons', to: '/admin/discounts', icon: 'sell' },
+    ],
+  },
 ]
+
+function SidebarLink({
+  item,
+  active,
+  onNavigate,
+}: {
+  item: NavItem
+  active: boolean
+  onNavigate?: () => void
+}) {
+  return (
+    <Link
+      to={item.to}
+      onClick={onNavigate}
+      data-active={active}
+      aria-current={active ? 'page' : undefined}
+      className={`group relative flex items-center gap-3 rounded-DEFAULT px-3 py-2 font-label text-label-md transition-[background-color,color,box-shadow] duration-200 ${
+        active
+          ? 'bg-light-surface-container-lowest text-light-on-surface shadow-soft'
+          : 'text-light-on-surface-variant hover:bg-light-surface-container/70 hover:text-light-on-surface'
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-2 left-0 w-[2px] rounded-full bg-light-primary transition-opacity duration-200 ${
+          active ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+      <span
+        className={`material-symbols-outlined text-[18px] transition-colors ${
+          active ? 'text-light-primary' : 'text-light-on-surface-variant group-hover:text-light-on-surface'
+        }`}
+        aria-hidden="true"
+      >
+        {item.icon}
+      </span>
+      <span className="truncate">{item.label}</span>
+      {item.badge ? (
+        <span
+          className={`ml-auto rounded-full px-2 py-0.5 font-mono text-[10px] tabular-nums ${
+            active
+              ? 'bg-light-primary text-light-on-primary'
+              : 'bg-light-surface-container-high text-light-on-surface-variant'
+          }`}
+        >
+          {item.badge}
+        </span>
+      ) : null}
+    </Link>
+  )
+}
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation()
   const pathname = location.pathname
 
+  const isActive = (to: string) => {
+    const [basePath, hash] = to.split('#')
+    return hash ? pathname === basePath && location.hash === `#${hash}` : pathname === to
+  }
+
   return (
-    <div className="flex h-full flex-col justify-between gap-6 p-5">
-      <div className="flex flex-col gap-6">
-        <Link to="/admin" onClick={onNavigate} className="group flex items-center gap-2.5 px-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-light-primary text-light-on-primary shadow-primary transition-transform duration-300 group-hover:scale-105">
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+    <div className="flex h-full flex-col">
+      <div className="flex flex-col gap-5 px-4 pt-5">
+        <Link to="/admin" onClick={onNavigate} className="group flex items-center gap-2.5 px-1">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-light-primary text-light-on-primary transition-transform duration-300 group-hover:scale-105">
+            <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
               storefront
             </span>
           </span>
-          <span className="font-headline text-headline-sm text-light-on-surface">
-            Commerce Studio
+          <span className="flex flex-col leading-tight">
+            <span className="font-headline text-[15px] font-semibold text-light-on-surface">
+              Commerce Studio
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-light-on-surface-variant">
+              Merchant OS
+            </span>
           </span>
         </Link>
 
-        <nav aria-label="Admin navigation" className="flex flex-col gap-1">
-          {primaryNav.map((item) => {
-            const [basePath, hash] = item.to.split('#')
-            const active = hash
-              ? pathname === basePath && location.hash === `#${hash}`
-              : pathname === item.to
-            return (
-              <Link
-                key={item.label}
-                to={item.to}
-                onClick={onNavigate}
-                data-active={active}
-                aria-current={active ? 'page' : undefined}
-                className="nav-rail-link"
-              >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  {item.icon}
-                </span>
-                <span>{item.label}</span>
-                {item.label === 'Orders' ? (
-                  <span className="ml-auto rounded-full bg-light-surface-container-high px-2 py-0.5 font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
-                    18
-                  </span>
-                ) : null}
-              </Link>
-            )
-          })}
-        </nav>
-
-        <div className="border-t border-light-outline-variant pt-4">
-          <p className="mb-2 px-3.5 font-label text-label-sm uppercase tracking-[0.12em] text-light-on-surface-variant">
-            Storefront
-          </p>
-          <Link
-            to="/studio"
-            onClick={onNavigate}
-            className="group flex items-center justify-between gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-light-surface-container-low hover:shadow-soft"
-          >
-            <span className="flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
-                palette
-              </span>
-              <span className="font-label text-label-md text-light-on-surface">
-                Customization Studio
-              </span>
-            </span>
-            <span
-              className="material-symbols-outlined text-[16px] text-light-on-surface-variant transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            >
-              open_in_new
-            </span>
-          </Link>
-          <Link
-            to="/"
-            onClick={onNavigate}
-            className="mt-2 flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 font-label text-label-md text-light-on-surface-variant transition-colors hover:bg-light-surface-container hover:text-light-on-surface"
-          >
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              visibility
-            </span>
-            View storefront
-          </Link>
+        <div className="flex items-center gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-2.5">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-ink font-mono text-[11px] text-on-ink">
+            FL
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-label text-label-md text-light-on-surface">Flagship Store</p>
+            <p className="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+              Live · ₹
+            </p>
+          </div>
+          <span className="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">
+            unfold_more
+          </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 border-t border-light-outline-variant px-2 pt-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-label text-label-md text-on-ink">
-          ML
+      <nav aria-label="Admin navigation" className="mt-6 flex flex-1 flex-col gap-5 overflow-y-auto px-3 pb-4">
+        {navGroups.map((group) => (
+          <div key={group.label} className="flex flex-col gap-1">
+            <p className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-light-on-surface-variant/80">
+              {group.label}
+            </p>
+            {group.items.map((item) => (
+              <SidebarLink
+                key={item.label}
+                item={item}
+                active={isActive(item.to)}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      <div className="flex flex-col gap-2 border-t border-light-outline-variant px-4 py-4">
+        <Link
+          to="/studio"
+          onClick={onNavigate}
+          className="group flex items-center justify-between gap-2 rounded-DEFAULT px-3 py-2 transition-colors duration-200 hover:bg-light-surface-container/70"
+        >
+          <span className="flex items-center gap-3">
+            <span className="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">
+              palette
+            </span>
+            <span className="font-label text-label-md text-light-on-surface">Customization Studio</span>
+          </span>
+          <span
+            className="material-symbols-outlined text-[15px] text-light-on-surface-variant transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            open_in_new
+          </span>
+        </Link>
+        <Link
+          to="/"
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-DEFAULT px-3 py-2 font-label text-label-md text-light-on-surface-variant transition-colors duration-200 hover:bg-light-surface-container/70 hover:text-light-on-surface"
+        >
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+            visibility
+          </span>
+          View storefront
+        </Link>
+
+        <div className="mt-2 flex items-center gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-light-surface-container-high font-label text-label-md text-light-on-surface">
+            ML
+          </span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate font-label text-label-md text-light-on-surface">Maya Lin</p>
+            <p className="truncate font-body text-body-sm text-light-on-surface-variant">
+              Flagship merchant
+            </p>
+          </div>
+          <span className="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">
+            more_vert
+          </span>
         </div>
-        <div className="min-w-0">
-          <p className="font-label text-label-md text-light-on-surface">Maya Lin</p>
-          <p className="font-body text-body-sm text-light-on-surface-variant">Flagship Merchant</p>
-        </div>
-        <span className="ml-auto h-2 w-2 rounded-full bg-success shadow-[0_0_0_3px_rgba(21,128,61,0.15)]" />
       </div>
     </div>
   )
@@ -121,7 +203,7 @@ export function AdminFrame({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-light-surface">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-light-outline-variant bg-light-surface-container-low lg:block">
+      <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 border-r border-light-outline-variant bg-light-surface-container-low lg:block shadow-soft">
         <SidebarContent />
       </aside>
 
@@ -137,7 +219,7 @@ export function AdminFrame({ children }: { children: ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-label="Admin navigation"
-            className="absolute inset-y-0 left-0 w-[86%] max-w-xs animate-slide-in-right overflow-y-auto bg-light-surface-container-low shadow-float"
+            className="absolute inset-y-0 left-0 w-[86%] max-w-[288px] animate-slide-in-right overflow-y-auto bg-light-surface-container-low shadow-float"
           >
             <SidebarContent onNavigate={() => setMenuOpen(false)} />
           </div>
@@ -172,7 +254,7 @@ export function AdminShell({
 
   return (
     <div className="flex min-h-screen bg-light-surface">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-light-outline-variant bg-light-surface-container-low lg:block">
+      <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 border-r border-light-outline-variant bg-light-surface-container-low lg:block shadow-soft">
         <SidebarContent />
       </aside>
 
@@ -188,7 +270,7 @@ export function AdminShell({
             role="dialog"
             aria-modal="true"
             aria-label="Admin navigation"
-            className="absolute inset-y-0 left-0 w-[86%] max-w-xs animate-slide-in-right overflow-y-auto bg-light-surface-container-low shadow-float"
+            className="absolute inset-y-0 left-0 w-[86%] max-w-[288px] animate-slide-in-right overflow-y-auto bg-light-surface-container-low shadow-float"
           >
             <SidebarContent onNavigate={() => setMenuOpen(false)} />
           </div>
@@ -196,8 +278,8 @@ export function AdminShell({
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface/85 backdrop-blur-xl">
-          <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
+        <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface/90 backdrop-blur-xl">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 md:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
@@ -212,18 +294,20 @@ export function AdminShell({
               </button>
               <div className="min-w-0">
                 {breadcrumb ? (
-                  <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-on-surface-variant">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-light-on-surface-variant">
                     {breadcrumb}
                   </p>
                 ) : null}
-                <h1 className="truncate font-headline text-headline-md text-light-on-surface md:text-headline-lg">
-                  {title}
-                </h1>
-                {subtitle ? (
-                  <p className="truncate font-body text-body-sm text-light-on-surface-variant">
-                    {subtitle}
-                  </p>
-                ) : null}
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <h1 className="truncate font-headline text-headline-md text-light-on-surface">
+                    {title}
+                  </h1>
+                  {subtitle ? (
+                    <p className="truncate font-body text-body-sm text-light-on-surface-variant">
+                      {subtitle}
+                    </p>
+                  ) : null}
+                </div>
               </div>
             </div>
 
@@ -252,7 +336,7 @@ export function AdminShell({
           </div>
         </header>
 
-        <div className="bg-canvas-glow flex-1 px-4 py-6 md:px-8 md:py-8">{children}</div>
+        <div className="flex-1 px-4 py-6 md:px-8 md:py-7">{children}</div>
       </div>
     </div>
   )

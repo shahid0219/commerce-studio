@@ -115,6 +115,14 @@ export default {
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
+        'display-hero': [
+          'clamp(2.85rem, 5.1vw, 4.6rem)',
+          { lineHeight: '0.96', letterSpacing: '-0.042em', fontWeight: '600' },
+        ],
+        'display-xl': [
+          'clamp(2.15rem, 3.2vw, 3.25rem)',
+          { lineHeight: '1.02', letterSpacing: '-0.035em', fontWeight: '600' },
+        ],
         'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
         'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
         'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
@@ -158,7 +166,7 @@ export default {
       backgroundImage: {
         'sheen': 'linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 241, 235, 0.55))',
         'canvas-glow': 'radial-gradient(120% 100% at 0% 0%, rgba(180, 83, 9, 0.09), transparent 58%), radial-gradient(90% 80% at 100% 0%, rgba(84, 95, 115, 0.07), transparent 60%)',
-        'hero-veil': 'linear-gradient(180deg, rgba(30, 41, 59, 0.05) 0%, rgba(30, 41, 59, 0.35) 45%, rgba(30, 41, 59, 0.92) 100%)',
+        'hero-veil': 'linear-gradient(180deg, rgba(30, 41, 59, 0.02) 0%, rgba(30, 41, 59, 0.15) 45%, transparent 100%)',
       },
       keyframes: {
         'fade-up': {

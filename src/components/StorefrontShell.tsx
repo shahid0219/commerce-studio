@@ -140,6 +140,14 @@ export function StorefrontShell({
                 {link.label}
               </Link>
             ))}
+            <Link
+              to="/admin"
+              aria-label="Merchant admin"
+              data-active={isActive('/admin')}
+              className="nav-link"
+            >
+              Admin
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">

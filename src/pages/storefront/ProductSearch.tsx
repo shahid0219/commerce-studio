@@ -22,7 +22,7 @@ export default function ProductSearch() {
 
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [category, setCategory] = useState<CategoryFilter>(initialCategory)
-  const [maxPrice, setMaxPrice] = useState(4000)
+  const [maxPrice, setMaxPrice] = useState(15000)
   const [sort, setSort] = useState<SortKey>('featured')
   const [inStockOnly, setInStockOnly] = useState(true)
 
@@ -62,7 +62,7 @@ export default function ProductSearch() {
 
   const activeFilters = [
     category !== 'all' ? categoryOptions.find((option) => option.key === category)?.label : null,
-    maxPrice < 400 ? `Under ₹${maxPrice}` : null,
+    maxPrice < 15000 ? `Under ₹${maxPrice}` : null,
     query.trim() ? `“${query.trim()}”` : null,
   ].filter(Boolean) as string[]
 
