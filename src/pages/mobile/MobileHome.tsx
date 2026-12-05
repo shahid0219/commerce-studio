@@ -54,7 +54,7 @@ export default function MobileHome() {
               <img src={category.image} alt="" className="h-24 w-full object-cover" />
               <div className="p-3">
                 <p className="font-label text-label-md text-light-on-surface">{category.label}</p>
-                <p className="font-body text-body-sm text-light-on-surface-variant">{category.note}</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">{category.label}</p>
               </div>
             </Link>
           ))}

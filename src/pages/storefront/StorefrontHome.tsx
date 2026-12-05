@@ -187,7 +187,7 @@ export default function StorefrontHome() {
                   <h3 className="mt-2 font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-none tracking-[-0.03em] text-white">
                     {categories[0].label}
                   </h3>
-                  <p className="mt-2 font-body text-body-sm text-white/75">{categories[0].note}</p>
+                  <p className="mt-2 font-body text-body-sm text-white/75">Tailoring & outerwear</p>
                 </div>
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-[background-color,color,transform] duration-300 ease-surface-enter group-hover:translate-x-1 group-hover:bg-white group-hover:text-ink">
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
@@ -225,7 +225,7 @@ export default function StorefrontHome() {
                       <h3 className="mt-1.5 font-display text-2xl leading-none tracking-[-0.02em] text-white">
                         {category.label}
                       </h3>
-                      <p className="mt-1 font-body text-body-sm text-white/75">{category.note}</p>
+                                             <p className="mt-1 font-body text-body-sm text-white/75">{category.label}</p>
                     </div>
                     <span className="material-symbols-outlined text-[20px] text-white transition-transform duration-300 ease-surface-enter group-hover:translate-x-1" aria-hidden="true">
                       arrow_forward

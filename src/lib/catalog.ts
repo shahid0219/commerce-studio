@@ -114,23 +114,20 @@ export const products: Product[] = [
   },
 ]
 
-export const categories: { key: ProductCategory; label: string; note: string; image: string }[] = [
+export const categories: { key: ProductCategory; label: string; image: string }[] = [
   {
     key: 'fashion',
     label: 'Fashion & Clothing',
-    note: '148 tailored essentials',
     image: '/assets/generated/category-fashion.jpg',
   },
   {
     key: 'sports',
     label: 'Sports & Fitness',
-    note: '94 training & recovery items',
     image: '/assets/generated/category-sports.jpg',
   },
   {
     key: 'electronics',
     label: 'Electronics & Gadgets',
-    note: '62 studio & everyday devices',
     image: '/assets/generated/category-electronics.jpg',
   },
 ]
