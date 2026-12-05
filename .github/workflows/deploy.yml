@@ -30,11 +30,23 @@ jobs:
       - name: Typecheck and build
         run: bun run build:pages
 
-      # GitHub Pages has no server-side rewrites. Serving a copy of index.html as
-      # 404.html lets deep links such as /product/merino-overshirt load the app,
-      # which then resolves the route on the client.
-      - name: Add SPA fallback
-        run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      # GitHub Pages has no server-side rewrites. Every known route gets its own
+      # copy of index.html so a shared link answers 200, and 404.html is the
+      # fallback for anything else (the router resolves the path in the browser).
+      - name: Add route entry points
+        run: |
+          routes="search bag checkout orders studio mobile mobile/search mobile/product mobile/bag mobile/checkout mobile/orders admin admin/products admin/inventory admin/customers admin/categories admin/discounts"
+          for route in $routes; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
+          products="merino-overshirt tempo-runner studio-anc apex-watch tactile-keyboard weekend-tote cast-iron-kettlebell"
+          for product in $products; do
+            mkdir -p "dist/product/$product"
+            cp dist/index.html "dist/product/$product/index.html"
+          done
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - uses: actions/configure-pages@v5
 
