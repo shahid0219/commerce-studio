@@ -59,7 +59,7 @@ export function MobileShell({
               {count > 0 ? (
                 <span
                   key={count}
-                  className="absolute -right-1 -top-1 inline-flex h-4.5 min-w-[18px] animate-scale-in items-center justify-center rounded-full bg-light-primary px-1 font-mono text-[10px] tabular-nums text-light-on-primary"
+                  className="absolute -right-1 -top-1 inline-flex h-[18px] min-w-[18px] animate-scale-in items-center justify-center rounded-full bg-light-primary px-1 font-mono text-[10px] tabular-nums text-light-on-primary"
                 >
                   {count}
                 </span>
@@ -73,7 +73,7 @@ export function MobileShell({
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-light-outline-variant bg-light-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
+        className="fixed inset-x-0 bottom-0 z-30 h-[72px] border-t border-light-outline-variant bg-light-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-md items-stretch justify-around px-2">
           {tabs.map((tab) => {

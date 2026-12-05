@@ -22,9 +22,8 @@ export default function ProductSearch() {
 
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [category, setCategory] = useState<CategoryFilter>(initialCategory)
-  const [maxPrice, setMaxPrice] = useState(10000)
+  const [maxPrice, setMaxPrice] = useState(13000)
   const [sort, setSort] = useState<SortKey>('featured')
-  const [inStockOnly, setInStockOnly] = useState(true)
 
   const results = useMemo(() => {
     const term = query.trim().toLowerCase()
@@ -54,21 +53,20 @@ export default function ProductSearch() {
   function resetAll() {
     setQuery('')
     setCategory('all')
-    setMaxPrice(10000)
+    setMaxPrice(13000)
     setSort('featured')
-    setInStockOnly(true)
     setParams({}, { replace: true })
   }
 
   const activeFilters = [
     category !== 'all' ? categoryOptions.find((option) => option.key === category)?.label : null,
-    maxPrice < 10000 ? `Under ₹${maxPrice}` : null,
+    maxPrice < 13000 ? `Up to ₹${maxPrice.toLocaleString('en-IN')}` : null,
     query.trim() ? `“${query.trim()}”` : null,
   ].filter(Boolean) as string[]
 
   return (
     <StorefrontShell variant="sections">
-      <section className="mx-auto max-w-7xl px-page-margin pt-gutter-xl">
+      <section className="mx-auto max-w-7xl px-page-margin pt-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="animate-fade-up">
             <p className="eyebrow">Catalog</p>
@@ -128,7 +126,7 @@ export default function ProductSearch() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-page-margin py-gutter-xl lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-page-margin pb-16 pt-8 lg:grid-cols-12">
         <aside className="panel flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-3" aria-label="Filters">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-sm text-light-on-surface">Filters</h2>
@@ -178,7 +176,7 @@ export default function ProductSearch() {
             <input
               type="range"
               min="1000"
-              max="10000"
+              max="13000"
               step="250"
               value={maxPrice}
               onChange={(event) => setMaxPrice(Number(event.target.value))}
@@ -186,22 +184,25 @@ export default function ProductSearch() {
               className="w-full accent-light-primary"
             />
             <div className="flex items-center justify-between font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
-              <span>₹1000</span>
-              <span>₹10000</span>
+              <span>₹1,000</span>
+              <span>₹13,000</span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-light-outline-variant pt-4">
-            <h3 className="font-label text-label-md text-light-on-surface">Availability</h3>
-            <label className="flex cursor-pointer items-center justify-between gap-2">
-              <span className="font-body text-body-md text-light-on-surface">In stock only</span>
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(event) => setInStockOnly(event.target.checked)}
-                className="h-4 w-4 rounded border-light-outline text-light-primary focus:ring-light-primary"
-              />
-            </label>
+          <div className="flex flex-col gap-2 border-t border-light-outline-variant pt-4">
+            <h3 className="font-label text-label-md text-light-on-surface">Delivery</h3>
+            <p className="flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <span className="material-symbols-outlined text-[16px] text-success" aria-hidden="true">
+                local_shipping
+              </span>
+              Free express shipping over ₹15,000
+            </p>
+            <p className="flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">
+                assignment_return
+              </span>
+              30-day returns on every order
+            </p>
           </div>
         </aside>
 

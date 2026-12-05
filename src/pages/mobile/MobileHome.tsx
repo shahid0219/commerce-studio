@@ -17,12 +17,12 @@ export default function MobileHome() {
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-5">
             <span className="w-fit rounded-full border border-light-outline-variant/30 bg-light-surface-container-low px-3 py-1 font-mono text-mono-sm uppercase tracking-[0.12em] text-light-primary backdrop-blur">
               Vol. 03</span>
-            <h1 className="font-display text-[clamp(2rem,5vw,2.8rem)] leading-[1.1] text-light-on-surface">
+            <h1 className="font-display text-[clamp(2rem,5vw,2.8rem)] leading-[1.1] text-white">
               Autumn gear,
               <br />
               built for
               <br />
-              <span className="text-light-primary">motion.</span>
+              <span className="text-light-inverse-primary">motion.</span>
             </h1>
             <p className="max-w-[28ch] font-body text-body-md text-on-ink/80">
               Limited-run outerwear, footwear and studio objects finished in warm terracotta.
@@ -54,7 +54,13 @@ export default function MobileHome() {
               <img src={category.image} alt="" className="h-24 w-full object-cover" />
               <div className="p-3">
                 <p className="font-label text-label-md text-light-on-surface">{category.label}</p>
-                <p className="font-body text-body-sm text-light-on-surface-variant">{category.label}</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  {category.key === 'fashion'
+                    ? 'Outerwear & knitwear'
+                    : category.key === 'sports'
+                      ? 'Running & strength'
+                      : 'Audio & peripherals'}
+                </p>
               </div>
             </Link>
           ))}
@@ -94,7 +100,9 @@ export default function MobileHome() {
                 ) : null}
               </div>
               <div className="flex flex-col gap-0.5 p-3">
-                <p className="truncate font-label text-label-md text-light-on-surface">{product.name}</p>
+                <p className="line-clamp-2 min-h-[2.5rem] font-label text-label-md leading-tight text-light-on-surface">
+                  {product.name}
+                </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant">{product.category}</p>
                 <span className="mt-1 font-mono text-mono-md tabular-nums text-light-on-surface">
                   {formatPrice(product.price)}

@@ -9,7 +9,7 @@ type Payment = 'card' | 'apple' | 'shop'
 
 const deliveryOptions: { key: Delivery; title: string; note: string; price: number }[] = [
   { key: 'express', title: 'Express Courier', note: '1–2 business days', price: 0 },
-  { key: 'sameday', title: 'Same-Day Local', note: 'Arrives today by 7 PM', price: 18 },
+  { key: 'sameday', title: 'Same-Day Local', note: 'Arrives today by 7 PM', price: 99 },
 ]
 
 const payments: { key: Payment; label: string }[] = [
@@ -40,7 +40,7 @@ export default function Checkout() {
 
   return (
     <StorefrontShell variant="sections">
-      <div className="mx-auto w-full max-w-7xl px-page-margin py-gutter-xl">
+      <div className="mx-auto w-full max-w-7xl px-page-margin pb-16 pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Secure checkout</p>
@@ -94,12 +94,9 @@ export default function Checkout() {
                     <span className="font-label text-label-md text-light-on-surface">City</span>
                     <input type="text" defaultValue="Bangalore" className="field-square" required />
                   </label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="flex flex-col gap-1.5">
-                      <span className="font-label text-label-md text-light-on-surface">State</span>
-                      <select
-                        className="select-field"
-                      >
+                  <label className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-md text-light-on-surface">State</span>
+                    <select className="select-field w-full" defaultValue="KA">
                         <option value="AN">Andaman and Nicobar Islands</option>
                         <option value="AP">Andhra Pradesh</option>
                         <option value="AR">Arunachal Pradesh</option>
@@ -127,15 +124,13 @@ export default function Checkout() {
                         <option value="TR">Tripura</option>
                         <option value="UP">Uttar Pradesh</option>
                         <option value="UT">Uttarakhand</option>
-                        <option value="WB">West Bengal</option>
-                        <option value="AP">Andhra Pradesh</option>
-                      </select>
-                    </label>
-                    <label className="flex flex-col gap-1.5">
-                      <span className="font-label text-label-md text-light-on-surface">PIN Code</span>
-                      <input type="text" pattern="[0-9]{6}" className="field-square" />
-                    </label>
-                  </div>
+                      <option value="WB">West Bengal</option>
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1.5 sm:col-span-2">
+                    <span className="font-label text-label-md text-light-on-surface">PIN Code</span>
+                    <input type="text" pattern="[0-9]{6}" defaultValue="560001" className="field-square font-mono" />
+                  </label>
                 </div>
               </section>
 

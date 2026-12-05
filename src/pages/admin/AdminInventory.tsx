@@ -1,316 +1,218 @@
-import { AdminFrame } from '../../components/AdminShell'
+import { useState } from 'react'
+import { AdminShell } from '../../components/AdminShell'
+
+const stockRows = [
+  {
+    sku: 'CS-SPT-108',
+    name: 'Tempo Carbon Runner',
+    image: '/assets/generated/product-runner.jpg',
+    status: 'Low Stock',
+    tone: 'bg-light-error-container text-light-on-error-container',
+    start: 5,
+  },
+  {
+    sku: 'CS-FSH-087',
+    name: 'Weekend Leather Tote',
+    image: '/assets/generated/product-tote.jpg',
+    status: 'Low Stock',
+    tone: 'bg-warning-container text-on-warning-container',
+    start: 7,
+  },
+  {
+    sku: 'CS-FSH-042',
+    name: 'Merino Wool Overshirt',
+    image: '/assets/generated/product-overshirt.jpg',
+    status: 'Healthy',
+    tone: 'bg-success-container text-on-success-container',
+    start: 42,
+  },
+  {
+    sku: 'CS-ELC-214',
+    name: 'Studio ANC Headphones',
+    image: '/assets/stitch-image-1.jpg',
+    status: 'Healthy',
+    tone: 'bg-success-container text-on-success-container',
+    start: 68,
+  },
+]
+
+const history = [
+  { name: 'Merino Wool Overshirt', note: 'Restocked by Maya Lin · Dec 04', delta: '+24', tone: 'text-success' },
+  { name: 'Tempo Carbon Runner', note: 'Order #CS-4920 · Dec 04', delta: '-3', tone: 'text-light-error' },
+  { name: 'Studio ANC Headphones', note: 'Cycle count verified · Dec 03', delta: '68', tone: 'text-light-on-surface-variant' },
+]
 
 export default function AdminInventory() {
+  const [stock, setStock] = useState<Record<string, number>>(
+    Object.fromEntries(stockRows.map((row) => [row.sku, row.start])),
+  )
+
+  const [notice, setNotice] = useState('')
+
+  const adjust = (sku: string, delta: number) =>
+    setStock((current) => ({ ...current, [sku]: Math.max(0, current[sku] + delta) }))
+
+  const totalUnits = Object.values(stock).reduce((sum, value) => sum + value, 0)
+
   return (
-    <>
-      <AdminFrame>
-          <header className="sticky top-0 z-20 border-b border-light-outline-variant bg-light-surface/85 backdrop-blur-xl px-4 md:px-8 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h1 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                Inventory
-              </h1>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
-                 4 Low Stock Alerts 
+    <AdminShell
+      title="Inventory"
+      breadcrumb="Catalog"
+      subtitle="4 low-stock alerts · 4,812 units on hand"
+      actions={
+        <button
+          type="button"
+          onClick={() => setNotice('Purchase order PO-1042 drafted · 320 units from the Mumbai hub')}
+          className="btn btn-md bg-ink text-on-ink hover:opacity-90"
+        >
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+            local_shipping
+          </span>
+          Create Purchase Order
+        </button>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        {notice ? (
+          <div className="flex animate-fade-in items-center justify-between gap-3 rounded-DEFAULT border border-success/25 bg-success-container px-4 py-3">
+            <p className="font-body text-body-sm text-on-success-container">{notice}</p>
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              className="font-label text-label-sm text-on-success-container underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        ) : null}
+
+        <section className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            { label: 'Available Units', value: '4,812', note: 'Across 304 active SKUs' },
+            { label: 'Low-Stock SKUs', value: '4', note: 'Below 10-unit threshold', tone: 'text-light-error' },
+            { label: 'Incoming Restock', value: '320', note: 'Arriving Dec 06, 2026' },
+            { label: 'Inventory Value', value: '₹418,900', note: 'Mumbai & Bangalore hubs' },
+          ].map((metric) => (
+            <article key={metric.label} className="surface flex h-full flex-col justify-between gap-2 p-6">
+              <span className="font-label text-label-md text-light-on-surface-variant">{metric.label}</span>
+              <p
+                className={`font-headline text-headline-lg tabular-nums ${
+                  metric.tone ?? 'text-light-on-surface'
+                }`}
+              >
+                {metric.value}
+              </p>
+              <span className="font-body text-body-sm text-light-on-surface-variant">{metric.note}</span>
+            </article>
+          ))}
+        </section>
+
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          <section className="surface overflow-hidden lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant px-6 py-4">
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                Stock Levels &amp; Adjustments
+              </h2>
+              <span className="font-body text-body-sm text-light-on-surface-variant">
+                Adjust units inline · {totalUnits} shown on hand
               </span>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-ink text-on-ink font-label hover:opacity-90 transition-opacity duration-state-change ease-state-change shrink-0">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  local_shipping
-                </span>
-                <span className="text-label-md" data-design-text-token="label-md">
-                  Create Purchase Order
-                </span>
-              </button>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th scope="col" className="table-head-cell">Product</th>
+                    <th scope="col" className="table-head-cell">SKU</th>
+                    <th scope="col" className="table-head-cell">Status</th>
+                    <th scope="col" className="table-head-cell text-right">On Hand</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-light-outline-variant">
+                  {stockRows.map((row) => (
+                    <tr key={row.sku} className="hover:bg-light-surface-container-low">
+                      <td className="table-cell">
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={row.image}
+                            alt={row.name}
+                            className="h-9 w-9 rounded-DEFAULT border border-light-outline-variant object-cover"
+                          />
+                          <span className="font-label text-label-md text-light-on-surface">{row.name}</span>
+                        </div>
+                      </td>
+                      <td className="table-cell font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
+                        {row.sku}
+                      </td>
+                      <td className="table-cell">
+                        <span className={`badge ${row.tone}`}>{row.status}</span>
+                      </td>
+                      <td className="table-cell text-right">
+                        <div className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-1.5 py-1">
+                          <button
+                            type="button"
+                            onClick={() => adjust(row.sku, -1)}
+                            disabled={stock[row.sku] === 0}
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container disabled:opacity-30"
+                            aria-label={`Decrease ${row.name} stock`}
+                          >
+                            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                              remove
+                            </span>
+                          </button>
+                          <span className="w-8 text-center font-mono text-mono-md tabular-nums text-light-on-surface">
+                            {stock[row.sku]}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => adjust(row.sku, 1)}
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container"
+                            aria-label={`Increase ${row.name} stock`}
+                          >
+                            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                              add
+                            </span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </header>
-          <main className="flex-1 p-page-margin max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
-            <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="surface p-6 flex flex-col justify-between gap-2 h-full">
-                <span className="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
-                  Available Units
-                </span>
-                <p className="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
-                  4,812
-                </p>
-                <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                  Across 304 active SKUs
-                </span>
-              </article>
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="surface p-6 flex flex-col justify-between gap-2 h-full">
-                <span className="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
-                  Low-Stock SKUs
-                </span>
-                <p className="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">
-                  4
-                </p>
-                <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                  Below 10-unit threshold
-                </span>
-              </article>
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="surface p-6 flex flex-col justify-between gap-2 h-full">
-                <span className="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
-                  Incoming Restock
-                </span>
-                <p className="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
-                  320
-                </p>
-                <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                  Arriving Dec 06, 2026
-                </span>
-              </article>
-              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="surface p-6 flex flex-col justify-between gap-2 h-full">
-                <span className="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
-                  Inventory Value
-                </span>
-                <p className="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">
-                  ₹418,900
+          </section>
 
-                </p>
-                <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                  Mumbai &amp; Bangalore hubs
-
-                </span>
-              </article>
-            </section>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <section className="lg:col-span-8 surface overflow-hidden">
-                <div className="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
-                  <h2 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                    Stock Levels &amp; Adjustments
-                  </h2>
-                  <span className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                    Adjust units inline
+          <aside className="surface flex flex-col gap-5 p-6 lg:col-span-4">
+            <div>
+              <h2 className="font-headline text-headline-md text-light-on-surface">Inventory History</h2>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                Latest movements across both hubs
+              </p>
+            </div>
+            <div className="flex flex-col gap-3">
+              {history.map((entry) => (
+                <div
+                  key={entry.name}
+                  className="flex items-start justify-between gap-3 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3.5"
+                >
+                  <div>
+                    <p className="font-label text-label-md text-light-on-surface">{entry.name}</p>
+                    <p className="font-body text-body-sm text-light-on-surface-variant">{entry.note}</p>
+                  </div>
+                  <span className={`shrink-0 font-mono text-mono-sm tabular-nums ${entry.tone}`}>
+                    {entry.delta}
                   </span>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                        <th scope="col" className="table-head-cell">
-                          <span data-design-text-token="label-md">
-                            Product
-                          </span>
-                        </th>
-                        <th scope="col" className="table-head-cell">
-                          <span data-design-text-token="label-md">
-                            SKU
-                          </span>
-                        </th>
-                        <th scope="col" className="table-head-cell">
-                          <span data-design-text-token="label-md">
-                            Status
-                          </span>
-                        </th>
-                        <th scope="col" className="table-head-cell text-right">
-                          <span data-design-text-token="label-md">
-                            On Hand
-                          </span>
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-light-outline-variant">
-                      <tr className="hover:bg-light-surface-container-low">
-                        <td className="table-cell">
-                          <div className="flex items-center gap-3">
-                            <img src="/assets/generated/product-runner.jpg" alt="Tempo Carbon Runner" className="w-9 h-9 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                            <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Tempo Carbon Runner
-                            </span>
-                          </div>
-                        </td>
-                        <td className="table-cell font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                          <span data-design-text-token="mono-sm">
-                            CS-SPT-108
-                          </span>
-                        </td>
-                        <td className="table-cell">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
-                            Low Stock
-                          </span>
-                        </td>
-                        <td className="table-cell text-right">
-                          <div className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2 py-1">
-                            <button type="button" className="stock-dec w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Decrease stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                remove
-                              </span>
-                            </button>
-                            <span className="stock-val w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                              5
-                            </span>
-                            <button type="button" className="stock-inc w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Increase stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                add
-                              </span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-light-surface-container-low">
-                        <td className="table-cell">
-                          <div className="flex items-center gap-3">
-                            <img src="/assets/generated/product-tote.jpg" alt="Weekend Leather Tote" className="w-9 h-9 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                            <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Weekend Leather Tote
-                            </span>
-                          </div>
-                        </td>
-                        <td className="table-cell font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                          <span data-design-text-token="mono-sm">
-                            CS-FSH-087
-                          </span>
-                        </td>
-                        <td className="table-cell">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
-                            Low Stock
-                          </span>
-                        </td>
-                        <td className="table-cell text-right">
-                          <div className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2 py-1">
-                            <button type="button" className="stock-dec w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Decrease stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                remove
-                              </span>
-                            </button>
-                            <span className="stock-val w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                              7
-                            </span>
-                            <button type="button" className="stock-inc w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Increase stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                add
-                              </span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-light-surface-container-low">
-                        <td className="table-cell">
-                          <div className="flex items-center gap-3">
-                            <img src="/assets/generated/product-overshirt.jpg" alt="Merino Wool Overshirt" className="w-9 h-9 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                            <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Merino Wool Overshirt
-                            </span>
-                          </div>
-                        </td>
-                        <td className="table-cell font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                          <span data-design-text-token="mono-sm">
-                            CS-FSH-042
-                          </span>
-                        </td>
-                        <td className="table-cell">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                            Healthy
-                          </span>
-                        </td>
-                        <td className="table-cell text-right">
-                          <div className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2 py-1">
-                            <button type="button" className="stock-dec w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Decrease stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                remove
-                              </span>
-                            </button>
-                            <span className="stock-val w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                              42
-                            </span>
-                            <button type="button" className="stock-inc w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Increase stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                add
-                              </span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-light-surface-container-low">
-                        <td className="table-cell">
-                          <div className="flex items-center gap-3">
-                            <img src="/assets/stitch-image-3.jpg" alt="Studio ANC Headphones" className="w-9 h-9 rounded-DEFAULT object-cover border border-light-outline-variant" />
-                            <span className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Studio ANC Headphones
-                            </span>
-                          </div>
-                        </td>
-                        <td className="table-cell font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                          <span data-design-text-token="mono-sm">
-                            CS-ELC-214
-                          </span>
-                        </td>
-                        <td className="table-cell">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                            Healthy
-                          </span>
-                        </td>
-                        <td className="table-cell text-right">
-                          <div className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2 py-1">
-                            <button type="button" className="stock-dec w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Decrease stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                remove
-                              </span>
-                            </button>
-                            <span className="stock-val w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
-                              68
-                            </span>
-                            <button type="button" className="stock-inc w-6 h-6 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container" aria-label="Increase stock">
-                              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                                add
-                              </span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-              <aside className="lg:col-span-4 surface p-6 flex flex-col gap-5">
-                <h2 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                  Inventory History
-                </h2>
-                <div className="flex flex-col gap-4">
-                  <div className="p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                        Merino Wool Overshirt
-                      </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                        Restocked by Maya Lin · Dec 04
-                      </p>
-                    </div>
-                    <span className="font-mono text-mono-sm text-success tabular-nums shrink-0" data-design-text-token="mono-sm">
-                      +24
-                    </span>
-                  </div>
-                  <div className="p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                        Tempo Carbon Runner
-                      </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                        Order #CS-4920 · Dec 04
-                      </p>
-                    </div>
-                    <span className="font-mono text-mono-sm text-light-error tabular-nums shrink-0" data-design-text-token="mono-sm">
-                      -3
-                    </span>
-                  </div>
-                  <div className="p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                        Studio ANC Headphones
-                      </p>
-                      <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                        Cycle count verified · Dec 03
-                      </p>
-                    </div>
-                    <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">
-                      68
-                    </span>
-                  </div>
-                </div>
-              </aside>
+              ))}
             </div>
-          </main>
-      </AdminFrame>
-    </>
+            <div className="mt-auto flex items-center justify-between border-t border-light-outline-variant pt-4">
+              <span className="font-body text-body-sm text-light-on-surface-variant">
+                Last sync
+              </span>
+              <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">2 min ago</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </AdminShell>
   )
 }

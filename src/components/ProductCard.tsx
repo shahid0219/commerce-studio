@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../lib/cart'
 import type { Product } from '../lib/catalog'
@@ -18,6 +17,7 @@ function useAddToBag(product: Product) {
     addToBag: () =>
       add({
         id: product.id,
+        productId: product.id,
         name: product.name,
         category: product.category,
         price: product.price,
@@ -33,7 +33,7 @@ function AddAction({ added, onClick }: { added: boolean; onClick: () => void }) 
     <button
       type="button"
       onClick={onClick}
-      className={`group/add inline-flex items-center gap-2 border-b pb-1 font-label text-label-md transition-[color,border-color] duration-200 ${
+      className={`group/add inline-flex items-center gap-1.5 border-b pb-0.5 font-label text-label-sm transition-[color,border-color] duration-200 ${
         added
           ? 'border-success/40 text-success'
           : 'border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary'
@@ -45,52 +45,52 @@ function AddAction({ added, onClick }: { added: boolean; onClick: () => void }) 
       >
         {added ? 'check' : 'add'}
       </span>
-      <span>{added ? 'Added to bag' : 'Add to bag'}</span>
+      <span>{added ? 'Added' : 'Add to bag'}</span>
     </button>
   )
 }
 
 export function ProductCard({ product, className = '', layout = 'default' }: ProductCardProps) {
-  const [loaded, setLoaded] = useState(false)
   const { added, addToBag } = useAddToBag(product)
 
   if (layout === 'lead') {
     return (
-      <article className={`group grid grid-cols-1 overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest md:grid-cols-12 ${className}`}>
+      <article
+        className={`group grid grid-cols-1 overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest shadow-soft md:grid-cols-12 ${className}`}
+      >
         <Link
           to={`/product/${product.id}`}
           aria-label={`View ${product.name}`}
-          className="frame relative md:col-span-7 lg:max-h-[560px]"
+          className="frame relative md:col-span-7 md:max-h-[520px]"
         >
-          {!loaded ? <span className="skeleton absolute inset-0" aria-hidden="true" /> : null}
           <img
             src={product.image}
             alt={product.name}
-            onLoad={() => setLoaded(true)}
-            className={`aspect-[4/3] h-full w-full object-cover object-top md:aspect-auto md:min-h-[430px] lg:min-h-[525px] ${
-              loaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="aspect-[4/3] h-full w-full object-cover object-[50%_42%] md:aspect-auto"
           />
-          <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-light-surface/90 px-3 py-1 font-mono text-mono-sm uppercase tracking-[0.16em] text-light-on-surface backdrop-blur">
+          <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-light-surface/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-light-primary backdrop-blur">
             Lead edit
           </span>
         </Link>
 
-        <div className="flex flex-col justify-between gap-8 p-6 md:col-span-5 md:p-9 lg:p-10">
-          <div className="flex flex-col gap-4">
+        <div className="flex flex-col justify-between gap-6 p-6 md:col-span-5 md:p-8">
+          <div className="flex flex-col gap-3.5">
             <p className="meta-label text-light-primary">{product.category}</p>
-            <h3 className="font-display text-[clamp(1.8rem,3vw,2.4rem)] text-light-on-surface">
-              <Link to={`/product/${product.id}`} className="transition-colors duration-200 hover:text-light-primary">
+            <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.15rem)] leading-[1.1] tracking-[-0.02em] text-light-on-surface">
+              <Link
+                to={`/product/${product.id}`}
+                className="transition-colors duration-200 hover:text-light-primary"
+              >
                 {product.name}
               </Link>
             </h3>
-            <p className="max-w-sm font-body text-body-md text-light-on-surface-variant">
+            <p className="max-w-sm font-body text-body-md leading-relaxed text-light-on-surface-variant">
               {product.description} Cut in limited runs for the autumn release, finished by hand in
               small ateliers.
             </p>
           </div>
 
-          <dl className="flex flex-col gap-2 border-t pt-4 hairline">
+          <dl className="flex flex-col gap-2.5 border-t pt-4 hairline">
             <div className="flex items-baseline justify-between gap-4">
               <dt className="meta-label">Colourway</dt>
               <dd className="flex items-center gap-1.5" aria-label="Ochre, ink and cream">
@@ -110,8 +110,8 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
             </div>
           </dl>
 
-          <div className="flex flex-col gap-5">
-            <div className="flex items-baseline justify-between gap-4 border-t pt-5 hairline">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-baseline justify-between gap-4 border-t pt-4 hairline">
               <span className="font-mono text-headline-sm tabular-nums text-light-on-surface">
                 {formatPrice(product.price)}
               </span>
@@ -143,42 +143,38 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
       <Link
         to={`/product/${product.id}`}
         aria-label={`View ${product.name}`}
-        className="frame relative rounded-2xl border border-light-outline-variant bg-light-surface-container-low shadow-soft"
+        className="relative block overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface-container-low shadow-soft"
       >
-        {!loaded ? <span className="skeleton absolute inset-0" aria-hidden="true" /> : null}
         <img
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className={`aspect-[3/4] h-full w-full object-cover rounded-2xl transition-transform duration-500 ease-surface-enter hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          className="aspect-[4/5] w-full rounded-2xl object-cover object-center transition-transform duration-500 ease-surface-enter group-hover:scale-[1.03]"
         />
         {product.badge ? (
-          <span className="absolute left-3 top-3 rounded-full bg-terracotta/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full bg-light-surface/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-light-primary backdrop-blur">
             {product.badge}
           </span>
         ) : null}
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-terracotta/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1 pt-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="meta-label text-light-primary">{product.category}</span>
-          <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">
-            {formatPrice(product.price)}
-          </span>
-        </div>
-                  <h3 className="font-headline text-headline-xs text-light-on-surface">
-          <Link to={`/product/${product.id}`} className="transition-colors duration-200 hover:text-light-primary">
+      <div className="flex flex-1 flex-col gap-1.5 pt-4">
+        <span className="meta-label text-light-primary">{product.category}</span>
+        <h3 className="font-headline text-headline-xs text-light-on-surface">
+          <Link
+            to={`/product/${product.id}`}
+            className="transition-colors duration-200 hover:text-light-primary"
+          >
             {product.name}
           </Link>
         </h3>
-              <p className="line-clamp-1 font-body text-body-xxs text-light-on-surface-variant">
-                {product.description}
-              </p>
-        <div className="pt-2">
+        <p className="line-clamp-1 font-body text-body-sm text-light-on-surface-variant">
+          {product.description}
+        </p>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t pt-3 hairline">
+          <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+            {formatPrice(product.price)}
+          </span>
           <AddAction added={added} onClick={addToBag} />
         </div>
       </div>

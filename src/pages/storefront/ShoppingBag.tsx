@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StorefrontShell } from '../../components/StorefrontShell'
 import { useCart } from '../../lib/cart'
+import { products } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
+
+function productHref(lineId: string, productId?: string) {
+  const match =
+    productId ?? products.find((product) => lineId === product.id || lineId.startsWith(`${product.id}-`))?.id
+  return `/product/${match ?? lineId}`
+}
 
 const FREE_SHIPPING_THRESHOLD = 15000
 
@@ -19,7 +26,7 @@ export default function ShoppingBag() {
     return () => window.clearTimeout(timer)
   }, [notice])
 
-  const discount = applied ? subtotal * 0.15 : 0
+  const discount = applied ? Math.round(subtotal * 0.15) : 0
   const total = subtotal - discount
   const progress = Math.min(subtotal / FREE_SHIPPING_THRESHOLD, 1)
 
@@ -73,7 +80,7 @@ export default function ShoppingBag() {
         ) : (
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <section className="flex flex-col gap-4 lg:col-span-8">
-              <div className="rounded-2xl border border-terracotta/20 bg-light-surface-container-low p-6 shadow-soft">
+              <div className="rounded-2xl border border-terracotta/20 bg-light-surface-container-low p-5 shadow-soft sm:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-label text-label-md text-light-on-surface">
                     {progress >= 1
@@ -99,8 +106,8 @@ export default function ShoppingBag() {
                 >
                   <div className="flex items-center gap-4">
                     <Link
-                      to={`/product/${line.id}`}
-                      className="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low"
+                      to={productHref(line.id, line.productId)}
+                      className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low"
                     >
                       <img
                         src={line.image}
@@ -113,7 +120,7 @@ export default function ShoppingBag() {
                         {line.category}
                       </span>
                       <Link
-                        to={`/product/${line.id}`}
+                        to={productHref(line.id, line.productId)}
                         className="font-headline text-headline-sm text-light-on-surface transition-colors hover:text-light-primary"
                       >
                         {line.name}

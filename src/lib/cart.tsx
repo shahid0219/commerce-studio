@@ -10,6 +10,8 @@ import {
 
 export type CartLine = {
   id: string
+  /** Catalog id, kept alongside variant ids so product links stay valid. */
+  productId?: string
   name: string
   category: string
   price: number

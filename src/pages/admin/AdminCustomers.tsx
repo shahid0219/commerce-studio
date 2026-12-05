@@ -1,276 +1,288 @@
-import { AdminFrame } from '../../components/AdminShell'
+import { useMemo, useState } from 'react'
+import { AdminShell } from '../../components/AdminShell'
+import { formatPrice } from '../../lib/hooks'
+
+type Customer = {
+  id: string
+  name: string
+  initials: string
+  email: string
+  phone: string
+  location: string
+  orders: number
+  spent: number
+  last: string
+  tier: 'VIP' | 'Gold' | 'Member'
+}
+
+const customers: Customer[] = [
+  {
+    id: 'elena',
+    name: 'Elena Rostova',
+    initials: 'ER',
+    email: 'elena.rostova@studio.co',
+    phone: '+91 98765 12345',
+    location: 'Mumbai, Maharashtra',
+    orders: 6,
+    spent: 48204,
+    last: '#CS-4921 · Dec 04',
+    tier: 'VIP',
+  },
+  {
+    id: 'marcus',
+    name: 'Marcus Vance',
+    initials: 'MV',
+    email: 'm.vance@northstar.io',
+    phone: '+91 91234 56789',
+    location: 'Delhi, Delhi',
+    orders: 4,
+    spent: 32960,
+    last: '#CS-4920 · Dec 04',
+    tier: 'Gold',
+  },
+  {
+    id: 'sora',
+    name: 'Sora Takahashi',
+    initials: 'ST',
+    email: 'sora@kanso.design',
+    phone: '+91 99887 76655',
+    location: 'Mumbai, Maharashtra',
+    orders: 9,
+    spent: 72310,
+    last: '#CS-4919 · Dec 04',
+    tier: 'VIP',
+  },
+  {
+    id: 'devon',
+    name: 'Devon Brooks',
+    initials: 'DB',
+    email: 'devon.brooks@pace.run',
+    phone: '+91 87654 32109',
+    location: 'Bangalore, Karnataka',
+    orders: 3,
+    spent: 18612,
+    last: '#CS-4918 · Dec 03',
+    tier: 'Member',
+  },
+]
+
+const tierTone: Record<Customer['tier'], string> = {
+  VIP: 'bg-light-primary text-light-on-primary',
+  Gold: 'bg-warning-container text-on-warning-container',
+  Member: 'bg-light-surface-container-high text-light-on-surface-variant',
+}
 
 export default function AdminCustomers() {
+  const [query, setQuery] = useState('')
+  const [selectedId, setSelectedId] = useState(customers[0].id)
+
+  function exportDirectory() {
+    const header = 'Name,Email,City,Orders,Lifetime Spend'
+    const rows = customers.map((customer) =>
+      [customer.name, customer.email, customer.location, customer.orders, customer.spent].join(','),
+    )
+    const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'commerce-studio-customers.csv'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const filtered = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    if (!term) return customers
+    return customers.filter((customer) =>
+      `${customer.name} ${customer.email} ${customer.location}`.toLowerCase().includes(term),
+    )
+  }, [query])
+
+  const selected = customers.find((customer) => customer.id === selectedId) ?? customers[0]
+
   return (
-    <>
-      <AdminFrame>
-          <header className="sticky top-0 z-20 border-b border-light-outline-variant bg-light-surface/85 backdrop-blur-xl px-4 md:px-8 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h1 className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                Customers
-              </h1>
-              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
-                 1,240 Profiles 
-              </span>
+    <AdminShell
+      title="Customers"
+      breadcrumb="Growth"
+      subtitle="1,240 profiles · 4 shown"
+      actions={
+        <button type="button" onClick={exportDirectory} className="btn-secondary btn-md">
+          Export Directory
+        </button>
+      }
+    >
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <section className="surface overflow-hidden lg:col-span-7">
+          <div className="border-b border-light-outline-variant p-4">
+            <label className="block">
+              <span className="sr-only">Search customers</span>
+              <div className="relative flex items-center">
+                <span
+                  className="material-symbols-outlined pointer-events-none absolute left-3.5 text-[18px] text-light-on-surface-variant"
+                  aria-hidden="true"
+                >
+                  search
+                </span>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search by name, email, or city…"
+                  className="field pl-10"
+                />
+              </div>
+            </label>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" className="table-head-cell">Customer</th>
+                  <th scope="col" className="table-head-cell">Location</th>
+                  <th scope="col" className="table-head-cell text-right">Orders</th>
+                  <th scope="col" className="table-head-cell text-right">Total Spent</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-light-outline-variant">
+                {filtered.map((customer) => {
+                  const active = customer.id === selectedId
+                  return (
+                    <tr
+                      key={customer.id}
+                      onClick={() => setSelectedId(customer.id)}
+                      className={`cursor-pointer transition-colors ${
+                        active ? 'bg-light-surface-container-low' : 'hover:bg-light-surface-container-low/60'
+                      }`}
+                    >
+                      <td className="table-cell">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-label text-label-sm ${
+                              active ? 'bg-light-primary text-light-on-primary' : 'bg-ink text-on-ink'
+                            }`}
+                          >
+                            {customer.initials}
+                          </span>
+                          <div>
+                            <p className="font-label text-label-md text-light-on-surface">{customer.name}</p>
+                            <p className="font-body text-body-sm text-light-on-surface-variant">
+                              {customer.email}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="table-cell font-body text-body-md text-light-on-surface-variant">
+                        {customer.location}
+                      </td>
+                      <td className="table-cell text-right font-mono text-mono-md tabular-nums text-light-on-surface">
+                        {customer.orders}
+                      </td>
+                      <td className="table-cell text-right font-mono text-mono-md tabular-nums text-light-on-surface">
+                        {formatPrice(customer.spent)}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+            {filtered.length === 0 ? (
+              <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
+                <span className="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">
+                  person_search
+                </span>
+                <p className="font-headline text-headline-sm text-light-on-surface">No customers found</p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  Try a different name, email or city.
+                </p>
+              </div>
+            ) : null}
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-light-outline-variant px-5 py-3">
+            <span className="font-body text-body-sm text-light-on-surface-variant">
+              Showing {filtered.length} of 1,240 profiles
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                className="btn-icon h-8 w-8"
+                aria-label="Previous page"
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  chevron_left
+                </span>
+              </button>
+              <button type="button" className="btn-icon h-8 w-8" aria-label="Next page">
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  chevron_right
+                </span>
+              </button>
             </div>
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change shrink-0">
-              <span className="text-label-md" data-design-text-token="label-md">
-                Export Directory
+          </div>
+        </section>
+
+        <aside className="surface flex flex-col gap-5 p-6 lg:col-span-5">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink font-headline text-headline-sm text-on-ink">
+              {selected.initials}
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-headline text-headline-md text-light-on-surface">{selected.name}</h2>
+                <span className={`badge ${tierTone[selected.tier]}`}>{selected.tier} tier</span>
+              </div>
+              <p className="font-body text-body-sm text-light-on-surface-variant">{selected.location}</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3.5">
+              <span className="font-label text-label-sm text-light-on-surface-variant">
+                Lifetime Spend
               </span>
-            </button>
-          </header>
-          <main className="flex-1 p-page-margin max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <section className="lg:col-span-7 surface overflow-hidden">
-              <div className="p-4 border-b border-light-outline-variant">
-                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" className="block">
-                  <span className="sr-only font-label text-label-md" data-design-text-token="label-md">
-                    Search customers
-                  </span>
-                  <div className="relative flex items-center">
-                    <span className="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">
-                      search
-                    </span>
-                    <input id="cust-search" type="search" placeholder="Search by name, email, or city..." className="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
-                  </div>
-                </label>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                      <th scope="col" className="table-head-cell">
-                        <span data-design-text-token="label-md">
-                          Customer
-                        </span>
-                      </th>
-                      <th scope="col" className="table-head-cell">
-                        <span data-design-text-token="label-md">
-                          Location
-                        </span>
-                      </th>
-                      <th scope="col" className="table-head-cell text-right">
-                        <span data-design-text-token="label-md">
-                          Orders
-                        </span>
-                      </th>
-                      <th scope="col" className="table-head-cell text-right">
-                        <span data-design-text-token="label-md">
-                          Total Spent
-                        </span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-light-outline-variant">
-                    <tr className="cust-row bg-light-surface-container-low cursor-pointer" data-initials="ER" data-name="Elena Rostova" data-email="elena.rostova@studio.co" data-phone="+91 98765 12345"
- data-loc="Mumbai, Maharashtra
-" data-orders="6" data-spent="₹1,482.00"
- data-last="#CS-4921 · Dec 04
-">
-                      <td className="table-cell">
-                        <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 rounded-full bg-ink text-on-ink inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                            ER
-                          </span>
-                          <div>
-                            <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Elena Rostova
-                            </p>
-                            <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                              elena.rostova@studio.co
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="table-cell font-body text-body-md text-light-on-surface-variant">
-                        <span data-design-text-token="body-md">
-                          Mumbai, Maharashtra
+              <p className="font-headline text-headline-sm tabular-nums text-light-on-surface">
+                {formatPrice(selected.spent)}
+              </p>
+            </div>
+            <div className="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3.5">
+              <span className="font-label text-label-sm text-light-on-surface-variant">
+                Total Orders
+              </span>
+              <p className="font-headline text-headline-sm tabular-nums text-light-on-surface">
+                {selected.orders}
+              </p>
+            </div>
+          </div>
 
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          6
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          ₹1,482.00
+          <div className="flex flex-col gap-2 border-t border-light-outline-variant pt-3">
+            <span className="font-label text-label-sm text-light-on-surface-variant">Contact Details</span>
+            <p className="font-body text-body-md text-light-on-surface">{selected.email}</p>
+            <p className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
+              {selected.phone}
+            </p>
+          </div>
 
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="MV" data-name="Marcus Vance" data-email="m.vance@northstar.io" data-phone="+91 91234 56789" data-loc="Delhi, Delhi" data-orders="4" data-spent="₹964.00"
- data-last="#CS-4920 · Dec 04">
-                      <td className="table-cell">
-                        <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                            MV
-                          </span>
-                          <div>
-                            <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Marcus Vance
-                            </p>
-                            <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                              m.vance@northstar.io
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="table-cell font-body text-body-md text-light-on-surface-variant">
-                        <span data-design-text-token="body-md">
-                          Delhi, Delhi
+          <div className="flex flex-col gap-2.5 border-t border-light-outline-variant pt-3">
+            <span className="font-label text-label-sm text-light-on-surface-variant">
+              Recent Order Activity
+            </span>
+            <div className="flex items-center justify-between rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low p-3">
+              <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">
+                {selected.last}
+              </span>
+              <span className="badge bg-success-container text-on-success-container">Fulfilled</span>
+            </div>
+          </div>
 
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          4
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          ₹964.00
-
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="ST" data-name="Sora Takahashi" data-email="sora@kanso.design" data-phone="+91 99887 76655" data-loc="Mumbai, Maharashtra" data-orders="9" data-spent="₹2,310.00"
- data-last="#CS-4919 · Dec 04">
-                      <td className="table-cell">
-                        <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                            ST
-                          </span>
-                          <div>
-                            <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Sora Takahashi
-                            </p>
-                            <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                              sora@kanso.design
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="table-cell font-body text-body-md text-light-on-surface-variant">
-                        <span data-design-text-token="body-md">
-                          Mumbai, Maharashtra
-
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          9
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          ₹2,310.00
-
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="cust-row hover:bg-light-surface-container-low cursor-pointer" data-initials="DB" data-name="Devon Brooks" data-email="devon.brooks@pace.run" data-phone="+91 87654 32109" data-loc="Bangalore, Karnataka" data-orders="3" data-spent="₹612.00"
- data-last="#CS-4918 · Dec 03">
-                      <td className="table-cell">
-                        <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 rounded-full bg-light-tertiary text-light-on-tertiary inline-flex items-center justify-center font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                            DB
-                          </span>
-                          <div>
-                            <p className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-                              Devon Brooks
-                            </p>
-                            <p className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                              devon.brooks@pace.run
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="table-cell font-body text-body-md text-light-on-surface-variant">
-                        <span data-design-text-token="body-md">
-                          Bangalore, Karnataka
-
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          3
-                        </span>
-                      </td>
-                      <td className="table-cell font-mono text-mono-md text-light-on-surface text-right tabular-nums">
-                        <span data-design-text-token="mono-md">
-                          ₹612.00
-
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-            <aside className="lg:col-span-5 surface p-6 flex flex-col gap-5">
-              <div className="flex items-center gap-4">
-                <span id="prof-initials" className="w-12 h-12 rounded-full bg-ink text-on-ink inline-flex items-center justify-center font-headline text-headline-sm shrink-0" data-design-text-token="headline-sm">
-                  ER
-                </span>
-                <div>
-                  <h2 id="prof-name" className="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
-                    Elena Rostova
-                  </h2>
-                  <p id="prof-loc" className="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-                    Mumbai, Maharashtra
- · VIP Tier
-                  </p>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    Lifetime Spend
-                  </span>
-                  <p id="prof-spent" className="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">
-                    ₹1,482.00
-
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
-                  <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                    Total Orders
-                  </span>
-                  <p id="prof-orders" className="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">
-                    6
-                  </p>
-                </div>
-              </div>
-              <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
-                <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                  Contact Details
-                </span>
-                <p id="prof-email" className="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
-                  elena.rostova@studio.co
-                </p>
-                <p id="prof-phone" className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                  +91 98765 12345
-
-                </p>
-              </div>
-              <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
-                <span className="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-                  Recent Order Activity
-                </span>
-                <div className="p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
-                  <span id="prof-last" className="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">
-                    #CS-4921 · Dec 04
-
-                  </span>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
-                    Fulfilled
-                  </span>
-                </div>
-              </div>
-            </aside>
-          </main>
-      </AdminFrame>
-    </>
+          <div className="mt-auto flex items-center justify-between border-t border-light-outline-variant pt-4">
+            <span className="font-body text-body-sm text-light-on-surface-variant">
+              Average order value
+            </span>
+            <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">
+              {formatPrice(Math.round(selected.spent / selected.orders))}
+            </span>
+          </div>
+        </aside>
+      </div>
+    </AdminShell>
   )
 }

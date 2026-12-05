@@ -6,38 +6,38 @@ import { StatCard } from '../../components/StatCard'
 import { formatPrice, useReveal } from '../../lib/hooks'
 
 const revenueSeries = [
-  { label: 'Nov 04', value: 4820 },
-  { label: 'Nov 07', value: 5640 },
-  { label: 'Nov 10', value: 5180 },
-  { label: 'Nov 13', value: 6690 },
-  { label: 'Nov 16', value: 7140 },
-  { label: 'Nov 19', value: 6230 },
-  { label: 'Nov 22', value: 7640 },
-  { label: 'Nov 25', value: 8120 },
-  { label: 'Nov 28', value: 7290 },
-  { label: 'Dec 01', value: 8580 },
-  { label: 'Dec 02', value: 8210 },
-  { label: 'Dec 04', value: 9380 },
+  { label: 'Nov 04', value: 48200 },
+  { label: 'Nov 07', value: 56400 },
+  { label: 'Nov 10', value: 51800 },
+  { label: 'Nov 13', value: 66900 },
+  { label: 'Nov 16', value: 71400 },
+  { label: 'Nov 19', value: 62300 },
+  { label: 'Nov 22', value: 76400 },
+  { label: 'Nov 25', value: 81200 },
+  { label: 'Nov 28', value: 72900 },
+  { label: 'Dec 01', value: 85800 },
+  { label: 'Dec 02', value: 82100 },
+  { label: 'Dec 04', value: 93800 },
 ]
 
 const categoryShare = [
-  { label: 'Fashion & Clothing', value: 54120, percent: 42, orders: 624, color: '#903F00' },
-  { label: 'Electronics & Gadgets', value: 44950, percent: 35, orders: 418, color: '#1E293B' },
-  { label: 'Sports & Fitness', value: 29380, percent: 23, orders: 440, color: '#897267' },
+  { label: 'Fashion & Clothing', value: 541200, percent: 42, orders: 624, color: '#903F00' },
+  { label: 'Electronics & Gadgets', value: 449500, percent: 35, orders: 418, color: '#1E293B' },
+  { label: 'Sports & Fitness', value: 293800, percent: 23, orders: 440, color: '#897267' },
 ]
 
 const orders = [
-  { id: '#CS-4921', customer: 'Elena Rostova', category: 'Electronics & Gadgets', date: 'Dec 04, 12:14', status: 'Fulfilled', total: 289 },
-  { id: '#CS-4920', customer: 'Marcus Vance', category: 'Sports & Fitness', date: 'Dec 04, 11:42', status: 'Pending', total: 523 },
-  { id: '#CS-4919', customer: 'Sora Takahashi', category: 'Fashion & Clothing', date: 'Dec 04, 10:08', status: 'Fulfilled', total: 215 },
-  { id: '#CS-4918', customer: 'Devon Brooks', category: 'Sports & Fitness', date: 'Dec 03, 18:55', status: 'Fulfilled', total: 178 },
-  { id: '#CS-4917', customer: 'Claire Moreau', category: 'Fashion & Clothing', date: 'Dec 03, 16:29', status: 'Low Stock', total: 430 },
+  { id: '#CS-4921', customer: 'Elena Rostova', category: 'Electronics & Gadgets', date: 'Dec 04, 12:14', status: 'Fulfilled', total: 12998 },
+  { id: '#CS-4920', customer: 'Marcus Vance', category: 'Sports & Fitness', date: 'Dec 04, 11:42', status: 'Pending', total: 5230 },
+  { id: '#CS-4919', customer: 'Sora Takahashi', category: 'Fashion & Clothing', date: 'Dec 04, 10:08', status: 'Fulfilled', total: 8998 },
+  { id: '#CS-4918', customer: 'Devon Brooks', category: 'Sports & Fitness', date: 'Dec 03, 18:55', status: 'Fulfilled', total: 4999 },
+  { id: '#CS-4917', customer: 'Claire Moreau', category: 'Fashion & Clothing', date: 'Dec 03, 16:29', status: 'Processing', total: 7497 },
 ]
 
 const statusStyles: Record<string, string> = {
-  Fulfilled: 'bg-terracotta/20 text-terracotta border-terracotta/30',
-  Pending: 'bg-ink/20 text-ink border-ink/30',
-  'Low Stock': 'bg-light-error/20 text-light-on-error border-light-error/30',
+  Fulfilled: 'bg-success-container text-on-success-container border-success/20',
+  Pending: 'bg-warning-container text-on-warning-container border-warning/20',
+  Processing: 'bg-light-surface-container-high text-light-on-surface border-light-outline-variant',
 }
 
 export default function AdminDashboard() {
@@ -86,7 +86,7 @@ export default function AdminDashboard() {
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Gross Revenue"
-            value={128450}
+            value={1284500}
             money
             delta="+14.2%"
             deltaTone="up"
@@ -103,7 +103,7 @@ export default function AdminDashboard() {
           />
           <StatCard
             label="Avg. Order Value"
-            value={86.67}
+            value={866.67}
             money
             delta="+5.1%"
             deltaTone="up"
@@ -165,10 +165,17 @@ export default function AdminDashboard() {
                           </span>
                         ) : null}
                         <span
-          style={{
-            height: chartVisible ? `${height}%` : '0%',            transitionDelay: `${index * 45}ms`,            transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',          }}
-          className="w-full rounded-t-md transition-[height,background-color] duration-700 ease-surface-enter ${index >= 9 ? 'from-light-primary to-light-primary-container hover:brightness-110' : 'bg-light-surface-variant hover:bg-light-outline-variant'}"
-        />
+                          style={{
+                            height: chartVisible ? `${height}%` : '0%',
+                            transitionDelay: `${index * 45}ms`,
+                            transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                          }}
+                          className={`w-full rounded-t-md transition-[height,background-color] duration-700 ease-surface-enter ${
+                            index >= 9
+                              ? 'bg-light-primary hover:bg-light-primary-container'
+                              : 'bg-light-outline-variant/70 hover:bg-light-outline-variant'
+                          }`}
+                        />
                       </button>
                     )
                   })}
@@ -207,8 +214,8 @@ export default function AdminDashboard() {
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-light-surface-container">
                       <div
-                        className={`h-full rounded-full bg-${category.color} transition-[width] duration-900ms ease-surface-enter`}
-                        style={{ width: `${category.percent}%` }}
+                        className="h-full rounded-full transition-[width] duration-700 ease-surface-enter"
+                        style={{ width: `${category.percent}%`, backgroundColor: category.color }}
                       />
                     </div>
                     <span className="font-body text-body-sm text-light-on-surface-variant">

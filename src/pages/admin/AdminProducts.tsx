@@ -164,7 +164,7 @@ export default function AdminProducts() {
     <AdminShell
       title="Products"
       breadcrumb="Catalog"
-      subtitle="304 active SKUs across 3 categories"
+      subtitle="7 featured SKUs · 304 in the full catalog"
       actions={
         <>
           <button type="button" onClick={exportCatalog} className="btn-secondary btn-md hidden md:inline-flex">
@@ -362,7 +362,7 @@ export default function AdminProducts() {
                   setCategory(categoryOptions[0])
                   setStatus('All')
                 }}
-                className="btn-secondary btn-xs"
+                className="btn-secondary btn-sm"
               >
                 Clear filters
               </button>
@@ -372,7 +372,8 @@ export default function AdminProducts() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 font-body text-body-sm text-light-on-surface-variant">
           <span>
-            Showing {filtered.length} of {rows.length}
+            Showing {filtered.length} of {rows.length} featured SKUs
+            <span className="text-light-on-surface-variant/60"> · 304 total in catalog</span>
           </span>
           <Link to="/search" className="link-underline font-label text-label-md">
             View storefront catalog
@@ -422,7 +423,7 @@ export default function AdminProducts() {
                   required
                   value={draft.name}
                   onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                  className="field-square field-square-sm"
+                  className="field-square"
                   placeholder="e.g. Merino Wool Overshirt"
                 />
               </label>

@@ -5,15 +5,13 @@ import { useCart } from '../../lib/cart'
 import { findProduct, products } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
 
-const galleryExtras = [
-  '/assets/generated/product-overshirt-detail.jpg',
-  '/assets/generated/hero-lookbook.jpg',
-]
-
 export default function MobileProduct() {
   const [params] = useSearchParams()
   const product = findProduct(params.get('id') ?? '') ?? products[0]
-  const gallery = useMemo(() => [product.image, ...galleryExtras].slice(0, 3), [product])
+  const gallery = useMemo(
+    () => (product.gallery?.length ? product.gallery.map((image) => image.src) : [product.image]),
+    [product],
+  )
   const [activeImage, setActiveImage] = useState(0)
   const [size, setSize] = useState(product.sizes?.[2] ?? product.meta ?? 'One size')
   const [qty, setQty] = useState(1)
@@ -24,6 +22,7 @@ export default function MobileProduct() {
   function addToBag() {
     add({
       id: product.id,
+      productId: product.id,
       name: product.name,
       category: product.category,
       price: product.price,
@@ -45,16 +44,18 @@ export default function MobileProduct() {
           className="h-[360px] w-full animate-fade-in object-cover"
         />
         {product.badge ? (
-          <span className="absolute left-4 top-4 rounded-full bg-terracotta/10 px-2.5 py-1 font-label text-label-sm text-terracotta backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full bg-light-surface/90 px-2.5 py-1 font-label text-label-sm text-light-primary backdrop-blur">
             {product.badge}
           </span>
         ) : null}
-        <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-ink/60 px-2.5 py-1 font-mono text-mono-sm text-on-ink backdrop-blur">
-          {activeImage + 1} / {gallery.length}
-        </span>
+        {gallery.length > 1 ? (
+          <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-ink/60 px-2.5 py-1 font-mono text-mono-sm text-on-ink backdrop-blur">
+            {activeImage + 1} / {gallery.length}
+          </span>
+        ) : null}
       </div>
 
-      <div className="flex gap-2 px-4 pt-3">
+      <div className={`flex gap-2 px-4 pt-3 ${gallery.length > 1 ? '' : 'hidden'}`}>
         {gallery.map((image, index) => (
           <button
             key={image}
@@ -75,9 +76,9 @@ export default function MobileProduct() {
 
       <div className="flex flex-col gap-5 px-4 pb-40 pt-5">
         <div>
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h1 className="font-headline text-headline-md text-light-on-surface">{product.name}</h1>
-            <span className="font-mono text-mono-md tabular-nums text-terracotta">
+            <span className="shrink-0 font-mono text-mono-md tabular-nums text-light-primary">
               {formatPrice(product.price)}
             </span>
           </div>
@@ -175,7 +176,7 @@ export default function MobileProduct() {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-[68px] z-20 border-t border-light-outline-variant bg-light-surface/95 px-4 py-3 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-[calc(72px+env(safe-area-inset-bottom))] z-20 border-t border-light-outline-variant bg-light-surface/95 px-4 py-3 backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <div className="flex flex-col">
             <span className="font-body text-body-sm text-light-on-surface-variant">Total</span>

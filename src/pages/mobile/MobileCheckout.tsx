@@ -6,7 +6,7 @@ import { formatPrice } from '../../lib/hooks'
 
 const deliveries = [
   { key: 'express', label: 'Express · 1–2 days', price: 0 },
-  { key: 'sameday', label: 'Same day · by 7 PM', price: 18 },
+  { key: 'sameday', label: 'Same day · by 7 PM', price: 99 },
 ]
 
 const payments = ['Card', 'Apple Pay', 'Shop Pay']
@@ -53,9 +53,7 @@ export default function MobileCheckout() {
             </label>
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-label-sm text-light-on-surface-variant">State</span>
-              <select
-                className="select-field"
-              >
+              <select className="select-field w-full" defaultValue="KA">
                 <option value="AN">Andaman and Nicobar Islands</option>
                 <option value="AP">Andhra Pradesh</option>
                 <option value="AR">Arunachal Pradesh</option>
@@ -88,7 +86,7 @@ export default function MobileCheckout() {
             </label>
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-label-sm text-light-on-surface-variant">PIN Code</span>
-              <input type="text" pattern="[0-9]{6}" className="field-square font-mono" />
+              <input type="text" pattern="[0-9]{6}" defaultValue="560001" className="field-square font-mono" />
             </label>
           </div>
 

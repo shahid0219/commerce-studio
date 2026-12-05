@@ -24,23 +24,21 @@ const orders: Order[] = [
     id: '#CS-4921',
     status: 'In Transit',
     placed: 'Placed Dec 04, 2026',
-    total: 6999
-,
+    total: 6999,
     tracking: '1Z999AA10123456784',
     eta: 'Estimated arrival: Tomorrow by 6:00 PM',
     items: [
       {
         name: 'Studio ANC Headphones',
         note: 'Brushed Bronze · Qty 1',
-        price: 6999
-,
+        price: 6999,
         image: '/assets/stitch-image-1.jpg',
       },
     ],
     events: [
       { label: 'Order Placed', detail: 'Dec 04, 12:14 PM', done: true },
-      { label: 'Dispatched from San Francisco Hub', detail: 'Dec 04, 2:40 PM', done: true },
-      { label: 'In Transit to Destination', detail: 'Oakland Regional Facility', done: true },
+      { label: 'Dispatched from Mumbai Hub', detail: 'Dec 04, 2:40 PM', done: true },
+      { label: 'In Transit to Destination', detail: 'Bandra Regional Facility', done: true },
       { label: 'Out for Delivery', detail: '123 MG Road, Mumbai', done: false },
     ],
   },
@@ -48,23 +46,20 @@ const orders: Order[] = [
     id: '#CS-4889',
     status: 'Delivered',
     placed: 'Placed Nov 22, 2026',
-    total: 10998
-,
+    total: 10998,
     tracking: '1Z999AA10098412201',
     eta: 'Delivered Nov 25, 2026',
     items: [
       {
         name: 'Merino Wool Overshirt',
         note: 'Warm Ochre · Size M',
-        price: 4999
-,
+        price: 4999,
         image: '/assets/generated/product-overshirt.jpg',
       },
       {
         name: 'Tempo Carbon Runner',
-        note: 'Terracotta · US 10',
-        price: 3999
-,
+        note: 'Terracotta · Size 42',
+        price: 3999,
         image: '/assets/generated/product-runner.jpg',
       },
     ],
@@ -78,16 +73,14 @@ const orders: Order[] = [
     id: '#CS-4812',
     status: 'Delivered',
     placed: 'Placed Nov 08, 2026',
-    total: 4999
-,
+    total: 4999,
     tracking: '1Z999AA10077231044',
     eta: 'Delivered Nov 11, 2026',
     items: [
       {
         name: 'Tactile 65% Keyboard',
         note: 'Terracotta · Qty 1',
-        price: 4999
-,
+        price: 4999,
         image: '/assets/stitch-image-4.jpg',
       },
     ],
@@ -269,7 +262,7 @@ export default function OrderHistory() {
               </div>
             </div>
 
-            <Link to="/product" className="btn btn-md w-full bg-ink text-on-ink hover:opacity-90">
+            <Link to="/search" className="btn btn-md w-full bg-ink text-on-ink hover:opacity-90">
               Buy Items Again
             </Link>
           </aside>

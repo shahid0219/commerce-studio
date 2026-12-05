@@ -62,6 +62,7 @@ export default function ProductDetail() {
     add(
       {
         id: `${product.id}-${color}-${size}`.toLowerCase().replace(/\s+/g, '-'),
+        productId: product.id,
         name: product.name,
         category: product.category,
         price: product.price,
@@ -88,13 +89,13 @@ export default function ProductDetail() {
           </Link>
           <span aria-hidden="true">/</span>
           <Link
-            to="/search?category=fashion"
+            to={`/search?category=${product.categoryKey}`}
             className="transition-colors hover:text-light-on-surface"
           >
-            Fashion
+            {product.category}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-light-on-surface">Overshirt</span>
+          <span className="truncate text-light-on-surface">{product.name}</span>
         </nav>
 
         <section className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
@@ -108,9 +109,13 @@ export default function ProductDetail() {
                 className="aspect-[4/5] h-full w-full animate-fade-in object-cover"
               />
               <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-                <span className="rounded-full bg-light-surface/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-light-primary backdrop-blur">
-                  {product.badge}
-                </span>
+                {product.badge ? (
+                  <span className="rounded-full bg-light-surface/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-light-primary backdrop-blur">
+                    {product.badge}
+                  </span>
+                ) : (
+                  <span />
+                )}
                 <span className="rounded-full bg-light-surface/70 px-2.5 py-1 font-mono text-[10px] tabular-nums text-light-on-surface-variant backdrop-blur">
                   {String(activeImage + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}
                 </span>
@@ -187,7 +192,7 @@ export default function ProductDetail() {
                 </span>
               </div>
 
-              <p className="font-body text-body-sm text-light-on-surface-variant hairline">
+              <p className="border-t pt-4 font-body text-body-md leading-relaxed text-light-on-surface-variant hairline">
                 Tailored from double-faced 420gsm Italian merino in warm ochre. Finished with natural
                 horn buttons, reinforced chest pockets and a relaxed boxy drape that holds its shape
                 through the season.
@@ -209,8 +214,8 @@ export default function ProductDetail() {
                     onClick={() => setColor(option.name)}
                     className={`relative h-10 w-10 rounded-full ${option.swatch} transition-[transform,box-shadow] duration-200 hover:scale-105 ease-out ${
                       color === option.name
-                        ? 'ring-2 ring-primary ring-offset-2 ring-surface'
-                        : 'ring-1 ring-outline-variant'
+                        ? 'ring-2 ring-light-primary ring-offset-2 ring-offset-light-surface'
+                        : 'ring-1 ring-light-outline-variant'
                     }`}
                   />
                 ))}
@@ -220,9 +225,9 @@ export default function ProductDetail() {
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-1 flex w-full items-baseline justify-between">
                 <span className="font-label text-label-md text-light-on-surface">Size</span>
-                <button type="button" className="link-underline font-label text-label-sm">
-                  Size guide
-                </button>
+                <span className="font-body text-body-sm text-light-on-surface-variant">
+                  Fits true to size
+                </span>
               </legend>
               <div className="grid grid-cols-5 gap-1">
                 {sizes.map((option) => (
@@ -347,7 +352,7 @@ export default function ProductDetail() {
         </section>
 
         {/* Related */}
-        <section className="mt-section pb-section pb-4">
+        <section className="mt-16 pb-4 lg:mt-20">
           <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4 border-t pt-6 hairline">
             <div>
               <p className="eyebrow">Completes the look</p>

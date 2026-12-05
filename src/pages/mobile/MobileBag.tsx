@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom'
 import { MobileShell } from '../../components/MobileShell'
 import { useCart } from '../../lib/cart'
+import { products } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
 
 const freeShippingTarget = 15000
+
+function productHref(lineId: string, productId?: string) {
+  const match =
+    productId ?? products.find((product) => lineId === product.id || lineId.startsWith(`${product.id}-`))?.id
+  return `/mobile/product?id=${match ?? lineId}`
+}
 
 export default function MobileBag() {
   const { lines, subtotal, setQty, remove } = useCart()
@@ -58,7 +65,7 @@ export default function MobileBag() {
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <div className="flex items-start justify-between gap-2">
                     <Link
-                      to={`/mobile/product?id=${line.id}`}
+                      to={productHref(line.id, line.productId)}
                       className="font-label text-label-md text-light-on-surface"
                     >
                       {line.name}

@@ -11,6 +11,7 @@ type Order = {
   note: string
   eta: string
   images: string[]
+  productId: string
 }
 
 const orders: Order[] = [
@@ -18,28 +19,31 @@ const orders: Order[] = [
     id: '#CS-4921',
     status: 'In Transit',
     placed: 'Dec 04, 2026',
-    total: 289,
+    total: 6999,
     note: 'Studio ANC Headphones · Bronze',
     eta: 'Arrives tomorrow by 6 PM',
     images: ['/assets/stitch-image-1.jpg'],
+    productId: 'studio-anc',
   },
   {
     id: '#CS-4889',
     status: 'Delivered',
     placed: 'Nov 22, 2026',
-    total: 393,
+    total: 10998,
     note: 'Merino Wool Overshirt + 1 item',
     eta: 'Delivered Nov 25',
     images: ['/assets/generated/product-overshirt.jpg', '/assets/generated/product-runner.jpg'],
+    productId: 'merino-overshirt',
   },
   {
     id: '#CS-4812',
     status: 'Delivered',
     placed: 'Nov 08, 2026',
-    total: 195,
+    total: 4999,
     note: 'Tactile 65% Keyboard · Terracotta',
     eta: 'Delivered Nov 11',
     images: ['/assets/stitch-image-4.jpg'],
+    productId: 'tactile-keyboard',
   },
 ]
 
@@ -48,6 +52,7 @@ type Filter = (typeof filters)[number]
 
 export default function MobileOrders() {
   const [filter, setFilter] = useState<Filter>('All')
+  const [tracked, setTracked] = useState<string | null>(null)
   const visible = orders.filter((order) => filter === 'All' || order.status === filter)
 
   return (
@@ -120,13 +125,51 @@ export default function MobileOrders() {
               <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
                 {formatPrice(order.total)}
               </span>
-              <Link
-                to={order.status === 'In Transit' ? '/mobile/orders' : '/mobile/product'}
-                className="font-label text-label-md text-light-primary"
-              >
-                {order.status === 'In Transit' ? 'Track order' : 'Buy again'}
-              </Link>
+              {order.status === 'In Transit' ? (
+                <button
+                  type="button"
+                  onClick={() => setTracked(tracked === order.id ? null : order.id)}
+                  aria-expanded={tracked === order.id}
+                  className="font-label text-label-md text-light-primary"
+                >
+                  {tracked === order.id ? 'Hide tracking' : 'Track order'}
+                </button>
+              ) : (
+                <Link
+                  to={`/mobile/product?id=${order.productId}`}
+                  className="font-label text-label-md text-light-primary"
+                >
+                  Buy again
+                </Link>
+              )}
             </div>
+
+            {tracked === order.id ? (
+              <ol className="flex animate-fade-in flex-col gap-3 border-t border-light-outline-variant pt-3">
+                {[
+                  { label: 'Order placed', detail: 'Dec 04 · 12:14 PM', done: true },
+                  { label: 'Dispatched · Mumbai hub', detail: 'Dec 04 · 2:40 PM', done: true },
+                  { label: 'In transit · Bandra facility', detail: 'Dec 05 · 6:05 AM', done: true },
+                  { label: 'Out for delivery', detail: 'Expected today by 6 PM', done: false },
+                ].map((step) => (
+                  <li key={step.label} className="flex items-start gap-3">
+                    <span
+                      className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${
+                        step.done ? 'bg-success' : 'border border-light-outline-variant bg-light-surface-container-low'
+                      }`}
+                    />
+                    <span>
+                      <span className="block font-label text-label-sm text-light-on-surface">
+                        {step.label}
+                      </span>
+                      <span className="block font-body text-body-sm text-light-on-surface-variant">
+                        {step.detail}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
           </article>
         ))}
 
@@ -143,7 +186,7 @@ export default function MobileOrders() {
         ) : null}
       </div>
 
-      <div className="px-4 pb-6">
+      <div className="px-4 pb-8">
         <Link to="/mobile/search" className="btn-secondary btn-md w-full">
           Continue shopping
         </Link>
