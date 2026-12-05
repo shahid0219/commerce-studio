@@ -45,25 +45,25 @@ export default function StorefrontHome() {
                 <span className="eyebrow">Autumn / Winter 2026</span>
                 <span className="h-px flex-1 bg-light-outline-variant" aria-hidden="true" />
                 <span className="font-mono text-mono-sm uppercase tracking-[0.16em] text-terracotta">
-                  Vol. 03
+                  Issue 03
                 </span>
               </div>
 
               <div className="flex flex-col gap-5">
-                <h1 className="font-display text-[clamp(2.8rem,5vw,3.8rem)] leading-[1.1] tracking-[-0.02em] text-light-on-surface">
+                <h1 className="font-display text-[clamp(2.4rem,4vw,3.2rem)] leading-[1.15] tracking-[-0.02em] text-light-on-surface">
                   Autumn gear,
                   <br />
                   built for
                   <br />
                   <span className="text-terracotta">motion.</span>
                 </h1>
-                <p className="font-body text-body-lg text-light-on-surface-variant max-w-xl leading-relaxed">
+                <p className="font-body text-body-md text-light-on-surface-variant max-w-xl leading-relaxed">
                 Tailored merino outerwear, precision training equipment and studio-grade wireless audio — three departments, one considered edit.
               </p>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link to="/search" className="btn-primary group/cta rounded-full px-8 py-3 text-lg font-medium transition-colors duration-200 hover:bg-terracotta/90">
+                  <Link to="/search" className="btn-primary group/cta rounded-full px-6 py-2.5 text-medium transition-colors duration-200 hover:bg-terracotta/90">
                     <span>Shop the edit</span>
-                    <span className="material-symbols-outlined text-[18px] transition-transform duration-300 ease-surface-enter group-hover/cta:translate-x-1" aria-hidden="true">
+                    <span className="material-symbols-outlined text-[16px] transition-transform duration-300 ease-surface-enter group-hover/cta:translate-x-1" aria-hidden="true">
                       arrow_forward
                     </span>
                   </Link>
@@ -78,7 +78,6 @@ export default function StorefrontHome() {
 
               <div className="hidden items-end justify-between gap-4 border-t pt-5 hairline sm:flex">
                 {[
-                  { value: '304', label: 'Active SKUs' },
                   { value: '3', label: 'Departments' },
                   { value: '48h', label: 'Dispatch' },
                 ].map((stat) => (
@@ -132,13 +131,13 @@ export default function StorefrontHome() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 hairline md:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t pt-4 hairline md:grid-cols-4">
           {serviceRail.map((item) => (
-            <div key={item.index} className="flex items-start gap-3">
-              <span className="numeral pt-0.5">{item.index}</span>
+            <div key={item.index} className="flex items-center gap-2">
+              <span className="numeral">{item.index}</span>
               <div>
-                <p className="font-label text-label-md text-light-on-surface">{item.title}</p>
-                <p className="font-body text-body-sm text-light-on-surface-variant">{item.note}</p>
+                <p className="font-label text-label-sm text-light-on-surface">{item.title}</p>
+                <p className="font-body text-body-xxs text-light-on-surface-variant">{item.note}</p>
               </div>
             </div>
           ))}
@@ -150,7 +149,7 @@ export default function StorefrontHome() {
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Departments</p>
-            <h2 className="mt-3 max-w-xl font-display text-[clamp(2rem,3vw,2.8rem)] leading-none tracking-[-0.03em] text-light-on-surface">
+            <h2 className="mt-2 max-w-xl font-display text-[clamp(1.8rem,3vw,2.4rem)] leading-none tracking-[-0.03em] text-light-on-surface">
               Three rooms, one warehouse
             </h2>
           </div>
@@ -162,7 +161,7 @@ export default function StorefrontHome() {
           </Link>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4">
           <Reveal className="lg:col-span-7">
             <Link
               to={`/search?category=${categories[0].key}`}
@@ -240,10 +239,10 @@ export default function StorefrontHome() {
 
       {/* Featured ------------------------------------------------------- */}
       <section id="featured" className="mx-auto max-w-7xl px-page-margin pt-section">
-        <Reveal className="mb-8 flex flex-col justify-between gap-5 border-b pb-5 hairline lg:flex-row lg:items-end">
+        <Reveal className="mb-5 flex flex-col justify-between gap-3 border-b pb-4 hairline lg:flex-row lg:items-end">
           <div>
             <p className="eyebrow">The edit</p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3vw,2.8rem)] leading-none tracking-[-0.03em] text-light-on-surface">
+            <h2 className="mt-2 font-display text-[clamp(1.8rem,3vw,2.4rem)] leading-none tracking-[-0.03em] text-light-on-surface">
               Released this month
             </h2>
           </div>
@@ -256,7 +255,7 @@ export default function StorefrontHome() {
                 role="tab"
                 aria-selected={filter === item.key}
                 onClick={() => setFilter(item.key)}
-                className={`relative rounded-full px-4 py-2 font-label text-label-md transition-colors duration-200 ${
+                className={`relative rounded-full px-3 py-1.5 font-label text-label-sm transition-colors duration-200 ${
                   filter === item.key
                     ? 'bg-light-surface-container text-light-on-surface'
                     : 'text-light-on-surface-variant hover:text-light-on-surface'
@@ -304,18 +303,17 @@ export default function StorefrontHome() {
       <section id="collections" className="mx-auto max-w-7xl px-page-margin pb-section pt-section">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl bg-ink text-on-ink">
-            <div className="grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-6 lg:p-12">
+            <div className="grid grid-cols-1 items-center gap-6 p-4 sm:p-5 lg:grid-cols-12 lg:gap-4 lg:p-8">
               <div className="flex flex-col gap-6 lg:col-span-6">
-                <p className="font-label text-label-sm uppercase tracking-[0.2em] text-light-primary">
-                  Bundle &amp; save — 15%
+                <p className="font-label text-capitalize text-light-primary">
+                  Bundle &amp; save
                 </p>
-                <h2 className="font-display text-[clamp(2rem,3vw,2.8rem)] leading-none tracking-[-0.03em] text-light-on-surface">
-                  The weekend training
-                  <br />
+                <h2 className="font-display text-[clamp(1.8rem,3vw,2.4rem)] leading-none tracking-[-0.03em] text-light-on-surface">
+                  The weekend training<br />
                   &amp; travel kit
                 </h2>
-                <p className="max-w-md font-body text-body-md text-light-on-surface-variant">
-                  The Tempo runner, Studio ANC headphones and a weekender tote — packed for a
+                <p className="max-w-sm font-body text-body-sm text-light-on-surface-variant">
+                  The Tempo runner, Studio ANC headphones and a weekender tote — packed for a<br />
                   Friday-to-Sunday away. Discount applies automatically at checkout.
                 </p>
 
@@ -325,8 +323,8 @@ export default function StorefrontHome() {
                     { label: 'Studio ANC Headphones', price: 6999 },
                     { label: 'Weekend Leather Tote', price: 5999 },
                   ].map((item) => (
-                    <li key={item.label} className="flex items-center justify-between gap-4 py-2.5">
-                      <span className="font-body text-body-md text-white/85">{item.label}</span>
+                    <li key={item.label} className="flex items-center justify-between gap-3 py-1.5">
+                      <span className="font-body text-body-sm text-white/85">{item.label}</span>
                       <span className="font-mono text-mono-sm tabular-nums text-white/60">
                         {formatPrice(item.price)}
                       </span>

@@ -97,7 +97,7 @@ export default function ProductDetail() {
           <span className="text-light-on-surface">Overshirt</span>
         </nav>
 
-        <section className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <section className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Gallery */}
           <div className="flex flex-col gap-4 lg:col-span-7 lg:flex-row-reverse lg:gap-4">
             <div className="frame group relative flex-1 rounded-lg border border-light-outline-variant">
@@ -132,7 +132,7 @@ export default function ProductDetail() {
               </div>
             </div>
 
-            <div className="flex gap-3 lg:w-[86px] lg:flex-col">
+            <div className="flex gap-2 lg:w-[60px] lg:flex-col">
               {gallery.map((image, index) => (
                 <button
                   key={image.label}
@@ -160,7 +160,7 @@ export default function ProductDetail() {
                 <span className="numeral">SKU CS-FSH-042</span>
               </div>
 
-              <h1 className="font-display text-display-xl text-light-on-surface">{product.name}</h1>
+              <h1 className="font-display text-display-lg text-light-on-surface">{product.name}</h1>
 
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                 <span className="font-mono text-headline-md tabular-nums text-light-on-surface">
@@ -187,7 +187,7 @@ export default function ProductDetail() {
                 </span>
               </div>
 
-              <p className="max-w-prose border-t pt-4 font-body text-body-md text-light-on-surface-variant hairline">
+              <p className="font-body text-body-sm text-light-on-surface-variant hairline">
                 Tailored from double-faced 420gsm Italian merino in warm ochre. Finished with natural
                 horn buttons, reinforced chest pockets and a relaxed boxy drape that holds its shape
                 through the season.
@@ -224,7 +224,7 @@ export default function ProductDetail() {
                   Size guide
                 </button>
               </legend>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-1">
                 {sizes.map((option) => (
                   <button
                     key={option}
@@ -314,7 +314,7 @@ export default function ProductDetail() {
         </section>
 
         {/* Detail band */}
-        <section className="mt-section grid grid-cols-1 items-center gap-8 border-t pt-section hairline lg:grid-cols-12 lg:gap-14">
+        <section className="mt-section grid grid-cols-1 items-center gap-6 border-t pt-section hairline lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <div className="frame rounded-lg border border-light-outline-variant">
               <img
@@ -327,7 +327,7 @@ export default function ProductDetail() {
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
             <p className="eyebrow">Fabric study</p>
-            <h2 className="font-display text-display-xl text-light-on-surface">
+            <h2 className="font-display text-display-lg text-light-on-surface">
               A coat weight that behaves like knitwear
             </h2>
             <p className="max-w-prose font-body text-body-md text-light-on-surface-variant">
@@ -347,7 +347,7 @@ export default function ProductDetail() {
         </section>
 
         {/* Related */}
-        <section className="mt-section pb-section">
+        <section className="mt-section pb-section pb-4">
           <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4 border-t pt-6 hairline">
             <div>
               <p className="eyebrow">Completes the look</p>

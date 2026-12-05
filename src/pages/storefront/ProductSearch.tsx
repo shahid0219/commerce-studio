@@ -22,7 +22,7 @@ export default function ProductSearch() {
 
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [category, setCategory] = useState<CategoryFilter>(initialCategory)
-  const [maxPrice, setMaxPrice] = useState(15000)
+  const [maxPrice, setMaxPrice] = useState(10000)
   const [sort, setSort] = useState<SortKey>('featured')
   const [inStockOnly, setInStockOnly] = useState(true)
 
@@ -54,7 +54,7 @@ export default function ProductSearch() {
   function resetAll() {
     setQuery('')
     setCategory('all')
-    setMaxPrice(400)
+    setMaxPrice(10000)
     setSort('featured')
     setInStockOnly(true)
     setParams({}, { replace: true })
@@ -62,7 +62,7 @@ export default function ProductSearch() {
 
   const activeFilters = [
     category !== 'all' ? categoryOptions.find((option) => option.key === category)?.label : null,
-    maxPrice < 15000 ? `Under ₹${maxPrice}` : null,
+    maxPrice < 10000 ? `Under ₹${maxPrice}` : null,
     query.trim() ? `“${query.trim()}”` : null,
   ].filter(Boolean) as string[]
 
@@ -186,8 +186,8 @@ export default function ProductSearch() {
               className="w-full accent-light-primary"
             />
             <div className="flex items-center justify-between font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
-              <span>₹100</span>
-              <span>₹400</span>
+              <span>₹1000</span>
+              <span>₹10000</span>
             </div>
           </div>
 

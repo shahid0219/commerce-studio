@@ -79,7 +79,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
         <div className="flex flex-col justify-between gap-8 p-6 md:col-span-5 md:p-9 lg:p-10">
           <div className="flex flex-col gap-4">
             <p className="meta-label text-light-primary">{product.category}</p>
-            <h3 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] text-light-on-surface">
+            <h3 className="font-display text-[clamp(1.8rem,3vw,2.4rem)] text-light-on-surface">
               <Link to={`/product/${product.id}`} className="transition-colors duration-200 hover:text-light-primary">
                 {product.name}
               </Link>
@@ -150,7 +150,7 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className={`aspect-[4/5] h-full w-full object-cover rounded-2xl transition-transform duration-500 ease-surface-enter hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`aspect-[3/4] h-full w-full object-cover rounded-2xl transition-transform duration-500 ease-surface-enter hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
         />
         {product.badge ? (
           <span className="absolute left-3 top-3 rounded-full bg-terracotta/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta backdrop-blur">
@@ -163,21 +163,21 @@ export function ProductCard({ product, className = '', layout = 'default' }: Pro
         />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1.5 pt-4">
-        <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-1 flex-col gap-1 pt-3">
+        <div className="flex items-baseline justify-between gap-2">
           <span className="meta-label text-light-primary">{product.category}</span>
-          <span className="font-mono text-mono-md tabular-nums text-light-on-surface">
+          <span className="font-mono text-mono-sm tabular-nums text-light-on-surface">
             {formatPrice(product.price)}
           </span>
         </div>
-        <h3 className="font-headline text-headline-sm text-light-on-surface">
+                  <h3 className="font-headline text-headline-xs text-light-on-surface">
           <Link to={`/product/${product.id}`} className="transition-colors duration-200 hover:text-light-primary">
             {product.name}
           </Link>
         </h3>
-        <p className="line-clamp-1 font-body text-body-sm text-light-on-surface-variant">
-          {product.description}
-        </p>
+              <p className="line-clamp-1 font-body text-body-xxs text-light-on-surface-variant">
+                {product.description}
+              </p>
         <div className="pt-2">
           <AddAction added={added} onClick={addToBag} />
         </div>

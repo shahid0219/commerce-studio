@@ -299,7 +299,7 @@ export default function AdminProducts() {
                         <img
                           src={row.image}
                           alt=""
-                          className="h-11 w-11 rounded-DEFAULT border border-light-outline-variant object-cover"
+                          className="h-8 w-8 rounded-DEFAULT border border-light-outline-variant object-cover"
                         />
                         <span>
                           <span className="block font-label text-label-md text-light-on-surface">{row.name}</span>
@@ -362,7 +362,7 @@ export default function AdminProducts() {
                   setCategory(categoryOptions[0])
                   setStatus('All')
                 }}
-                className="btn-secondary btn-sm"
+                className="btn-secondary btn-xs"
               >
                 Clear filters
               </button>
@@ -372,7 +372,7 @@ export default function AdminProducts() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 font-body text-body-sm text-light-on-surface-variant">
           <span>
-            Showing {filtered.length} of {rows.length} products
+            Showing {filtered.length} of {rows.length}
           </span>
           <Link to="/search" className="link-underline font-label text-label-md">
             View storefront catalog
@@ -381,7 +381,7 @@ export default function AdminProducts() {
       </div>
 
       {dialogOpen ? (
-        <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-3 sm:items-center">
           <button
             type="button"
             aria-label="Close dialog"
@@ -393,14 +393,13 @@ export default function AdminProducts() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="product-dialog-title"
-            className="relative w-full max-w-lg animate-scale-in rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-6 shadow-float"
-          >
+            className="relative w-full max-w-lg animate-scale-in rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-4 shadow-float">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-label text-label-sm uppercase tracking-[0.12em] text-light-primary">
                   Catalog
                 </p>
-                <h2 id="product-dialog-title" className="font-headline text-headline-md text-light-on-surface">
+                <h2 id="product-dialog-title" className="font-headline text-headline-sm text-light-on-surface">
                   {editing ? 'Edit product' : 'Add product'}
                 </h2>
               </div>
@@ -423,7 +422,7 @@ export default function AdminProducts() {
                   required
                   value={draft.name}
                   onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                  className="field-square"
+                  className="field-square field-square-sm"
                   placeholder="e.g. Merino Wool Overshirt"
                 />
               </label>

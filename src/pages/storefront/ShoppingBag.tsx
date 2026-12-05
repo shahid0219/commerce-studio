@@ -99,7 +99,7 @@ export default function ShoppingBag() {
                 >
                   <div className="flex items-center gap-4">
                     <Link
-                      to="/product"
+                      to={`/product/${line.id}`}
                       className="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low"
                     >
                       <img
@@ -113,7 +113,7 @@ export default function ShoppingBag() {
                         {line.category}
                       </span>
                       <Link
-                        to="/product"
+                        to={`/product/${line.id}`}
                         className="font-headline text-headline-sm text-light-on-surface transition-colors hover:text-light-primary"
                       >
                         {line.name}
