@@ -5,6 +5,7 @@ import { Reveal } from '../../components/Reveal'
 import { StorefrontShell } from '../../components/StorefrontShell'
 import { categories, products, type ProductCategory } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 type Filter = 'all' | ProductCategory
 
@@ -112,7 +113,7 @@ export default function StorefrontHome() {
 
             <div className="relative min-h-[320px] sm:min-h-[400px] lg:col-span-6 lg:min-h-[552px] xl:col-span-7">
               <img
-                src="/assets/generated/hero-lookbook.jpg"
+                src={asset('/assets/generated/hero-lookbook.jpg')}
                 alt="Curated autumn essentials: a terracotta wool coat, brushed bronze headphones, an ivory knit and a performance runner"
                 className="absolute inset-0 h-full w-full object-cover object-[64%_center]"
               />
@@ -388,7 +389,7 @@ export default function StorefrontHome() {
               <div className="relative h-[300px] lg:col-span-6 lg:h-[400px]">
                 <div className="absolute left-0 top-0 h-[76%] w-[60%] overflow-hidden rounded-xl border border-white/15">
                   <img
-                    src="/assets/generated/product-runner.jpg"
+                    src={asset('/assets/generated/product-runner.jpg')}
                     alt="Tempo Carbon Runner"
                     loading="lazy"
                     className="h-full w-full object-cover"
@@ -396,7 +397,7 @@ export default function StorefrontHome() {
                 </div>
                 <div className="absolute bottom-0 right-0 h-[70%] w-[54%] overflow-hidden rounded-xl border border-white/15 shadow-float">
                   <img
-                    src="/assets/stitch-image-1.jpg"
+                    src={asset('/assets/stitch-image-1.jpg')}
                     alt="Studio ANC Headphones"
                     loading="lazy"
                     className="h-full w-full object-cover"

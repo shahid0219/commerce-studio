@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { AdminShell } from '../../components/AdminShell'
+import { asset } from '../../lib/asset'
 
 const stockRows = [
   {
     sku: 'CS-SPT-108',
     name: 'Tempo Carbon Runner',
-    image: '/assets/generated/product-runner.jpg',
+    image: asset('/assets/generated/product-runner.jpg'),
     status: 'Low Stock',
     tone: 'bg-light-error-container text-light-on-error-container',
     start: 5,
@@ -13,7 +14,7 @@ const stockRows = [
   {
     sku: 'CS-FSH-087',
     name: 'Weekend Leather Tote',
-    image: '/assets/generated/product-tote.jpg',
+    image: asset('/assets/generated/product-tote.jpg'),
     status: 'Low Stock',
     tone: 'bg-warning-container text-on-warning-container',
     start: 7,
@@ -21,7 +22,7 @@ const stockRows = [
   {
     sku: 'CS-FSH-042',
     name: 'Merino Wool Overshirt',
-    image: '/assets/generated/product-overshirt.jpg',
+    image: asset('/assets/generated/product-overshirt.jpg'),
     status: 'Healthy',
     tone: 'bg-success-container text-on-success-container',
     start: 42,
@@ -29,7 +30,7 @@ const stockRows = [
   {
     sku: 'CS-ELC-214',
     name: 'Studio ANC Headphones',
-    image: '/assets/stitch-image-1.jpg',
+    image: asset('/assets/stitch-image-1.jpg'),
     status: 'Healthy',
     tone: 'bg-success-container text-on-success-container',
     start: 68,

@@ -2,6 +2,15 @@
 
 Editorial retail storefront for fashion, training gear and studio electronics — dispatched from one warehouse — with a merchant admin panel and a theme customisation studio.
 
+**[Open the live demo →](https://shahid0219.github.io/commerce-studio/)** · works on desktop and mobile browsers, no install or sign-in required.
+
+| | |
+| --- | --- |
+| Storefront | https://shahid0219.github.io/commerce-studio/ |
+| Merchant admin | https://shahid0219.github.io/commerce-studio/admin |
+| Customisation studio | https://shahid0219.github.io/commerce-studio/studio |
+| Mobile build | https://shahid0219.github.io/commerce-studio/mobile |
+
 > **Status:** self-contained front-end demonstration. Every screen works and is click-through ready, but there is no server, database or payment processor behind it. See [Demonstrations vs. production integrations](#demonstrations-vs-production-integrations) before treating any figure or action as real.
 
 ---
@@ -36,6 +45,16 @@ bun run preview        # http://127.0.0.1:4173/
 ```
 
 `dist/` is a static bundle: `index.html` plus `assets/` and the copied `public/` folder. It can be served by any static host. Because routing is client-side, a host must rewrite unknown paths to `index.html` (or the app must be entered from `/`).
+
+### Deployment (GitHub Pages)
+
+The live demo is a static build published by `.github/workflows/deploy.yml` on every push to `main`:
+
+```bash
+bun run build:pages   # same build, with base path /commerce-studio/
+```
+
+Pages has no server-side rewrites, so the workflow copies `index.html` to `404.html`. A deep link such as `/product/merino-overshirt` is answered with that file and the router resolves the route in the browser. `src/lib/asset.ts` prefixes `public/` image paths with the deployment base, which is why product photography loads on Pages and in local development alike.
 
 ---
 

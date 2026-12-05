@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { categories, products } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 type Theme = 'terracotta' | 'ink'
 type Layout = '3' | '2'
@@ -81,7 +82,7 @@ export default function CustomizationStudio() {
   const [layout, setLayout] = useState<Layout>('3')
   const [device, setDevice] = useState<Device>('desktop')
   const [sections, setSections] = useState({ hero: true, categories: true, products: true })
-  const [heroImage, setHeroImage] = useState('/assets/generated/hero-lookbook.jpg')
+  const [heroImage, setHeroImage] = useState(asset('/assets/generated/hero-lookbook.jpg'))
   const [selected, setSelected] = useState<SectionKey | null>(null)
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [publishState, setPublishState] = useState<'idle' | 'publishing' | 'published'>('idle')

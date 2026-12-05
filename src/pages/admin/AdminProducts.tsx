@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { AdminShell } from '../../components/AdminShell'
 import { products } from '../../lib/catalog'
 import { formatPrice, useLockBodyScroll } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 type Row = {
   id: string
@@ -42,7 +43,7 @@ const emptyDraft = {
   category: categoryOptions[1],
   price: '',
   stock: '',
-  image: '/assets/generated/product-tote.jpg',
+  image: asset('/assets/generated/product-tote.jpg'),
 }
 
 export default function AdminProducts() {

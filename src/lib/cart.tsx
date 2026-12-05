@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { asset } from './asset'
 
 export type CartLine = {
   id: string
@@ -30,7 +31,7 @@ export const seedCart: CartLine[] = [
     name: 'Merino Wool Overshirt',
     category: 'Fashion & Clothing',
     price: 4999,
-    image: '/assets/generated/product-overshirt.jpg',
+    image: asset('/assets/generated/product-overshirt.jpg'),
     qty: 1,
     size: 'M',
     meta: 'Ochre / M',
@@ -40,7 +41,7 @@ export const seedCart: CartLine[] = [
     name: 'Studio ANC Headphones',
     category: 'Electronics & Gadgets',
     price: 6999,
-    image: '/assets/stitch-image-1.jpg',
+    image: asset('/assets/stitch-image-1.jpg'),
     qty: 1,
     meta: 'Bronze',
   },
@@ -49,7 +50,7 @@ export const seedCart: CartLine[] = [
     name: 'Tempo Carbon Runner',
     category: 'Sports & Fitness',
     price: 3999,
-    image: '/assets/generated/product-runner.jpg',
+    image: asset('/assets/generated/product-runner.jpg'),
     qty: 1,
     size: '42',
     meta: 'Terracotta / 42',

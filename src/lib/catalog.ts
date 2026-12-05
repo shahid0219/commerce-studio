@@ -1,3 +1,4 @@
+import { asset } from './asset'
 export type ProductCategory = 'fashion' | 'sports' | 'electronics'
 
 export type Product = {
@@ -21,29 +22,29 @@ export const products: Product[] = [
     category: 'Fashion & Clothing',
     categoryKey: 'fashion',
     price: 4999,
-    image: '/assets/generated/product-overshirt.jpg',
+    image: asset('/assets/generated/product-overshirt.jpg'),
     description: 'Double-faced Italian merino in warm ochre with horn buttons.',
     badge: 'Bestseller',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     meta: 'Ochre / M',
     gallery: [
       {
-        src: '/assets/generated/product-overshirt.jpg',
+        src: asset('/assets/generated/product-overshirt.jpg'),
         alt: 'Merino Wool Overshirt, front view on a dress form',
         label: 'Front',
       },
       {
-        src: '/assets/generated/product-overshirt-model.jpg',
+        src: asset('/assets/generated/product-overshirt-model.jpg'),
         alt: 'Model wearing the overshirt over a cream ribbed knit',
         label: 'On body',
       },
       {
-        src: '/assets/generated/product-overshirt-detail.jpg',
+        src: asset('/assets/generated/product-overshirt-detail.jpg'),
         alt: 'Close-up of the felted merino collar and horn button',
         label: 'Fabric',
       },
       {
-        src: '/assets/generated/hero-lookbook.jpg',
+        src: asset('/assets/generated/hero-lookbook.jpg'),
         alt: 'Overshirt styled with knitwear, outerwear and accessories',
         label: 'Styled',
       },
@@ -55,7 +56,7 @@ export const products: Product[] = [
     category: 'Sports & Fitness',
     categoryKey: 'sports',
     price: 3999,
-    image: '/assets/generated/product-runner.jpg',
+    image: asset('/assets/generated/product-runner.jpg'),
     description: 'Nitrogen-infused midsole with breathable terracotta knit upper.',
     badge: 'New season',
     sizes: ['40', '41', '42', '43', '44'],
@@ -67,7 +68,7 @@ export const products: Product[] = [
     category: 'Electronics & Gadgets',
     categoryKey: 'electronics',
     price: 6999,
-    image: '/assets/stitch-image-1.jpg',
+    image: asset('/assets/stitch-image-1.jpg'),
     description: 'Brushed bronze aluminum yoke with 42-hour spatial playback.',
     badge: "Editor's pick",
     meta: 'Bronze',
@@ -78,7 +79,7 @@ export const products: Product[] = [
     category: 'Sports & Fitness',
     categoryKey: 'sports',
     price: 12999,
-    image: '/assets/generated/product-watch.jpg',
+    image: asset('/assets/generated/product-watch.jpg'),
     description: 'Dual-band GPS, sapphire crystal, and woven nylon trail strap.',
     meta: 'Titanium / Sand',
   },
@@ -88,7 +89,7 @@ export const products: Product[] = [
     category: 'Electronics & Gadgets',
     categoryKey: 'electronics',
     price: 4999,
-    image: '/assets/stitch-image-4.jpg',
+    image: asset('/assets/stitch-image-4.jpg'),
     description: 'Gasket-mounted aluminium board with warm terracotta keycaps.',
     meta: 'Terracotta',
   },
@@ -98,7 +99,7 @@ export const products: Product[] = [
     category: 'Fashion & Clothing',
     categoryKey: 'fashion',
     price: 5999,
-    image: '/assets/generated/product-tote.jpg',
+    image: asset('/assets/generated/product-tote.jpg'),
     description: 'Vegetable-tanned leather carryall with solid brass hardware.',
     meta: 'Tan',
   },
@@ -108,7 +109,7 @@ export const products: Product[] = [
     category: 'Sports & Fitness',
     categoryKey: 'sports',
     price: 2499,
-    image: '/assets/stitch-image-2.jpg',
+    image: asset('/assets/stitch-image-2.jpg'),
     description: 'Powder-coated competition kettlebell with a machined handle.',
     meta: '16 kg',
   },
@@ -118,17 +119,17 @@ export const categories: { key: ProductCategory; label: string; image: string }[
   {
     key: 'fashion',
     label: 'Fashion & Clothing',
-    image: '/assets/generated/category-fashion.jpg',
+    image: asset('/assets/generated/category-fashion.jpg'),
   },
   {
     key: 'sports',
     label: 'Sports & Fitness',
-    image: '/assets/generated/category-sports.jpg',
+    image: asset('/assets/generated/category-sports.jpg'),
   },
   {
     key: 'electronics',
     label: 'Electronics & Gadgets',
-    image: '/assets/generated/category-electronics.jpg',
+    image: asset('/assets/generated/category-electronics.jpg'),
   },
 ]
 

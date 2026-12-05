@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MobileShell } from '../../components/MobileShell'
 import { formatPrice } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 type Order = {
   id: string
@@ -22,7 +23,7 @@ const orders: Order[] = [
     total: 6999,
     note: 'Studio ANC Headphones · Bronze',
     eta: 'Arrives tomorrow by 6 PM',
-    images: ['/assets/stitch-image-1.jpg'],
+    images: [asset('/assets/stitch-image-1.jpg')],
     productId: 'studio-anc',
   },
   {
@@ -32,7 +33,7 @@ const orders: Order[] = [
     total: 10998,
     note: 'Merino Wool Overshirt + 1 item',
     eta: 'Delivered Nov 25',
-    images: ['/assets/generated/product-overshirt.jpg', '/assets/generated/product-runner.jpg'],
+    images: [asset('/assets/generated/product-overshirt.jpg'), asset('/assets/generated/product-runner.jpg')],
     productId: 'merino-overshirt',
   },
   {
@@ -42,7 +43,7 @@ const orders: Order[] = [
     total: 4999,
     note: 'Tactile 65% Keyboard · Terracotta',
     eta: 'Delivered Nov 11',
-    images: ['/assets/stitch-image-4.jpg'],
+    images: [asset('/assets/stitch-image-4.jpg')],
     productId: 'tactile-keyboard',
   },
 ]

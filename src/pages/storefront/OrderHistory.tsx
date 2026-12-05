@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from '../../components/Reveal'
 import { StorefrontShell } from '../../components/StorefrontShell'
 import { formatPrice } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 type OrderStatus = 'In Transit' | 'Delivered'
 
@@ -32,7 +33,7 @@ const orders: Order[] = [
         name: 'Studio ANC Headphones',
         note: 'Brushed Bronze · Qty 1',
         price: 6999,
-        image: '/assets/stitch-image-1.jpg',
+        image: asset('/assets/stitch-image-1.jpg'),
       },
     ],
     events: [
@@ -54,13 +55,13 @@ const orders: Order[] = [
         name: 'Merino Wool Overshirt',
         note: 'Warm Ochre · Size M',
         price: 4999,
-        image: '/assets/generated/product-overshirt.jpg',
+        image: asset('/assets/generated/product-overshirt.jpg'),
       },
       {
         name: 'Tempo Carbon Runner',
         note: 'Terracotta · Size 42',
         price: 3999,
-        image: '/assets/generated/product-runner.jpg',
+        image: asset('/assets/generated/product-runner.jpg'),
       },
     ],
     events: [
@@ -81,7 +82,7 @@ const orders: Order[] = [
         name: 'Tactile 65% Keyboard',
         note: 'Terracotta · Qty 1',
         price: 4999,
-        image: '/assets/stitch-image-4.jpg',
+        image: asset('/assets/stitch-image-4.jpg'),
       },
     ],
     events: [

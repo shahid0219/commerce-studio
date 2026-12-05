@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AdminShell } from '../../components/AdminShell'
 import { useLockBodyScroll } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 type Category = {
   key: string
@@ -16,7 +17,7 @@ const seedCategories: Category[] = [
   {
     key: 'fashion',
     name: 'Fashion & Clothing',
-    image: '/assets/generated/category-fashion.jpg',
+    image: asset('/assets/generated/category-fashion.jpg'),
     products: 148,
     updated: 'Updated 2d ago',
     visible: true,
@@ -29,7 +30,7 @@ const seedCategories: Category[] = [
   {
     key: 'sports',
     name: 'Sports & Fitness',
-    image: '/assets/generated/category-sports.jpg',
+    image: asset('/assets/generated/category-sports.jpg'),
     products: 94,
     updated: 'Updated 5d ago',
     visible: true,
@@ -42,7 +43,7 @@ const seedCategories: Category[] = [
   {
     key: 'electronics',
     name: 'Electronics & Gadgets',
-    image: '/assets/generated/category-electronics.jpg',
+    image: asset('/assets/generated/category-electronics.jpg'),
     products: 62,
     updated: 'Updated today',
     visible: true,
@@ -102,7 +103,7 @@ export default function AdminCategories() {
         {
           key: `new-${Date.now()}`,
           name,
-          image: '/assets/generated/category-fashion.jpg',
+          image: asset('/assets/generated/category-fashion.jpg'),
           products: 0,
           updated: 'Created just now',
           visible: draft.visible,

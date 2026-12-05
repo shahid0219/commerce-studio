@@ -6,6 +6,7 @@ import { StorefrontShell } from '../../components/StorefrontShell'
 import { useCart } from '../../lib/cart'
 import { products, findProduct } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 const colors = [
   { name: 'Warm Ochre', swatch: 'bg-light-primary' },
@@ -43,8 +44,8 @@ export default function ProductDetail() {
   const product = findProduct(id || 'merino-overshirt') || products[0]
   const fallbackGallery = [
     { src: product.image, alt: product.name, label: 'Front' },
-    { src: '/assets/generated/product-overshirt-model.jpg', alt: 'Worn on body', label: 'On body' },
-    { src: '/assets/generated/product-overshirt-detail.jpg', alt: 'Fabric detail', label: 'Fabric' },
+    { src: asset('/assets/generated/product-overshirt-model.jpg'), alt: 'Worn on body', label: 'On body' },
+    { src: asset('/assets/generated/product-overshirt-detail.jpg'), alt: 'Fabric detail', label: 'Fabric' },
   ]
   const gallery = product.gallery ?? fallbackGallery
   const [activeImage, setActiveImage] = useState(0)
@@ -323,7 +324,7 @@ export default function ProductDetail() {
           <div className="lg:col-span-6">
             <div className="frame rounded-lg border border-light-outline-variant">
               <img
-                src="/assets/generated/product-overshirt-detail.jpg"
+                src={asset('/assets/generated/product-overshirt-detail.jpg')}
                 alt="Close-up of the felted merino collar and horn button"
                 loading="lazy"
                 className="aspect-[4/3] h-full w-full object-cover"

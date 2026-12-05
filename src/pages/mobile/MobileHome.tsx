@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { MobileShell } from '../../components/MobileShell'
 import { categories, products } from '../../lib/catalog'
 import { formatPrice } from '../../lib/hooks'
+import { asset } from '../../lib/asset'
 
 export default function MobileHome() {
   return (
@@ -9,7 +10,7 @@ export default function MobileHome() {
       <section className="relative">
         <div className="relative h-[420px] overflow-hidden">
           <img
-            src="/assets/generated/hero-lookbook.jpg"
+            src={asset('/assets/generated/hero-lookbook.jpg')}
             alt="Model wearing the autumn edit"
             className="h-full w-full object-cover"
           />
@@ -119,7 +120,7 @@ export default function MobileHome() {
           className="relative block overflow-hidden rounded-lg border border-light-outline-variant shadow-soft active:scale-[0.99]"
         >
           <img
-            src="/assets/generated/product-watch.jpg"
+            src={asset('/assets/generated/product-watch.jpg')}
             alt="Apex Titanium GPS Watch"
             className="h-44 w-full object-cover"
           />
